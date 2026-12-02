@@ -9,6 +9,7 @@ import {
   friendlyMessage,
 } from "@/lib/powertranz";
 import { loadRpBooking, isRpBookingPaid } from "@/lib/rpBookings";
+import { BILLING_ADDRESS_SWITCH, parseBillingAddress, type BillingAddress } from "@/lib/billingAddress";
 
 /**
  * Step 1 of the Powertranz SPI + Hosted Payment Page flow: open a 3-D Secure
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Card payments are not available right now.", code: "not_configured" }, { status: 503 });
   }
 
-  let body: { bookingId?: string; locale?: string };
+  let body: { bookingId?: string; locale?: string; billing?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -66,26 +67,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid booking amount" }, { status: 500 });
   }
 
-  const transactionIdentifier = crypto.randomUUID();
-  const orderIdentifier = `${booking.confirmation_code}-${transactionIdentifier.slice(0, 8)}`;
-  const merchantResponseUrl = `${callbackBaseUrl(request)}/api/powertranz/callback?tx=${transactionIdentifier}&lang=${locale}`;
   const { first, last } = splitName(booking.customer_name);
-
-  const saleInput = {
-    transactionIdentifier,
-    orderIdentifier,
-    amount,
-    merchantResponseUrl,
-    customer: { firstName: first || undefined, lastName: last || undefined, email: booking.customer_email || undefined },
-  };
-
-  let requestPayload: Record<string, unknown>;
-  try {
-    requestPayload = buildHostedSaleRequest(saleInput);
-  } catch (err) {
-    console.error("[Powertranz Start] buildHostedSaleRequest threw:", err);
-    return NextResponse.json({ error: "Card payments are not available right now.", code: "not_configured" }, { status: 503 });
-  }
 
   // Unfinished sessions of this booking whose SpiToken is long dead (it lives
   // 5 minutes) are marked so the table reads cleanly. Live ones are left
@@ -101,39 +83,76 @@ export async function POST(request: NextRequest) {
     .eq("status", "initiated")
     .lt("created_at", new Date(Date.now() - STALE_SESSION_MS).toISOString());
 
-  const { data: txRow, error: insertErr } = await db
-    .from("powertranz_transactions")
-    .insert({
-      site: "ruta",
-      booking_number: booking.confirmation_code,
-      booking_type: "shuttle",
-      order_id: booking.id,
-      amount,
-      currency: "USD",
-      tx_type: "sale",
-      environment: getPowertranzEnvironment(),
-      status: "initiated",
-      transaction_identifier: transactionIdentifier,
-      order_identifier: orderIdentifier,
-      customer_email: booking.customer_email,
-      customer_first_name: first,
-      customer_last_name: last,
-      customer_phone: booking.customer_phone,
-      ip_address: ip,
-      user_agent: request.headers.get("user-agent") || "",
-      request_payload: requestPayload,
-    })
-    .select("id")
-    .single();
-  if (insertErr || !txRow) {
-    console.error("[Powertranz Start] powertranz_transactions insert failed:", insertErr);
-    return NextResponse.json({ error: "Could not start the payment. Please try again." }, { status: 500 });
-  }
+  // The billing address helps the customer's bank approve the charge, but it
+  // is optional: if the gateway does not accept the session with it, another
+  // one is opened without the address. The payment never stops over it.
+  // Switch without a deploy: admin_settings.ptz_billing_address = 'off' stops sending it.
+  const { data: addressSwitch } = await db.from("admin_settings").select("value").eq("key", BILLING_ADDRESS_SWITCH).maybeSingle();
+  const address = addressSwitch?.value === "off" ? null : parseBillingAddress(body?.billing);
+  const variants: (BillingAddress | null)[] = address ? [address, null] : [null];
 
-  const gw = await startHostedSale(saleInput);
-  if (gw.isoResponseCode !== "SP4" || !gw.redirectData || !gw.spiToken) {
+  let opened: { transactionIdentifier: string; txId: string; gw: Awaited<ReturnType<typeof startHostedSale>> } | null = null;
+  let lastFailure: Awaited<ReturnType<typeof startHostedSale>> | null = null;
+
+  for (const variant of variants) {
+    const transactionIdentifier = crypto.randomUUID();
+    const orderIdentifier = `${booking.confirmation_code}-${transactionIdentifier.slice(0, 8)}`;
+    const merchantResponseUrl = `${callbackBaseUrl(request)}/api/powertranz/callback?tx=${transactionIdentifier}&lang=${locale}`;
+
+    const saleInput = {
+      transactionIdentifier,
+      orderIdentifier,
+      amount,
+      merchantResponseUrl,
+      customer: { firstName: first || undefined, lastName: last || undefined, email: booking.customer_email || undefined, address: variant },
+    };
+
+    let requestPayload: Record<string, unknown>;
+    try {
+      requestPayload = buildHostedSaleRequest(saleInput);
+    } catch (err) {
+      console.error("[Powertranz Start] buildHostedSaleRequest threw:", err);
+      return NextResponse.json({ error: "Card payments are not available right now.", code: "not_configured" }, { status: 503 });
+    }
+
+    const { data: txRow, error: insertErr } = await db
+      .from("powertranz_transactions")
+      .insert({
+        site: "ruta",
+        booking_number: booking.confirmation_code,
+        booking_type: "shuttle",
+        order_id: booking.id,
+        amount,
+        currency: "USD",
+        tx_type: "sale",
+        environment: getPowertranzEnvironment(),
+        status: "initiated",
+        transaction_identifier: transactionIdentifier,
+        order_identifier: orderIdentifier,
+        customer_email: booking.customer_email,
+        customer_first_name: first,
+        customer_last_name: last,
+        customer_phone: booking.customer_phone,
+        ip_address: ip,
+        user_agent: request.headers.get("user-agent") || "",
+        request_payload: requestPayload,
+      })
+      .select("id")
+      .single();
+    if (insertErr || !txRow) {
+      console.error("[Powertranz Start] powertranz_transactions insert failed:", insertErr);
+      return NextResponse.json({ error: "Could not start the payment. Please try again." }, { status: 500 });
+    }
+
+    const gw = await startHostedSale(saleInput);
+    if (gw.isoResponseCode === "SP4" && gw.redirectData && gw.spiToken) {
+      opened = { transactionIdentifier, txId: txRow.id as string, gw };
+      break;
+    }
+
     console.error("[Powertranz Start] SPI preprocessing failed:", {
       bookingId,
+      withBillingAddress: variant !== null,
       httpStatus: gw.httpStatus,
       isoResponseCode: gw.isoResponseCode,
       responseMessage: gw.responseMessage,
@@ -150,11 +169,17 @@ export async function POST(request: NextRequest) {
         updated_at: new Date().toISOString(),
       })
       .eq("id", txRow.id);
+    lastFailure = gw;
+  }
+
+  if (!opened) {
     return NextResponse.json(
-      { error: friendlyMessage(gw.isoResponseCode, gw.responseMessage, undefined, locale), code: "gateway" },
+      { error: friendlyMessage(lastFailure?.isoResponseCode, lastFailure?.responseMessage, undefined, locale), code: "gateway" },
       { status: 502 },
     );
   }
+  const { transactionIdentifier, gw } = opened;
+  const txRow = { id: opened.txId };
 
   await db
     .from("powertranz_transactions")

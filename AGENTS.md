@@ -23,7 +23,13 @@ checkout iframe) finalises the charge, marks the booking paid and sends the
 paid emails from `src/lib/bookingEmails.ts`. Schema in
 `supabase/payments_schema.sql` (the Supabase project is shared with
 cant-wait-travel; `powertranz_transactions.site = 'ruta'`). Env vars are
-documented in `.env.local.example`; the service-role key is required. The
+documented in `.env.local.example`; the service-role key is required. Before
+the hosted card page opens, the card step asks for the card's billing street
+and ZIP (`src/lib/billingAddress.ts`) and sends them as `BillingAddress.Line1`
+/ `PostalCode`, so the customer's bank can run its address check; if the
+gateway refuses a session with the address, `/api/powertranz/start` opens one
+without it. `admin_settings.ptz_billing_address = 'off'` stops sending it
+without a deploy. The
 hosted page set carries the `PTZ/` prefix (`PTZ/RUTA`), or the gateway
 answers 757 "Hosted page not found".
 

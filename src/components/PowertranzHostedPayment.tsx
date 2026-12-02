@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/LocaleProvider";
 import PaymentBadges from "@/components/PaymentBadges";
 import { PAYMENT } from "@/i18n/payment";
+import { isBillingComplete, parseBillingAddress, type BillingAddress } from "@/lib/billingAddress";
 
 /**
  * Card step of the checkout, powered by BAC Credomatic / Powertranz
@@ -32,7 +33,21 @@ interface Props {
 /** Powertranz's SPI token lives 5 minutes; stop the customer a little earlier than the gateway does. */
 const SESSION_MS = 5 * 60 * 1000 - 15 * 1000;
 
+/** Where the address is remembered while the tab lives, so a retry does not ask for it again. */
+const BILLING_KEY = "ptz_billing_address";
+
+function savedBilling(): BillingAddress | null {
+  try {
+    const parsed = parseBillingAddress(JSON.parse(window.sessionStorage.getItem(BILLING_KEY) || "null"));
+    return parsed && isBillingComplete(parsed) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 type Stage =
+  // Before the hosted card page opens, the card's billing address is asked for.
+  | { kind: "billing" }
   | { kind: "loading" }
   | { kind: "iframe"; tx: string; html: string }
   | { kind: "checking"; tx: string }
@@ -59,6 +74,9 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
   const t = PAYMENT[locale];
 
   const [stage, setStage] = useState<Stage>({ kind: "loading" });
+  // The address the session is opened with; a ref so "Try again" reuses it.
+  const billingRef = useRef<BillingAddress | null>(null);
+  const [form, setForm] = useState<BillingAddress>({ line1: "", postalCode: "" });
   const [payLaterState, setPayLaterState] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   // What the server actually sent to the gateway; the prop is the estimate until then.
   const [serverAmount, setServerAmount] = useState<number | null>(null);
@@ -79,7 +97,7 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
       const res = await fetch("/api/powertranz/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ bookingId, locale }),
+        body: JSON.stringify({ bookingId, locale, billing: billingRef.current }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.status === 503 || data?.code === "not_configured") {
@@ -104,9 +122,37 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
     }
   }, [bookingId, locale]);
 
+  // On entry: if the address was already given in this tab the payment opens
+  // right away; otherwise it is asked for first.
   useEffect(() => {
-    start();
+    if (!billingRef.current) billingRef.current = savedBilling();
+    if (billingRef.current) {
+      setForm(billingRef.current);
+      start();
+    } else {
+      setStage({ kind: "billing" });
+    }
   }, [start]);
+
+  // Not a <form>: this step lives inside the checkout's own form, and a form
+  // inside a form is invalid HTML (submitting it would submit the outer one).
+  const submitBilling = () => {
+    const address = parseBillingAddress(form);
+    if (!address || !isBillingComplete(address)) return;
+    billingRef.current = address;
+    try {
+      window.sessionStorage.setItem(BILLING_KEY, JSON.stringify(address));
+    } catch {
+      /* no storage (private mode): it is asked again after a reload */
+    }
+    start();
+  };
+
+  const onBillingKey = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    submitBilling();
+  };
 
   // Session clock: swap the frame for an "expired" notice before the
   // gateway's token dies (which otherwise leaves a blank frame).
@@ -217,10 +263,50 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
           <p className="text-sm text-amber-800">{t.expiredBody}</p>
           <button
             type="button"
-            onClick={start}
+            onClick={() => start()}
             className="w-full rounded-xl bg-sunset-orange px-4 py-3 text-sm font-semibold text-white transition hover:bg-sunset-gold"
           >
             {t.reopen}
+          </button>
+        </div>
+      )}
+
+      {stage.kind === "billing" && (
+        <div className="space-y-3 rounded-2xl border border-black/5 bg-white p-4">
+          <div>
+            <p className="text-sm font-semibold text-foreground">{t.billingTitle}</p>
+            <p className="mt-1 text-xs text-foreground/60">{t.billingHint}</p>
+          </div>
+          <label className="block text-xs font-medium text-foreground/70">
+            {t.billingLine1}
+            <input
+              value={form.line1}
+              onChange={(e) => setForm({ ...form, line1: e.target.value })}
+              autoComplete="billing address-line1"
+              placeholder={t.billingLine1Placeholder}
+              maxLength={50}
+              onKeyDown={onBillingKey}
+              className="mt-1 block h-11 w-full rounded-xl border border-black/10 px-3 text-sm text-foreground"
+            />
+          </label>
+          <label className="block text-xs font-medium text-foreground/70">
+            {t.billingPostal}
+            <input
+              value={form.postalCode}
+              onChange={(e) => setForm({ ...form, postalCode: e.target.value })}
+              autoComplete="billing postal-code"
+              maxLength={12}
+              onKeyDown={onBillingKey}
+              className="mt-1 block h-11 w-full rounded-xl border border-black/10 px-3 text-sm text-foreground"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={submitBilling}
+            disabled={!isBillingComplete(form)}
+            className="w-full rounded-xl bg-sunset-orange px-4 py-3 text-sm font-semibold text-white transition hover:bg-sunset-gold disabled:opacity-50"
+          >
+            {t.billingContinue}
           </button>
         </div>
       )}
@@ -237,6 +323,15 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
         <div className="flex flex-col items-center justify-center gap-3 py-16 text-green-700">
           <p className="text-sm font-semibold">{t.approved}</p>
         </div>
+      )}
+
+      {(stage.kind === "iframe" || stage.kind === "failed") && billingRef.current && (
+        <p className="text-xs text-foreground/60">
+          {t.billingSummary} {[billingRef.current.line1, billingRef.current.postalCode].filter(Boolean).join(", ")}{" · "}
+          <button type="button" onClick={() => setStage({ kind: "billing" })} className="font-medium text-sunset-orange underline">
+            {t.billingChange}
+          </button>
+        </p>
       )}
 
       {stage.kind === "iframe" && (
@@ -269,7 +364,7 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
           {stage.canRetry && (
             <button
               type="button"
-              onClick={start}
+              onClick={() => start()}
               className="w-full rounded-xl bg-sunset-orange px-4 py-3 text-sm font-semibold text-white transition hover:bg-sunset-gold"
             >
               {t.retry}
