@@ -22,8 +22,6 @@
 // Server-only: never import from a Client Component (reads the gateway password).
 // (The `server-only` guard package is not a dependency of this project.)
 
-import { gatewayAddressFields, type BillingAddress } from '@/lib/billingAddress';
-
 export type PowertranzEnvironment = 'staging' | 'production';
 
 const STAGING_BASE = 'https://staging.ptranz.com/api';
@@ -244,8 +242,6 @@ export interface HostedSaleInput {
     firstName?: string;
     lastName?: string;
     email?: string;
-    /** Card billing address, for the bank's address check (AVS) and 3-D Secure. */
-    address?: BillingAddress | null;
   };
 }
 
@@ -267,7 +263,6 @@ export function buildHostedSaleRequest(input: HostedSaleInput): Record<string, u
   if (input.customer?.firstName) billing.FirstName = input.customer.firstName.slice(0, 50);
   if (input.customer?.lastName) billing.LastName = input.customer.lastName.slice(0, 50);
   if (input.customer?.email) billing.EmailAddress = input.customer.email.slice(0, 100);
-  Object.assign(billing, gatewayAddressFields(input.customer?.address));
 
   return {
     TransactionIdentifier: input.transactionIdentifier,
