@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import Link from "@/components/LocaleLink";
+import { useSafeRouter } from "@/lib/safeNavigation";
 import type { Route } from "@/lib/routes";
 import DatePicker from "@/components/DatePicker";
 import {
@@ -63,7 +63,7 @@ export default function BookingForm({
   destinationShort,
   returnRoute,
 }: Props) {
-  const router = useRouter();
+  const router = useSafeRouter();
   const locale = useLocale();
   const t = BOOKING[locale].form;
   const successRef = useRef<HTMLDivElement>(null);

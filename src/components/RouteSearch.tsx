@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ComboBox, { type ComboOption } from "@/components/ComboBox";
 import { logHotelMiss } from "@/lib/hotelMiss";
 import { resolveHotelMatches } from "@/lib/hotels";
 import { routeSlug } from "@/lib/slug";
 import { localePath } from "@/lib/i18n";
+import { NAVIGATION_FALLBACK_MS, useSafeRouter } from "@/lib/safeNavigation";
 import type { Route } from "@/lib/routes";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
@@ -25,6 +25,11 @@ export type RouteMap = Record<string, string[]>;
 type RoutePair = Pick<Route, "origen" | "destino">;
 
 export const ROUTE_MAP_PATH = "/routes.json";
+
+// The whole search depends on this one file. On a phone it can stall or fail
+// once; without a second try both boxes stayed empty until a reload.
+const ROUTE_MAP_TIMEOUT_MS = 8000;
+const ROUTE_MAP_RETRY_DELAYS_MS = [800, 2000, 4000, 8000];
 
 function toPairs(map: RouteMap): RoutePair[] {
   return Object.entries(map).flatMap(([origen, destinos]) =>
@@ -78,22 +83,48 @@ const GUANACASTE_PRIORITY = [
 ];
 
 export default function RouteSearch() {
-  const router = useRouter();
+  const router = useSafeRouter();
   const locale = useLocale();
   const t = BOOKING[locale].search;
   const groups = t.groups;
   const [routes, setRoutes] = useState<RoutePair[]>([]);
+  const [routesLoaded, setRoutesLoaded] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    fetch(ROUTE_MAP_PATH)
-      .then((res) => (res.ok ? (res.json() as Promise<RouteMap>) : Promise.reject(res.status)))
-      .then((map) => {
-        if (!cancelled) setRoutes(toPairs(map));
-      })
-      .catch((err) => console.error("Failed to load routes:", err));
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+
+    async function load(attempt: number) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), ROUTE_MAP_TIMEOUT_MS);
+      try {
+        const res = await fetch(ROUTE_MAP_PATH, { signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const map = (await res.json()) as RouteMap;
+        if (cancelled) return;
+        setRoutes(toPairs(map));
+        setRoutesLoaded(true);
+      } catch (err) {
+        if (cancelled) return;
+        const delay = ROUTE_MAP_RETRY_DELAYS_MS[attempt];
+        if (delay === undefined) {
+          console.error("Failed to load routes:", err);
+          // Out of tries: start over the moment the phone is back online.
+          window.addEventListener("online", startOver, { once: true });
+          return;
+        }
+        retryTimer = setTimeout(() => load(attempt + 1), delay);
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    const startOver = () => void load(0);
+
+    load(0);
     return () => {
       cancelled = true;
+      clearTimeout(retryTimer);
+      window.removeEventListener("online", startOver);
     };
   }, []);
   const [selectedOrigin, setSelectedOrigin] = useState("");
@@ -181,11 +212,40 @@ export default function RouteSearch() {
     setSelectedDestination(value);
   }
 
+  const routePath = matchedRoute
+    ? localePath(locale, `/private-shuttle/${routeSlug(matchedRoute.origen, matchedRoute.destino)}`)
+    : null;
+
+  // Links are not prefetched on this site (see LocaleLink), but this one page
+  // is the one the visitor is about to open: fetching it while they reach for
+  // the button makes "Continue" instant and costs the same single request.
+  const { prefetch } = router;
+  useEffect(() => {
+    if (routePath) prefetch(routePath);
+  }, [routePath, prefetch]);
+
+  // "Loading route…" must never be a dead end. useSafeRouter hands a stalled
+  // navigation to the browser; if even that goes nowhere the button comes
+  // back, and it also comes back when the visitor returns with the Back
+  // button (the page is restored from the back/forward cache as it was left).
+  const unstickTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setNavigating(false);
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      clearTimeout(unstickTimer.current);
+    };
+  }, []);
+
   function handleContinue() {
-    if (!matchedRoute) return;
+    if (!routePath) return;
     setNavigating(true);
-    const slug = routeSlug(matchedRoute.origen, matchedRoute.destino);
-    router.push(localePath(locale, `/private-shuttle/${slug}`));
+    clearTimeout(unstickTimer.current);
+    unstickTimer.current = setTimeout(() => setNavigating(false), NAVIGATION_FALLBACK_MS * 2);
+    router.push(routePath);
   }
 
   return (
@@ -215,6 +275,7 @@ export default function RouteSearch() {
                 onChange={handleOriginChange}
                 placeholder={t.originPlaceholder}
                 emptyText={t.empty}
+                loading={!routesLoaded}
                 extraMatches={originHotels}
                 onNoMatch={logHotelMiss}
               />
