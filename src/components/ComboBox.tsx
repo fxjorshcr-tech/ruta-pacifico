@@ -20,6 +20,8 @@ interface Props {
   placeholder?: string;
   disabled?: boolean;
   emptyText?: string;
+  /** The options are still being fetched: an empty list says "loading", not "no matches". */
+  loading?: boolean;
   /**
    * Extra suggestions for a query that the plain label filter cannot find —
    * hotel and landmark names resolved to their route point. Called with the
@@ -56,13 +58,14 @@ export default function ComboBox({
   placeholder,
   disabled = false,
   emptyText,
+  loading = false,
   extraMatches,
   onNoMatch,
 }: Props) {
   const locale = useLocale();
   const t = BOOKING[locale].combo;
   const placeholderText = placeholder ?? t.placeholder;
-  const emptyMessage = emptyText ?? t.empty;
+  const emptyMessage = loading ? t.loading : (emptyText ?? t.empty);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [highlighted, setHighlighted] = useState(0);
@@ -75,6 +78,19 @@ export default function ComboBox({
     () => options.find((o) => o.value === value)?.label ?? "",
     [value, options]
   );
+
+  // The box is in the HTML before the JavaScript runs, so on a phone people
+  // tap it and start typing before React is listening: the focus event never
+  // reaches onFocus, the list never opens and the next render wipes the text.
+  // Adopt what is already there: keep the text and open the list.
+  useEffect(() => {
+    const el = inputRef.current;
+    if (!el || el.disabled || document.activeElement !== el) return;
+    // The server rendered the box empty, so anything in it was typed.
+    setQuery(el.value);
+    setHighlighted(0);
+    setOpen(true);
+  }, []);
 
   // Close on outside click / Escape
   useEffect(() => {
@@ -152,12 +168,12 @@ export default function ComboBox({
 
   // Report searches that find nothing (debounced, non-trivial queries only).
   useEffect(() => {
-    if (!onNoMatch || !open) return;
+    if (!onNoMatch || !open || loading) return;
     const q = query.trim();
     if (q.length < NO_MATCH_MIN_LENGTH || flat.length > 0) return;
     const id = window.setTimeout(() => onNoMatch(q), NO_MATCH_DEBOUNCE_MS);
     return () => window.clearTimeout(id);
-  }, [query, flat.length, open, onNoMatch]);
+  }, [query, flat.length, open, onNoMatch, loading]);
 
   function select(opt: ComboOption) {
     onChange(opt.value);

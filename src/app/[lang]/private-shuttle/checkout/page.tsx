@@ -2,13 +2,13 @@
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import SiteNav from "@/components/SiteNav";
 import PhoneInput from "@/components/PhoneInput";
 import PowertranzHostedPayment from "@/components/PowertranzHostedPayment";
 import { useLocale } from "@/components/LocaleProvider";
 import { localePath } from "@/lib/i18n";
+import { useSafeRouter } from "@/lib/safeNavigation";
 import { CHECKOUT } from "@/i18n/checkout";
 import { isPickupDateAllowed } from "@/lib/leadTime";
 import { isPeakCapacityBlocked, peakCapacityCopy } from "@/lib/peakCapacity";
@@ -61,7 +61,7 @@ function getCartServerSnapshot(): string | null {
 }
 
 export default function CheckoutPage() {
-  const router = useRouter();
+  const router = useSafeRouter();
   const locale = useLocale();
   const t = CHECKOUT[locale];
 

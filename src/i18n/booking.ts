@@ -74,6 +74,7 @@ export const BOOKING = defineCopy({
     combo: {
       placeholder: "Search...",
       empty: "No matches found",
+      loading: "Loading places…",
       clear: "Clear selection",
     },
     form: {
@@ -208,6 +209,7 @@ export const BOOKING = defineCopy({
     combo: {
       placeholder: "Buscar...",
       empty: "Sin resultados",
+      loading: "Cargando lugares…",
       clear: "Borrar selección",
     },
     form: {

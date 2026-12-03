@@ -22,13 +22,26 @@ export function localePath(locale: Locale, path: string): string {
   return clean === "/" ? `/${locale}` : `/${locale}${clean}`;
 }
 
-/** "/es/prices" → { locale: "es", path: "/prices" }; "/prices" → { locale: "en", path: "/prices" }. */
+/** Internal address of a destination hub: app/[lang]/shuttle/[destination]. */
+const HUB_INTERNAL_PATH = /^\/shuttle\/([a-z0-9-]+)\/?$/;
+
+/**
+ * "/es/prices" → { locale: "es", path: "/prices" }; "/prices" → { locale: "en", path: "/prices" }.
+ *
+ * `path` is always the PUBLIC path, also when it is given the internal one.
+ * While a page is rendered on the server `usePathname()` returns the address
+ * the rewrites in next.config.ts land on ("/en", "/en/prices",
+ * "/es/shuttle/tamarindo"); in the browser it returns what the visitor sees
+ * ("/", "/prices", "/es/tamarindo-shuttle"). Both have to give the same
+ * answer here, or the HTML and the hydrated page disagree: the English home
+ * page rendered a "Home" link that the browser then threw away (React error
+ * #418), and the language links in the HTML pointed at "/es/en/prices", a 404.
+ */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   const [, first, ...rest] = pathname.split("/");
-  if (isLocale(first) && first !== DEFAULT_LOCALE) {
-    return { locale: first, path: `/${rest.join("/")}` };
-  }
-  return { locale: DEFAULT_LOCALE, path: pathname || "/" };
+  const locale = isLocale(first) ? first : DEFAULT_LOCALE;
+  const bare = isLocale(first) ? `/${rest.join("/")}` : pathname || "/";
+  return { locale, path: bare.replace(HUB_INTERNAL_PATH, "/$1-shuttle") };
 }
 
 /** Absolute URL of a path in a locale. */
