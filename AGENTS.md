@@ -27,6 +27,18 @@ documented in `.env.local.example`; the service-role key is required. The
 hosted page set carries the `PTZ/` prefix (`PTZ/RUTA`), or the gateway
 answers 757 "Hosted page not found".
 
+# Tarifas: la base es de 1 a 5 pasajeros
+
+Al cotizar, la tarifa base es de 1 a 5 pasajeros, nunca "de 1 a 6" ni "hasta
+6". Los nombres de las columnas de la tabla compartida `routes` engañan:
+
+- `precio1a6`: de 1 a 5 pasajeros.
+- `precio7a9`: de 6 a 9 pasajeros. Un grupo de 6 ya paga esta tarifa.
+- `precio10a12`: de 10 a 12 pasajeros.
+
+Aplica a todo precio que se le diga a un cliente o al dueño. (Regla del
+dueño, 03-12-2026.)
+
 # Cómo escribimos a los clientes
 
 Todo texto dirigido a un cliente (correos automáticos, cotizaciones,
