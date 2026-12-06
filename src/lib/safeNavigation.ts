@@ -11,14 +11,22 @@ import { useRouter } from "next/navigation";
  * "Loading…" for good. Next already falls back to a full page load when the
  * request FAILS; this covers the request that never answers.
  *
- * armNavigationFallback() watches one navigation: if the address is still
- * the same after NAVIGATION_FALLBACK_MS, the browser loads the page itself
+ * armNavigationFallback() watches one navigation: if the address has not
+ * changed ONCE in NAVIGATION_FALLBACK_MS, the browser loads the page itself
  * (its own progress bar, its own retries and error page). useSafeRouter() is
  * useRouter() with that watch on every push and replace.
+ *
+ * The watch ends the moment the address changes. Looking only when the time
+ * is up is wrong: a visitor who opened a route, saw the price and pressed
+ * Back within those seconds was standing on the starting address again, and
+ * was thrown forward to the page they had just left.
  */
 
 /** How long a client-side navigation may stay pending before the browser takes over. */
 export const NAVIGATION_FALLBACK_MS = 6000;
+
+/** How often a pending navigation is looked at, to notice the moment it lands. */
+export const NAVIGATION_POLL_MS = 250;
 
 type NavigationMode = "push" | "replace";
 
@@ -36,6 +44,9 @@ export interface NavigationEnv {
   clearTimeout: (id: never) => void;
 }
 
+/** What armNavigationFallback() returns when there is nothing to watch. */
+const NOT_WATCHING = () => {};
+
 /**
  * Watch a navigation that was just started towards `href`. Returns a function
  * that cancels the watch. Does nothing when the target is the page the
@@ -50,29 +61,59 @@ export function armNavigationFallback(
     ? undefined
     : (window as unknown as NavigationEnv),
 ): () => void {
-  if (!env) return () => {};
+  if (!env) return NOT_WATCHING;
   const { location } = env;
 
   let target: URL;
   try {
     target = new URL(href, location.href);
   } catch {
-    return () => {};
+    return NOT_WATCHING;
   }
-  if (target.origin !== location.origin) return () => {};
+  if (target.origin !== location.origin) return NOT_WATCHING;
 
   const startedAt = location.pathname + location.search;
-  if (target.pathname + target.search === startedAt) return () => {};
+  if (target.pathname + target.search === startedAt) return NOT_WATCHING;
 
-  const timer = env.setTimeout(() => {
+  let timer: unknown;
+  let waited = 0;
+  let cancelled = false;
+
+  const look = () => {
+    if (cancelled) return;
     // The address changed: the navigation landed, or the visitor went
-    // somewhere else in the meantime. Either way there is nothing to rescue.
+    // somewhere else. The watch is over for good — if they come back to this
+    // page a moment later, that is their choice and nothing sends them away.
     if (location.pathname + location.search !== startedAt) return;
-    if (mode === "replace") location.replace(target.href);
-    else location.assign(target.href);
-  }, timeoutMs);
+    if (waited >= timeoutMs) {
+      if (mode === "replace") location.replace(target.href);
+      else location.assign(target.href);
+      return;
+    }
+    const wait = Math.min(NAVIGATION_POLL_MS, timeoutMs - waited);
+    waited += wait;
+    timer = env.setTimeout(look, wait);
+  };
+  look();
 
-  return () => env.clearTimeout(timer as never);
+  return () => {
+    cancelled = true;
+    env.clearTimeout(timer as never);
+  };
+}
+
+/**
+ * Only the latest navigation is watched: a visitor who taps a second button
+ * while the first page is still loading wants the second one. A call that
+ * goes nowhere (same page) leaves the watch in place.
+ */
+let cancelPendingWatch: () => void = NOT_WATCHING;
+
+function watchNavigation(href: string, mode: NavigationMode) {
+  const cancel = armNavigationFallback(href, mode);
+  if (cancel === NOT_WATCHING) return;
+  cancelPendingWatch();
+  cancelPendingWatch = cancel;
 }
 
 /**
@@ -86,11 +127,11 @@ export function useSafeRouter() {
     () => ({
       ...router,
       push: (...args: Parameters<typeof router.push>) => {
-        armNavigationFallback(args[0], "push");
+        watchNavigation(args[0], "push");
         router.push(...args);
       },
       replace: (...args: Parameters<typeof router.replace>) => {
-        armNavigationFallback(args[0], "replace");
+        watchNavigation(args[0], "replace");
         router.replace(...args);
       },
     }),
