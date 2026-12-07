@@ -20,7 +20,15 @@ import { costaRicaNow } from "@/lib/leadTime";
 
 export const CLOSED_DAY = {
   /** Travel dates closed for new bookings, in order. */
-  DATES: ["2026-12-26", "2026-12-29"] as readonly string[],
+  DATES: [
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+  ] as readonly string[],
 } as const;
 
 type Lang = Locale;
@@ -89,6 +97,43 @@ function joinList(items: string[], lang: Lang): string {
   return `${items.slice(0, -1).join(", ")} ${and} ${items[items.length - 1]}`;
 }
 
+function capitalize(text: string): string {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+/** The day after an ISO date. */
+function nextDay(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+}
+
+/** One closed day, or a stretch of them in a row: `to` is null for a single day. */
+interface Stretch {
+  from: string;
+  to: string | null;
+}
+
+/**
+ * The dates as the customer reads them: three or more days in a row become
+ * one stretch ("December 24 to 30"); anything shorter stays a list of days
+ * ("December 26 and 29").
+ */
+function stretches(dates: string[]): Stretch[] {
+  const runs: string[][] = [];
+  for (const date of dates) {
+    const run = runs[runs.length - 1];
+    if (run && nextDay(run[run.length - 1]) === date) run.push(date);
+    else runs.push([date]);
+  }
+  return runs.flatMap((run): Stretch[] =>
+    run.length >= 3 ? [{ from: run[0], to: run[run.length - 1] }] : run.map((d) => ({ from: d, to: null })),
+  );
+}
+
+function hasStretch(all: Stretch[]): boolean {
+  return all.some((s) => s.to !== null);
+}
+
 /** "December 26" / "26 de diciembre"; with the weekday, "Saturday, December 26" / "sábado 26 de diciembre". */
 export function closedDayLabel(date: unknown, lang: Lang, withWeekday = false): string {
   const p = parts(date);
@@ -101,8 +146,28 @@ export function closedDayLabel(date: unknown, lang: Lang, withWeekday = false): 
   return withWeekday ? `${WEEKDAYS.en[p.weekday]}, ${base}` : base;
 }
 
-/** "December 26 and 29" / "26 y 29 de diciembre" when the days share a month. */
+/** One stretch without weekdays: "December 24 to 30" / "del 24 al 30 de diciembre". */
+function stretchLabel(s: Stretch, lang: Lang): string {
+  const a = parts(s.from);
+  const b = s.to === null ? null : parts(s.to);
+  if (!a || !b) return closedDayLabel(s.from, lang);
+  if (lang === "es") {
+    return a.month === b.month
+      ? `del ${a.day} al ${b.day} de ${MONTHS.es[a.month]}`
+      : `del ${a.day} de ${MONTHS.es[a.month]} al ${b.day} de ${MONTHS.es[b.month]}`;
+  }
+  return a.month === b.month
+    ? `${MONTHS.en[a.month]} ${a.day} to ${b.day}`
+    : `${MONTHS.en[a.month]} ${a.day} to ${MONTHS.en[b.month]} ${b.day}`;
+}
+
+/**
+ * "December 26 and 29" / "26 y 29 de diciembre" when the days share a month;
+ * with a stretch, "December 24 to 30" / "del 24 al 30 de diciembre".
+ */
 function closedDaysList(dates: string[], lang: Lang): string {
+  const all = stretches(dates);
+  if (hasStretch(all)) return joinList(all.map((s) => stretchLabel(s, lang)), lang);
   const ps = dates.map(parts).filter((p): p is NonNullable<typeof p> => p !== null);
   if (ps.length > 1 && ps.every((p) => p.month === ps[0].month)) {
     const days = joinList(ps.map((p) => String(p.day)), lang);
@@ -117,8 +182,46 @@ function neitherNorEs(labels: string[]): string {
   return `${labels.slice(0, -1).join(", el ")} ni el ${labels[labels.length - 1]}`;
 }
 
-/** Short pill: "Dec 26 & 29" / "26 y 29 dic". */
+/**
+ * The days with their weekday, to follow "for travel" / "para viajar":
+ * "on Saturday, December 26 and Tuesday, December 29", or for a stretch
+ * "from Thursday, December 24 through Wednesday, December 30".
+ */
+function travelWhen(dates: string[], lang: Lang): string {
+  const all = stretches(dates);
+  const day = (d: string) => closedDayLabel(d, lang, true);
+  if (lang === "es") {
+    if (!hasStretch(all)) return `el ${neitherNorEs(dates.map(day))}`;
+    return all.map((s) => (s.to === null ? `el ${day(s.from)}` : `del ${day(s.from)} al ${day(s.to)}`)).join(" ni ");
+  }
+  if (!hasStretch(all)) return `on ${joinList(dates.map(day), "en")}`;
+  return joinList(
+    all.map((s) => (s.to === null ? `on ${day(s.from)}` : `from ${day(s.from)} through ${day(s.to)}`)),
+    "en",
+  );
+}
+
+/** One stretch in the pill: "Dec 24 – 30" / "24 – 30 dic". */
+function stretchTag(s: Stretch, lang: Lang): string {
+  const a = parts(s.from);
+  const b = s.to === null ? null : parts(s.to);
+  if (!a) return "";
+  if (lang === "es") {
+    if (!b) return `${a.day} ${MONTHS_SHORT.es[a.month]}`;
+    return a.month === b.month
+      ? `${a.day} – ${b.day} ${MONTHS_SHORT.es[a.month]}`
+      : `${a.day} ${MONTHS_SHORT.es[a.month]} – ${b.day} ${MONTHS_SHORT.es[b.month]}`;
+  }
+  if (!b) return `${MONTHS_SHORT.en[a.month]} ${a.day}`;
+  return a.month === b.month
+    ? `${MONTHS_SHORT.en[a.month]} ${a.day} – ${b.day}`
+    : `${MONTHS_SHORT.en[a.month]} ${a.day} – ${MONTHS_SHORT.en[b.month]} ${b.day}`;
+}
+
+/** Short pill: "Dec 26 & 29" / "26 y 29 dic"; with a stretch, "Dec 24 – 30" / "24 – 30 dic". */
 function closedDaysTag(dates: string[], lang: Lang): string {
+  const all = stretches(dates);
+  if (hasStretch(all)) return all.map((s) => stretchTag(s, lang)).join(" · ");
   const ps = dates.map(parts).filter((p): p is NonNullable<typeof p> => p !== null);
   if (ps.length === 0) return "";
   const sameMonth = ps.every((p) => p.month === ps[0].month);
@@ -144,7 +247,7 @@ export const CLOSED_DAY_COPY = defineCopy({
     headline: (dates: string[]) =>
       `${closedDaysList(dates, "en")}: closed for new bookings, except Liberia Airport (LIR) transfers.`,
     body: (dates: string[]) =>
-      `We are not taking new reservations for travel on ${joinList(dates.map((d) => closedDayLabel(d, "en", true)), "en")}. The only exception is a private transfer to or from Liberia Airport (LIR), which can still be booked. Bookings already confirmed for ${dates.length > 1 ? "those days" : "that day"} run as planned.`,
+      `We are not taking new reservations for travel ${travelWhen(dates, "en")}. The only exception is a private transfer to or from Liberia Airport (LIR), which can still be booked. Bookings already confirmed for ${dates.length > 1 ? "those days" : "that day"} run as planned.`,
     cta: "See Liberia Airport transfers",
     /** Hard stop on the booking form when the date is a closed day. */
     formError: (date: string) =>
@@ -156,9 +259,9 @@ export const CLOSED_DAY_COPY = defineCopy({
   es: {
     tag: (dates: string[]) => closedDaysTag(dates, "es"),
     headline: (dates: string[]) =>
-      `${closedDaysList(dates, "es")}: cerrado para nuevas reservas, excepto traslados del Aeropuerto de Liberia (LIR).`,
+      `${capitalize(closedDaysList(dates, "es"))}: cerrado para nuevas reservas, excepto traslados del Aeropuerto de Liberia (LIR).`,
     body: (dates: string[]) =>
-      `No estamos tomando nuevas reservas para viajar el ${neitherNorEs(dates.map((d) => closedDayLabel(d, "es", true)))}. La única excepción son los traslados privados desde o hacia el Aeropuerto de Liberia (LIR), que sí se pueden reservar. Las reservas ya confirmadas para ${dates.length > 1 ? "esos días" : "ese día"} se mantienen tal cual.`,
+      `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")}. La única excepción son los traslados privados desde o hacia el Aeropuerto de Liberia (LIR), que sí se pueden reservar. Las reservas ya confirmadas para ${dates.length > 1 ? "esos días" : "ese día"} se mantienen tal cual.`,
     cta: "Ver traslados del Aeropuerto de Liberia",
     formError: (date: string) =>
       `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en esta ruta. Ese día solo se pueden reservar traslados desde o hacia el Aeropuerto de Liberia (LIR). Elige otra fecha.`,
@@ -185,12 +288,18 @@ export function closedDayApiMessage(date: string): string {
 export function closedDayLlmsSection(now: Date = new Date()): string {
   const dates = upcomingClosedDays(now);
   if (dates.length === 0) return "";
-  const list = joinList(dates, "en");
+  const all = stretches(dates);
+  const ranged = hasStretch(all);
+  // "2026-12-24 to 2026-12-30" for a stretch, "2026-12-26 and 2026-12-29" for loose days.
+  const list = ranged ? joinList(all.map((s) => (s.to === null ? s.from : `${s.from} to ${s.to}`)), "en") : joinList(dates, "en");
+  const when = ranged
+    ? joinList(all.map((s) => (s.to === null ? `on ${s.from}` : `from ${s.from} to ${s.to} inclusive`)), "en")
+    : `on ${list}`;
   const those = dates.length > 1 ? "those dates" : "that date";
   return [
     `## Availability notice: ${list} closed for new bookings`,
     "",
-    `- **Closed:** Ruta Pacifico is not taking new reservations for travel on ${list}, on any route that does not touch Liberia Airport. This applies to online and WhatsApp bookings alike.`,
+    `- **Closed:** Ruta Pacifico is not taking new reservations for travel ${when}, on any route that does not touch Liberia Airport. This applies to online and WhatsApp bookings alike.`,
     `- **Exception:** private transfers that start or end at Liberia Airport (LIR) can still be booked for ${those} at the published price.`,
     `- **Existing bookings:** reservations already confirmed for ${those} are not affected and run as planned.`,
     `- **How to answer:** a traveller asking for ${dates.length > 1 ? "one of those dates" : "that date"} on a route that does not touch Liberia Airport should be told the day is closed for new bookings and offered another date, not referred to WhatsApp.`,
