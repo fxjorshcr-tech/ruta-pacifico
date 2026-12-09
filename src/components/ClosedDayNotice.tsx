@@ -1,11 +1,12 @@
 import Link from "@/components/LocaleLink";
 import type { Locale } from "@/lib/i18n";
-import { closedDayCopy, upcomingClosedDays } from "@/lib/closedDay";
+import { closedDayCopy, hasLirException, upcomingClosedDays } from "@/lib/closedDay";
 
 /**
  * Notice for the days closed to new bookings (src/lib/closedDay.ts): states
- * the fact, the one exception (Liberia Airport transfers) and that confirmed
- * bookings for those days are not affected. Server component, so it is in
+ * the fact, the one exception (Liberia Airport transfers), the days that
+ * have no exception, and that confirmed bookings for those days are not
+ * affected. Server component, so it is in
  * the HTML for crawlers; it stops rendering by itself once they have passed.
  */
 export default function ClosedDayNotice({
@@ -38,7 +39,7 @@ export default function ClosedDayNotice({
           <p className="text-base font-bold text-foreground sm:text-lg">{t.headline(dates)}</p>
           <p className="mt-1.5 text-sm leading-relaxed text-foreground/70">{t.body(dates)}</p>
         </div>
-        {showCta && (
+        {showCta && hasLirException(dates) && (
           <Link
             href="/liberia-airport-shuttle"
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sunset-red via-sunset-orange to-sunset-gold px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sunset-orange/25 transition hover:shadow-xl hover:shadow-sunset-orange/40"

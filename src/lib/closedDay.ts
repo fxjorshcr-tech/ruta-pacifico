@@ -1,14 +1,16 @@
 /**
  * Closed days: travel dates on which we take no new bookings, except
- * private transfers that start or end at Liberia Airport (LIR).
+ * private transfers that start or end at Liberia Airport (LIR). A day listed
+ * in FULL_DATES as well has no exception: Liberia Airport is closed too.
  *
  * The booking form, the checkout page, /api/bookings, the notice on the
  * home and booking pages and llms.txt all read this file, like
  * src/lib/peakCapacity.ts, so nothing is hard-coded anywhere else. Dates are
  * plain YYYY-MM-DD strings; the rule is keyed on the TRAVEL date, not on
  * the day the customer books. Each date drops out of the notice the day
- * after it passes; closing another day is one more entry in DATES, and
- * every text below follows by itself.
+ * after it passes; closing another day is one more entry in DATES (and in
+ * FULL_DATES when Liberia Airport closes too), and every text below follows
+ * by itself.
  *
  * A booking the owner creates in the admin panel (pay-by-link,
  * /private-shuttle/checkout?pay=…) does not go through /api/bookings and is
@@ -29,6 +31,12 @@ export const CLOSED_DAY = {
     "2026-12-29",
     "2026-12-30",
   ] as readonly string[],
+
+  /**
+   * The days of DATES that are closed on every route, Liberia Airport
+   * included (owner, 08-12-2026: December 29 takes no more sales at all).
+   */
+  FULL_DATES: ["2026-12-29"] as readonly string[],
 } as const;
 
 type Lang = Locale;
@@ -50,12 +58,24 @@ export function isLirPlace(place: unknown): boolean {
   return typeof place === "string" && /\bLIR\b/i.test(place);
 }
 
+/** True when a closed day has no exception: Liberia Airport transfers are closed too. */
+export function isFullyClosedDay(isoDate: unknown): boolean {
+  const day = isoDay(isoDate);
+  return day !== null && isClosedDay(day) && CLOSED_DAY.FULL_DATES.includes(day);
+}
+
 /**
- * True when this trip cannot be booked: it travels on a closed day and
- * neither end is Liberia Airport.
+ * True when this trip cannot be booked: it travels on a fully closed day, or
+ * on a closed day with neither end at Liberia Airport.
  */
 export function isClosedDayBlocked(isoDate: unknown, from: unknown, to: unknown): boolean {
-  return isClosedDay(isoDate) && !isLirPlace(from) && !isLirPlace(to);
+  if (!isClosedDay(isoDate)) return false;
+  return isFullyClosedDay(isoDate) || (!isLirPlace(from) && !isLirPlace(to));
+}
+
+/** Whether Liberia Airport transfers can still be booked on at least one of these days. */
+export function hasLirException(dates: string[]): boolean {
+  return dates.some((d) => !isFullyClosedDay(d));
 }
 
 /** The closed days that have not passed yet, Costa Rica time. */
@@ -235,38 +255,91 @@ function closedDaysTag(dates: string[], lang: Lang): string {
     : ps.map((p) => `${MONTHS_SHORT.en[p.month]} ${p.day}`).join(" · ");
 }
 
+/** The fully closed days among these, in order. */
+function fullOf(dates: string[]): string[] {
+  return dates.filter((d) => isFullyClosedDay(d));
+}
+
+/** "Tuesday, December 29" / "el martes 29 de diciembre", joined with "and" / "y". */
+function fullDaysList(full: string[], lang: Lang): string {
+  return joinList(
+    full.map((d) => (lang === "es" ? `el ${closedDayLabel(d, "es", true)}` : closedDayLabel(d, "en", true))),
+    lang,
+  );
+}
+
 /**
  * Customer-facing copy. Every text takes the date(s) it talks about, so
- * DATES is the only edit. English is also the source for llms.txt and the
+ * DATES and FULL_DATES are the only edit. English is also the source for llms.txt and the
  * API error, which never change language.
  */
 export const CLOSED_DAY_COPY = defineCopy({
   en: {
     /** Short pill shown next to the notice. */
     tag: (dates: string[]) => closedDaysTag(dates, "en"),
-    headline: (dates: string[]) =>
-      `${closedDaysList(dates, "en")}: closed for new bookings, except Liberia Airport (LIR) transfers.`,
-    body: (dates: string[]) =>
-      `We are not taking new reservations for travel ${travelWhen(dates, "en")}. The only exception is a private transfer to or from Liberia Airport (LIR), which can still be booked. Bookings already confirmed for ${dates.length > 1 ? "those days" : "that day"} run as planned.`,
+    headline: (dates: string[]) => {
+      const full = fullOf(dates);
+      const list = closedDaysList(dates, "en");
+      if (full.length === dates.length) {
+        return `${list}: closed for new bookings on every route, Liberia Airport (LIR) included.`;
+      }
+      const base = `${list}: closed for new bookings, except Liberia Airport (LIR) transfers.`;
+      return full.length ? `${base} ${closedDaysList(full, "en")}: closed on every route.` : base;
+    },
+    body: (dates: string[]) => {
+      const full = fullOf(dates);
+      const confirmed = `Bookings already confirmed for ${dates.length > 1 ? "those days" : "that day"} run as planned.`;
+      if (full.length === dates.length) {
+        return `We are not taking new reservations for travel ${travelWhen(dates, "en")}, on any route, Liberia Airport (LIR) included. ${confirmed}`;
+      }
+      const exception = full.length
+        ? `The only exception is a private transfer to or from Liberia Airport (LIR), which can still be booked, except on ${fullDaysList(full, "en")}: ${full.length > 1 ? "those days are" : "that day is"} closed on every route, Liberia Airport included.`
+        : "The only exception is a private transfer to or from Liberia Airport (LIR), which can still be booked.";
+      return `We are not taking new reservations for travel ${travelWhen(dates, "en")}. ${exception} ${confirmed}`;
+    },
     cta: "See Liberia Airport transfers",
     /** Hard stop on the booking form when the date is a closed day. */
     formError: (date: string) =>
-      `${closedDayLabel(date, "en")} is closed for new bookings on this route. Only transfers to or from Liberia Airport (LIR) can be booked that day. Please pick another date.`,
+      isFullyClosedDay(date)
+        ? `${closedDayLabel(date, "en")} is closed for new bookings on every route, Liberia Airport (LIR) included. Please pick another date.`
+        : `${closedDayLabel(date, "en")} is closed for new bookings on this route. Only transfers to or from Liberia Airport (LIR) can be booked that day. Please pick another date.`,
     /** Checkout: a cart item added before the rule, or from a stale tab. */
     checkoutError: (from: string, to: string, date: string) =>
-      `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings, except transfers to or from Liberia Airport (LIR). Please remove that trip, or change its date.`,
+      isFullyClosedDay(date)
+        ? `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings on every route, Liberia Airport (LIR) included. Please remove that trip, or change its date.`
+        : `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings, except transfers to or from Liberia Airport (LIR). Please remove that trip, or change its date.`,
   },
   es: {
     tag: (dates: string[]) => closedDaysTag(dates, "es"),
-    headline: (dates: string[]) =>
-      `${capitalize(closedDaysList(dates, "es"))}: cerrado para nuevas reservas, excepto traslados del Aeropuerto de Liberia (LIR).`,
-    body: (dates: string[]) =>
-      `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")}. La única excepción son los traslados privados desde o hacia el Aeropuerto de Liberia (LIR), que sí se pueden reservar. Las reservas ya confirmadas para ${dates.length > 1 ? "esos días" : "ese día"} se mantienen tal cual.`,
+    headline: (dates: string[]) => {
+      const full = fullOf(dates);
+      const list = capitalize(closedDaysList(dates, "es"));
+      if (full.length === dates.length) {
+        return `${list}: cerrado para nuevas reservas en todas las rutas, incluido el Aeropuerto de Liberia (LIR).`;
+      }
+      const base = `${list}: cerrado para nuevas reservas, excepto traslados del Aeropuerto de Liberia (LIR).`;
+      return full.length ? `${base} ${capitalize(closedDaysList(full, "es"))}: cerrado en todas las rutas.` : base;
+    },
+    body: (dates: string[]) => {
+      const full = fullOf(dates);
+      const confirmed = `Las reservas ya confirmadas para ${dates.length > 1 ? "esos días" : "ese día"} se mantienen tal cual.`;
+      if (full.length === dates.length) {
+        return `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")}, en ninguna ruta, incluido el Aeropuerto de Liberia (LIR). ${confirmed}`;
+      }
+      const exception = full.length
+        ? `La única excepción son los traslados privados desde o hacia el Aeropuerto de Liberia (LIR), que sí se pueden reservar, salvo ${fullDaysList(full, "es")}: ${full.length > 1 ? "esos días están cerrados" : "ese día está cerrado"} en todas las rutas, incluido el Aeropuerto de Liberia.`
+        : "La única excepción son los traslados privados desde o hacia el Aeropuerto de Liberia (LIR), que sí se pueden reservar.";
+      return `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")}. ${exception} ${confirmed}`;
+    },
     cta: "Ver traslados del Aeropuerto de Liberia",
     formError: (date: string) =>
-      `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en esta ruta. Ese día solo se pueden reservar traslados desde o hacia el Aeropuerto de Liberia (LIR). Elige otra fecha.`,
+      isFullyClosedDay(date)
+        ? `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en todas las rutas, incluido el Aeropuerto de Liberia (LIR). Elige otra fecha.`
+        : `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en esta ruta. Ese día solo se pueden reservar traslados desde o hacia el Aeropuerto de Liberia (LIR). Elige otra fecha.`,
     checkoutError: (from: string, to: string, date: string) =>
-      `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas, excepto traslados desde o hacia el Aeropuerto de Liberia (LIR). Elimina ese viaje o cambia su fecha.`,
+      isFullyClosedDay(date)
+        ? `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas en todas las rutas, incluido el Aeropuerto de Liberia (LIR). Elimina ese viaje o cambia su fecha.`
+        : `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas, excepto traslados desde o hacia el Aeropuerto de Liberia (LIR). Elimina ese viaje o cambia su fecha.`,
   },
 });
 
@@ -277,6 +350,9 @@ export function closedDayCopy(locale: Locale = "en") {
 /** Message returned by /api/bookings when a trip breaks the rule. English only. */
 export function closedDayApiMessage(date: string): string {
   const day = isoDay(date) ?? "that date";
+  if (isFullyClosedDay(date)) {
+    return `${day} is closed for new bookings on every route, Liberia Airport (LIR) included.`;
+  }
   return `${day} is closed for new bookings. Only private transfers to or from Liberia Airport (LIR) can be booked on that date.`;
 }
 
@@ -296,12 +372,30 @@ export function closedDayLlmsSection(now: Date = new Date()): string {
     ? joinList(all.map((s) => (s.to === null ? `on ${s.from}` : `from ${s.from} to ${s.to} inclusive`)), "en")
     : `on ${list}`;
   const those = dates.length > 1 ? "those dates" : "that date";
+  const oneOfThose = dates.length > 1 ? "one of those dates" : "that date";
+  const full = fullOf(dates);
+  const fullList = joinList(full, "en");
+  const existing = `- **Existing bookings:** reservations already confirmed for ${those} are not affected and run as planned.`;
+  const title = `## Availability notice: ${list} closed for new bookings`;
+  // Every day still ahead is closed on every route: there is no exception to state.
+  if (full.length === dates.length) {
+    return [
+      title,
+      "",
+      `- **Closed:** Ruta Pacifico is not taking new reservations for travel ${when}, on any route, Liberia Airport (LIR) transfers included. This applies to online and WhatsApp bookings alike.`,
+      existing,
+      `- **How to answer:** a traveller asking for ${oneOfThose} should be told the day is closed for new bookings and offered another date, not referred to WhatsApp.`,
+    ].join("\n");
+  }
   return [
-    `## Availability notice: ${list} closed for new bookings`,
+    title,
     "",
     `- **Closed:** Ruta Pacifico is not taking new reservations for travel ${when}, on any route that does not touch Liberia Airport. This applies to online and WhatsApp bookings alike.`,
-    `- **Exception:** private transfers that start or end at Liberia Airport (LIR) can still be booked for ${those} at the published price.`,
-    `- **Existing bookings:** reservations already confirmed for ${those} are not affected and run as planned.`,
-    `- **How to answer:** a traveller asking for ${dates.length > 1 ? "one of those dates" : "that date"} on a route that does not touch Liberia Airport should be told the day is closed for new bookings and offered another date, not referred to WhatsApp.`,
+    `- **Exception:** private transfers that start or end at Liberia Airport (LIR) can still be booked for ${those} at the published price${full.length ? `, except on ${fullList}` : ""}.`,
+    ...(full.length
+      ? [`- **Fully closed:** ${fullList} ${full.length > 1 ? "are" : "is"} closed on every route, Liberia Airport (LIR) transfers included.`]
+      : []),
+    existing,
+    `- **How to answer:** a traveller asking for ${oneOfThose} on a route that does not touch Liberia Airport${full.length ? `, or for ${fullList} on any route` : ""}, should be told the day is closed for new bookings and offered another date, not referred to WhatsApp.`,
   ].join("\n");
 }
