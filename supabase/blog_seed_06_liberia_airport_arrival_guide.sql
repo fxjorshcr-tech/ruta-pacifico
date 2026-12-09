@@ -76,7 +76,7 @@ Every bag, hand luggage included, goes through an X-ray on the way out. The pape
 
 After the X-ray you walk out of the building. Drivers are not allowed inside the terminal, so everyone with a name sign is standing outside the doors.
 
-![Front of the Daniel Oduber Quirós International Airport terminal in Liberia, Guanacaste](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/Panorama-Frente-ultimo-111.jpg)
+![Ruta Pacifico private transfer van waiting at the curb outside the Liberia Airport (LIR) terminal, Guanacaste](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/render/image/public/Ruta%20Pacifico/Terminal%20moderno%20con%20furgoneta%20plateada.png?width=1400&height=788&quality=78)
 
 If you booked with us, walk past the taxi line. Your driver is there with a Ruta Pacifico sign and your name on it. We follow the flight by its number, so an early landing or a two-hour delay changes nothing and costs nothing. If you do not see the sign, send a WhatsApp to +506 7080-5578 and we will point you to each other within a minute. The terminal has free Wi-Fi for exactly that.
 
@@ -248,7 +248,7 @@ Todas las maletas, incluido el equipaje de mano, pasan por rayos X a la salida. 
 
 Después de los rayos X sales del edificio. Los choferes no pueden entrar a la terminal, así que todos los que tienen rótulo con un nombre están afuera de las puertas.
 
-![Fachada de la terminal del Aeropuerto Internacional Daniel Oduber Quirós en Liberia, Guanacaste](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/Panorama-Frente-ultimo-111.jpg)
+![Buseta de traslado privado de Ruta Pacifico esperando frente a la terminal del Aeropuerto de Liberia (LIR), Guanacaste](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/render/image/public/Ruta%20Pacifico/Terminal%20moderno%20con%20furgoneta%20plateada.png?width=1400&height=788&quality=78)
 
 Si reservaste con nosotros, pasa la fila de taxis. Tu chofer está ahí con un rótulo de Ruta Pacifico y tu nombre. Seguimos el vuelo por su número, así que llegar antes o con dos horas de atraso no cambia nada ni cuesta nada. Si no ves el rótulo, escríbenos por WhatsApp al +506 7080-5578 y en un minuto los ponemos en contacto. La terminal tiene Wi-Fi gratis justo para eso.
 

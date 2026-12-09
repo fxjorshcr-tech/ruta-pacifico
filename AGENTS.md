@@ -47,3 +47,18 @@ sigue los principios de persuasión de Cialdini, con honestidad primero. La
 guía completa vive en el repositorio de Cant Wait Travel:
 `cwt-web/reservas-app/docs/ESTILO_MENSAJES_CIALDINI.md`; aplica igual aquí,
 con la voz de Ruta Pacífico.
+
+# Blog quincenal y kit de redes
+
+Cada 15 días sale un artículo por marca (Ruta Pacífico y Can't Wait Travel
+CR), bilingüe, con fotos del almacenamiento de Supabase y pensado para
+motores de respuesta (respuesta directa al inicio, tablas, preguntas
+frecuentes con su esquema). Cada artículo va con un kit de redes: fotos
+descargables, textos para copiar y el enlace del artículo.
+
+Las redes se publican así (regla del dueño, 09-12-2026):
+
+- Facebook e Instagram salen juntos desde Meta Business Suite, en una sola
+  subida con las fotos 4:5 y un texto por red.
+- Google Business va aparte, como novedad con foto horizontal y el botón
+  «Más información» apuntando al artículo.
