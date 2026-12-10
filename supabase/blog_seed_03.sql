@@ -168,7 +168,7 @@ All fares are per vehicle rather than per person, for one to five passengers, an
 | Nosara and Playa Guiones | 2 – 2 h 30 | $235 | [Book](/private-shuttle/lir-liberia-int-airport-to-nosara-playa-guiones-area) |
 | Punta Islita | 2 h 45 – 3 h | $265 | [Book](/private-shuttle/lir-liberia-int-airport-to-punta-islita-hotel-beach) |
 
-These were the live fares when this was written, and the route page always shows the current one. The JW Marriott Costa Elena ($160 from LIR, [route page](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) and any hotel not listed here can be quoted on WhatsApp in a few minutes.
+These were the live fares when this was written, and the route page always shows the current one. The JW Marriott Costa Elena ($170 from LIR, [route page](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) and any hotel not listed here can be quoted on WhatsApp in a few minutes.
 
 ## Choosing, in short
 
@@ -340,7 +340,7 @@ Todas las tarifas son por vehículo y no por persona, para uno a cinco pasajeros
 | Nosara y Playa Guiones | 2 – 2 h 30 | $235 | [Reservar](/private-shuttle/lir-liberia-int-airport-to-nosara-playa-guiones-area) |
 | Punta Islita | 2 h 45 – 3 h | $265 | [Reservar](/private-shuttle/lir-liberia-int-airport-to-punta-islita-hotel-beach) |
 
-Estas eran las tarifas vigentes cuando se escribió esto, y la página de cada ruta siempre muestra la actual. El JW Marriott Costa Elena ($160 desde LIR, [página de la ruta](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) y cualquier hotel que no aparezca aquí se cotiza por WhatsApp en pocos minutos.
+Estas eran las tarifas vigentes cuando se escribió esto, y la página de cada ruta siempre muestra la actual. El JW Marriott Costa Elena ($170 desde LIR, [página de la ruta](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) y cualquier hotel que no aparezca aquí se cotiza por WhatsApp en pocos minutos.
 
 ## Cómo elegir, en resumen
 
