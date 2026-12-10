@@ -23,7 +23,7 @@ values
 (
   'jw-marriott-costa-elena-opens-guanacaste',
   $t$JW Marriott Costa Elena Is Open: What the New All-Inclusive in Northern Guanacaste Is Like and How to Get There from Liberia Airport$t$,
-  $t$The former Dreams Las Mareas reopened on 10 September 2026 as the first all-inclusive JW Marriott in the world. What the $60 million rebuild changed, where Playa El Jobo actually is, the 1.5-hour drive from LIR, and the $160 fixed private transfer.$t$,
+  $t$The former Dreams Las Mareas reopened on 10 September 2026 as the first all-inclusive JW Marriott in the world. What the $60 million rebuild changed, where Playa El Jobo actually is, the 1.5-hour drive from LIR, and the $170 fixed private transfer.$t$,
   'https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/jw-marriot-costa-elena-guanacaste.webp',
   'JW Marriott Costa Elena resort on Playa El Jobo, La Cruz, northern Guanacaste',
   'news',
@@ -34,7 +34,7 @@ values
     {"q": "When did the JW Marriott Costa Elena open?", "a": "The resort started taking guests on 10 September 2026, and Marriott International made the official opening announcement on 6 October 2026. It is the first all-inclusive resort under the JW Marriott brand anywhere in the world."},
     {"q": "Is the JW Marriott Costa Elena the old Dreams Las Mareas?", "a": "Yes. It is the same beachfront on Playa El Jobo in La Cruz. The property changed hands in 2025 and was rebuilt as a JW Marriott in a $60 million transformation run by Mullen Hospitality Management, the franchise operator. Any route or price you saw for Dreams Las Mareas now applies to the JW Marriott Costa Elena."},
     {"q": "How far is the JW Marriott Costa Elena from Liberia Airport?", "a": "About 75 km (47 mi), which is a private transfer of 1 hour 20 minutes to 1 hour 40 minutes on paved road. You take the Pan-American Highway north past Santa Rosa National Park to La Cruz, then the coastal road down to Bahía Salinas and Playa El Jobo."},
-    {"q": "How much is a private transfer from LIR to the JW Marriott Costa Elena?", "a": "Ruta Pacifico charges a fixed $160 per vehicle for 1 to 5 passengers, $180 for 6 to 9 and $240 for 10 to 12, in either direction. Taxes, flight tracking, child seats and a grocery stop on the way are included, and there is no surcharge for early or late flights."},
+    {"q": "How much is a private transfer from LIR to the JW Marriott Costa Elena?", "a": "Ruta Pacifico charges a fixed $170 per vehicle for 1 to 5 passengers, $190 for 6 to 9 and $250 for 10 to 12, in either direction. Taxes, flight tracking, child seats and a grocery stop on the way are included, and there is no surcharge for early or late flights."},
     {"q": "Is there a town near the JW Marriott Costa Elena?", "a": "No. The resort is alone on its beach inside the Costa Elena development. La Cruz, a small town with a supermarket and a few sodas, is about 20 minutes away; Playas del Coco is roughly an hour. Most guests stay on the all-inclusive and book a driver for day trips to Santa Rosa National Park, Rincón de la Vieja or the Papagayo gulf."}
   ]$j$::jsonb,
   $md$Every year or two a hotel opens in Guanacaste that changes where people ask us to drive them. In 2025 it was Nekajui on Peninsula Papagayo. This year it is the JW Marriott Costa Elena, which took its first guests on 10 September 2026 on Playa El Jobo, up in La Cruz, about as far north as you can go in Costa Rica before you reach Nicaragua. Marriott made the opening official on 6 October, and the bookings for the drive from Liberia Airport started arriving the same week. This is what the resort is, what changed from the hotel that stood there before, and what the trip from LIR is really like.
@@ -52,9 +52,9 @@ values
 | Formerly | Dreams Las Mareas, rebuilt in a $60 million transformation |
 | Distance from LIR | 75 km (47 mi), paved the whole way |
 | Drive time | 1 h 20 – 1 h 40 |
-| Private transfer, 1–5 passengers | $160 per vehicle, fixed |
-| Private transfer, 6–9 passengers | $180 per vehicle |
-| Private transfer, 10–12 passengers | $240 per vehicle |
+| Private transfer, 1–5 passengers | $170 per vehicle, fixed |
+| Private transfer, 6–9 passengers | $190 per vehicle |
+| Private transfer, 10–12 passengers | $250 per vehicle |
 
 ## The hotel that was there before
 
@@ -98,7 +98,7 @@ Live prices and booking are on the [LIR to JW Marriott Costa Elena route page](/
 
 | Option | Time to the hotel | Cost | Worth knowing |
 | --- | --- | --- | --- |
-| Private transfer | 1 h 20 – 1 h 40, direct | $160 fixed for 1–5 passengers | Flight tracked, child seats included, one grocery stop |
+| Private transfer | 1 h 20 – 1 h 40, direct | $170 fixed for 1–5 passengers | Flight tracked, child seats included, one grocery stop |
 | Hotel car service | Same drive | Premium rate through the concierge | Usually the most expensive option |
 | Rental car | Same drive plus pickup paperwork | $40–90 a day plus mandatory insurance and a deposit | Only pays off if you leave the resort every day; there is little to drive to |
 | Shared shuttle | Not offered to La Cruz on a fixed schedule | — | Shared vans serve Coco, Tamarindo and Flamingo, not Bahía Salinas |
@@ -144,13 +144,13 @@ on conflict (slug) do update set
 
 update public.blog_posts_ruta_pacifico set
   title_es = $t$Abrió el JW Marriott Costa Elena: cómo es el nuevo todo incluido del norte de Guanacaste y cómo llegar desde el Aeropuerto de Liberia$t$,
-  excerpt_es = $t$El antiguo Dreams Las Mareas reabrió el 10 de septiembre de 2026 como el primer JW Marriott todo incluido del mundo. Qué cambió con la inversión de $60 millones, dónde queda realmente Playa El Jobo, el viaje de hora y media desde LIR y el traslado privado fijo de $160.$t$,
+  excerpt_es = $t$El antiguo Dreams Las Mareas reabrió el 10 de septiembre de 2026 como el primer JW Marriott todo incluido del mundo. Qué cambió con la inversión de $60 millones, dónde queda realmente Playa El Jobo, el viaje de hora y media desde LIR y el traslado privado fijo de $170.$t$,
   cover_image_alt_es = 'Resort JW Marriott Costa Elena en Playa El Jobo, La Cruz, norte de Guanacaste',
   faqs_es = $j$[
     {"q": "¿Cuándo abrió el JW Marriott Costa Elena?", "a": "El resort empezó a recibir huéspedes el 10 de septiembre de 2026 y Marriott International hizo el anuncio oficial de apertura el 6 de octubre de 2026. Es el primer resort todo incluido de la marca JW Marriott en el mundo."},
     {"q": "¿El JW Marriott Costa Elena es el antiguo Dreams Las Mareas?", "a": "Sí. Es la misma playa, Playa El Jobo en La Cruz. La propiedad cambió de dueño en 2025 y se reconstruyó como JW Marriott con una inversión de $60 millones a cargo de Mullen Hospitality Management, el operador de la franquicia. Cualquier ruta o precio que hayas visto para Dreams Las Mareas aplica ahora al JW Marriott Costa Elena."},
     {"q": "¿A qué distancia está el JW Marriott Costa Elena del Aeropuerto de Liberia?", "a": "A unos 75 km (47 mi), un traslado privado de 1 hora 20 minutos a 1 hora 40 minutos por carretera asfaltada. Se toma la Interamericana al norte, pasando el Parque Nacional Santa Rosa hasta La Cruz, y luego la carretera costera que baja a Bahía Salinas y Playa El Jobo."},
-    {"q": "¿Cuánto cuesta un traslado privado de LIR al JW Marriott Costa Elena?", "a": "Ruta Pacifico cobra una tarifa fija de $160 por vehículo para 1 a 5 pasajeros, $180 para 6 a 9 y $240 para 10 a 12, en cualquiera de los dos sentidos. Incluye impuestos, seguimiento de vuelo, sillas para niños y una parada para víveres en el camino, y no hay recargo por vuelos de madrugada o de noche."},
+    {"q": "¿Cuánto cuesta un traslado privado de LIR al JW Marriott Costa Elena?", "a": "Ruta Pacifico cobra una tarifa fija de $170 por vehículo para 1 a 5 pasajeros, $190 para 6 a 9 y $250 para 10 a 12, en cualquiera de los dos sentidos. Incluye impuestos, seguimiento de vuelo, sillas para niños y una parada para víveres en el camino, y no hay recargo por vuelos de madrugada o de noche."},
     {"q": "¿Hay algún pueblo cerca del JW Marriott Costa Elena?", "a": "No. El resort está solo en su playa, dentro del desarrollo Costa Elena. La Cruz, un pueblo pequeño con supermercado y algunas sodas, queda a unos 20 minutos; Playas del Coco, a más o menos una hora. La mayoría de los huéspedes se queda en el todo incluido y reserva un chofer para paseos de un día al Parque Nacional Santa Rosa, Rincón de la Vieja o el golfo de Papagayo."}
   ]$j$::jsonb,
   content_md_es = $es$Cada uno o dos años abre en Guanacaste un hotel que cambia a dónde nos piden que llevemos a la gente. En 2025 fue Nekajui, en Península Papagayo. Este año es el JW Marriott Costa Elena, que recibió a sus primeros huéspedes el 10 de septiembre de 2026 en Playa El Jobo, en La Cruz, casi tan al norte como se puede ir en Costa Rica antes de llegar a Nicaragua. Marriott hizo oficial la apertura el 6 de octubre, y las reservas del viaje desde el Aeropuerto de Liberia empezaron a llegar esa misma semana. Esto es lo que es el resort, qué cambió respecto al hotel que estaba ahí antes y cómo es realmente el viaje desde LIR.
@@ -168,9 +168,9 @@ update public.blog_posts_ruta_pacifico set
 | Antes era | Dreams Las Mareas, reconstruido con una inversión de $60 millones |
 | Distancia desde LIR | 75 km (47 mi), asfaltado todo el camino |
 | Tiempo de viaje | 1 h 20 – 1 h 40 |
-| Traslado privado, 1–5 pasajeros | $160 por vehículo, fijo |
-| Traslado privado, 6–9 pasajeros | $180 por vehículo |
-| Traslado privado, 10–12 pasajeros | $240 por vehículo |
+| Traslado privado, 1–5 pasajeros | $170 por vehículo, fijo |
+| Traslado privado, 6–9 pasajeros | $190 por vehículo |
+| Traslado privado, 10–12 pasajeros | $250 por vehículo |
 
 ## El hotel que estaba antes
 
@@ -214,7 +214,7 @@ Los precios actualizados y la reserva están en la [página de la ruta LIR a JW 
 
 | Opción | Tiempo hasta el hotel | Costo | Conviene saber |
 | --- | --- | --- | --- |
-| Traslado privado | 1 h 20 – 1 h 40, directo | $160 fijo para 1–5 pasajeros | Vuelo monitoreado, sillas para niños incluidas, una parada para víveres |
+| Traslado privado | 1 h 20 – 1 h 40, directo | $170 fijo para 1–5 pasajeros | Vuelo monitoreado, sillas para niños incluidas, una parada para víveres |
 | Servicio de carro del hotel | El mismo trayecto | Tarifa premium a través del concierge | Suele ser la opción más cara |
 | Carro de alquiler | El mismo trayecto más trámites de entrega | $40–90 al día más seguro obligatorio y depósito | Solo compensa si sales del resort todos los días; hay poco a dónde manejar |
 | Shuttle compartido | No hay servicio con horario fijo a La Cruz | — | Las vans compartidas van al Coco, Tamarindo y Flamingo, no a Bahía Salinas |
@@ -256,12 +256,12 @@ update public.blog_posts_ruta_pacifico set
     'Up near the Nicaraguan border is Dreams Las Mareas, about an hour and a quarter from the airport and really a trip of its own.',
     'Up near the Nicaraguan border is the JW Marriott Costa Elena, the former Dreams Las Mareas, reopened in September 2026 as the brand''s first all-inclusive ([our guide to the new resort](/blog/jw-marriott-costa-elena-opens-guanacaste)); it is about an hour and a half from the airport and really a trip of its own.'),
     'Dreams Las Mareas and any hotel not listed here can be quoted on WhatsApp in a few minutes.',
-    'The JW Marriott Costa Elena ($160 from LIR, [route page](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) and any hotel not listed here can be quoted on WhatsApp in a few minutes.'),
+    'The JW Marriott Costa Elena ($170 from LIR, [route page](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) and any hotel not listed here can be quoted on WhatsApp in a few minutes.'),
   content_md_es = replace(replace(content_md_es,
     'Cerca de la frontera con Nicaragua está Dreams Las Mareas, a una hora y cuarto del aeropuerto y en realidad un viaje aparte.',
     'Cerca de la frontera con Nicaragua está el JW Marriott Costa Elena, el antiguo Dreams Las Mareas, reabierto en septiembre de 2026 como el primer todo incluido de la marca ([nuestra guía del nuevo resort](/blog/jw-marriott-costa-elena-opens-guanacaste)); queda a una hora y media del aeropuerto y en realidad es un viaje aparte.'),
     'Dreams Las Mareas y cualquier hotel que no aparezca aquí se cotiza por WhatsApp en pocos minutos.',
-    'El JW Marriott Costa Elena ($160 desde LIR, [página de la ruta](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) y cualquier hotel que no aparezca aquí se cotiza por WhatsApp en pocos minutos.')
+    'El JW Marriott Costa Elena ($170 desde LIR, [página de la ruta](/private-shuttle/lir-liberia-int-airport-to-jw-marriott-costa-elena-la-cruz)) y cualquier hotel que no aparezca aquí se cotiza por WhatsApp en pocos minutos.')
 where slug = 'best-hotels-guanacaste-by-zone-liberia-airport-transfer';
 
 -- Check:
