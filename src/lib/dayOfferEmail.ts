@@ -17,6 +17,12 @@ import { DAY_OFFER_EMAIL } from "@/i18n/dayOfferEmail";
 
 /** The email lands this long after the booking emails. */
 export const DAY_OFFER_DELAY_MS = 24 * 60 * 60 * 1000;
+/**
+ * A one-way booking also gets "your way back?" (src/lib/returnOfferEmail.ts)
+ * a day after: this one then waits a second day, so the customer never
+ * receives two offers on the same morning.
+ */
+export const DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS = 48 * 60 * 60 * 1000;
 
 const SITE_URL = "https://rutapacifico.com";
 const ORANGE = "#e36414";
@@ -135,14 +141,20 @@ export function renderDayOfferEmail(
 /**
  * Queue the offer for a day after the booking emails, when the trip has a
  * day that fits. Returns whether an email was scheduled. Never throws.
+ * `delayMs` is how long after `now` it lands; with a longer delay the days
+ * are judged as of a day before it lands, exactly as with the usual one.
  */
-export async function scheduleDayOfferEmail(b: BookingEmailInput, now: Date = new Date()): Promise<boolean> {
+export async function scheduleDayOfferEmail(
+  b: BookingEmailInput,
+  now: Date = new Date(),
+  delayMs: number = DAY_OFFER_DELAY_MS,
+): Promise<boolean> {
   try {
     if (!/\S+@\S+\.\S+/.test(b.email || "")) return false;
-    const offers = dayOffersFor(b.trips, now);
+    const offers = dayOffersFor(b.trips, new Date(now.getTime() + delayMs - DAY_OFFER_DELAY_MS));
     if (offers.length === 0) return false;
     const { subject, html, text } = renderDayOfferEmail(b, offers);
-    const scheduledAt = new Date(now.getTime() + DAY_OFFER_DELAY_MS).toISOString();
+    const scheduledAt = new Date(now.getTime() + delayMs).toISOString();
     const r = await sendEmail({ to: b.email, subject, html, text, scheduledAt });
     if (!r.ok) console.error("[Email] Day-offer schedule failed:", r.error);
     return r.ok;

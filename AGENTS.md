@@ -84,3 +84,28 @@ vuelve a comprobar la fecha al pagar. Grupos de 6 o más se cotizan por
 WhatsApp. Los mismos productos existen en Can't Wait Travel
 (`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
 los dos.
+
+# Correos automáticos al cliente
+
+Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
+10-12-2026): lo que existe en Can't Wait Travel existe aquí.
+
+- Al pagar: confirmación con el comprobante (`src/lib/bookingEmails.ts`).
+- 20 minutos después: el viaje paso a paso (`src/lib/howItWorksEmail.ts`).
+- 1 día después, solo a quien pagó un único tramo y viaja en 8 días o más:
+  la oferta del regreso, con el precio de la ruta inversa para su vehículo
+  (`src/lib/returnOfferEmail.ts`).
+- 1 día después: la oferta del día completo; sale a las 48 horas si también
+  va la del regreso (`src/lib/dayOfferEmail.ts`).
+- El día anterior al servicio, a las 10:00 a. m. de Costa Rica: el
+  recordatorio (`src/lib/reminderEmail.ts`, cron
+  `/api/cron/booking-reminder` en `vercel.json`). Lee el panel
+  (`admin_bookings`, `company = 'ruta'`, estado confirmado, con correo), así
+  que incluye las reservas que el dueño metió a mano. No sale si se reservó
+  con 2 días o menos de anticipación.
+- Si la tarjeta falla: aviso al cliente con el enlace para reintentar
+  (`src/lib/paymentFailedEmails.ts`).
+
+Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
+`cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana
+para el dueño lo envía Can't Wait Travel e incluye los cobros de Ruta.

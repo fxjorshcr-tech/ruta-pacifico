@@ -12,7 +12,12 @@ import {
 import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { BOOKING_EMAIL } from "@/i18n/emails";
 import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
-import { scheduleDayOfferEmail } from "@/lib/dayOfferEmail";
+import {
+  DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS,
+  DAY_OFFER_DELAY_MS,
+  scheduleDayOfferEmail,
+} from "@/lib/dayOfferEmail";
+import { scheduleReturnOfferEmail } from "@/lib/returnOfferEmail";
 
 /**
  * The two booking emails (customer + internal copy), shared by
@@ -460,6 +465,24 @@ export interface SendBookingEmailsResult {
  * would alert the team again). With no customer address the customer send
  * is reported as failed without calling the provider.
  */
+/**
+ * The offers of a paid booking: "your way back?" for a one-way
+ * (src/lib/returnOfferEmail.ts) a day later, and the full-day services that
+ * fit the trip (src/lib/dayOfferEmail.ts) a day later too, or two days
+ * later when the first one goes. Never throws.
+ */
+async function queuePaidOffers(b: BookingEmailInput): Promise<void> {
+  const now = new Date();
+  const returnQueued = await scheduleReturnOfferEmail(b, now);
+  // The day offer of this booking went out with its "payment pending" emails.
+  if (b.pendingEmailsSent) return;
+  await scheduleDayOfferEmail(
+    b,
+    now,
+    returnQueued ? DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS : DAY_OFFER_DELAY_MS,
+  );
+}
+
 export async function sendBookingEmails(
   b: BookingEmailInput,
   opts: { skipAdmin?: boolean } = {},
@@ -505,8 +528,11 @@ export async function sendBookingEmails(
   if (customer.ok) {
     // "Your trip, step by step" follows ~20 minutes later (customer only).
     void scheduleHowItWorksEmail(b);
-    // A day later, the full-day services that fit the trip (src/lib/dayOfferEmail.ts).
-    if (!(b.paid && b.pendingEmailsSent)) void scheduleDayOfferEmail(b);
+    // A day later, the offers that fit the trip. A paid booking is waited
+    // for: its emails go out after the response to the bank (the payment
+    // callback sends them in `after`), so nobody is kept waiting.
+    if (b.paid) await queuePaidOffers(b);
+    else void scheduleDayOfferEmail(b);
   }
   return { customer, admin };
 }
