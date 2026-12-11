@@ -45,6 +45,32 @@ const IMPORTANT_ES = [
   "Cambios gratis hasta 48 h antes",
 ];
 
+/** The same two lists for a full-day service (trip.dayService): no luggage or courtesy-stop lines. */
+const DAY_INCLUDED_EN = [
+  "Private van with A/C, only your group",
+  "Bilingual driver with you all day",
+  "Pickup and return at your hotel",
+  "Fuel and 13% VAT",
+];
+const DAY_INCLUDED_ES = [
+  "Van privada con aire acondicionado, solo tu grupo",
+  "Chofer bilingüe contigo todo el día",
+  "Recogida y regreso en tu hotel",
+  "Combustible y 13% de IVA",
+];
+const DAY_IMPORTANT_EN = [
+  "Meals, entrance fees and activities are paid at each place",
+  "Baby car seats & boosters free",
+  "No refund within 48h of pickup",
+  "Free changes up to 48h before",
+];
+const DAY_IMPORTANT_ES = [
+  "Comidas, entradas y actividades se pagan en cada lugar",
+  "Sillas para niños y boosters gratis",
+  "Sin reembolso dentro de las 48 h previas a la recogida",
+  "Cambios gratis hasta 48 h antes",
+];
+
 /** /private-shuttle/checkout */
 export const CHECKOUT = defineCopy({
   en: {
@@ -112,6 +138,13 @@ export const CHECKOUT = defineCopy({
     included: INCLUDED_EN,
     importantTitle: "Important Information",
     important: IMPORTANT_EN,
+    /** Wording for a full-day service (trip.dayService) in place of the shuttle lines. */
+    day: {
+      intro: "Review your day and complete your booking.",
+      total: "Total (1 day)",
+      included: DAY_INCLUDED_EN,
+      important: DAY_IMPORTANT_EN,
+    },
     errors: {
       tooSoon: (date: string, from: string, to: string) =>
         `${date} is too soon for ${from} → ${to}. ${LEAD_TIME_MESSAGE} Please edit that trip and pick a later date.`,
@@ -183,6 +216,12 @@ export const CHECKOUT = defineCopy({
     included: INCLUDED_ES,
     importantTitle: "Información importante",
     important: IMPORTANT_ES,
+    day: {
+      intro: "Revisa tu día y completa tu reserva.",
+      total: "Total (1 día)",
+      included: DAY_INCLUDED_ES,
+      important: DAY_IMPORTANT_ES,
+    },
     errors: {
       tooSoon: (date: string, from: string, to: string) =>
         `${date} es muy pronto para ${from} → ${to}. ${LEAD_TIME_MESSAGE_ES} Por favor edita ese viaje y elige una fecha posterior.`,
@@ -240,6 +279,14 @@ export const CONFIRMATION = defineCopy({
     included: INCLUDED_EN,
     importantTitle: "Important Information",
     important: IMPORTANT_EN,
+    /** Wording for a full-day service (trip.dayService) in place of the shuttle lines. */
+    day: {
+      heading: "Your Day",
+      total: "Total (1 day)",
+      included: DAY_INCLUDED_EN,
+      important: DAY_IMPORTANT_EN,
+      paidThanks: (name: string) => `Thank you, ${name}! Your payment went through and your day is confirmed.`,
+    },
     whatsappText: (code: string, routes: string) =>
       `Hi! I just submitted booking ${code} (${routes}) and haven't received the payment link by email yet. Could you check, please?`,
     whatsappCta: "Haven't received it? Message us on WhatsApp",
@@ -307,6 +354,13 @@ export const CONFIRMATION = defineCopy({
     included: INCLUDED_ES,
     importantTitle: "Información importante",
     important: IMPORTANT_ES,
+    day: {
+      heading: "Tu día",
+      total: "Total (1 día)",
+      included: DAY_INCLUDED_ES,
+      important: DAY_IMPORTANT_ES,
+      paidThanks: (name: string) => `¡Gracias, ${name}! Tu pago se procesó y tu día queda confirmado.`,
+    },
     whatsappText: (code: string, routes: string) =>
       `¡Hola! Acabo de enviar la reserva ${code} (${routes}) y todavía no me llega el enlace de pago al correo. ¿Me lo pueden revisar, por favor?`,
     whatsappCta: "¿No te llegó? Escríbenos por WhatsApp",

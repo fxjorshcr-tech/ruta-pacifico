@@ -72,6 +72,16 @@ export const BOOKING_EMAIL = defineCopy({
       "Baby seats &amp; boosters at no extra cost — just reply with ages",
       "1 large bag + 1 carry-on per traveler included",
     ],
+    /** Wording for a full-day service (trip.dayService) in place of the shuttle lines. */
+    day: {
+      heading: "Your day",
+      total: "Total &middot; 1 day",
+      step3: {
+        title: "Your driver, on time",
+        body: "The van waits at your hotel at the time you chose and stays with you for the day.",
+      },
+      goodToKnowLast: "Meals, entrance fees and activities are paid at each place",
+    },
     footerAddress: "Liberia, Guanacaste &middot; Costa Rica",
     footerCode: "Booking code",
     footerKeep: "Keep this email for your records.",
@@ -150,6 +160,15 @@ export const BOOKING_EMAIL = defineCopy({
       "Sillas para niños y boosters sin costo extra — solo respóndenos con las edades",
       "1 maleta grande + 1 de mano por pasajero incluidas",
     ],
+    day: {
+      heading: "Tu día",
+      total: "Total &middot; 1 día",
+      step3: {
+        title: "Tu chofer, puntual",
+        body: "La van te espera en tu hotel a la hora que elegiste y se queda contigo durante el día.",
+      },
+      goodToKnowLast: "Comidas, entradas y actividades se pagan en cada lugar",
+    },
     footerAddress: "Liberia, Guanacaste &middot; Costa Rica",
     footerCode: "Código de reserva",
     footerKeep: "Guarda este correo para tus registros.",

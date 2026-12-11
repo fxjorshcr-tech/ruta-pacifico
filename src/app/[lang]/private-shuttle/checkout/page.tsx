@@ -95,6 +95,8 @@ export default function CheckoutPage() {
 
   const trips = resume ? resume.trips : cart;
   const total = resume ? getCartTotal(resume.trips) : getCartTotal(cart);
+  // A full-day service reads as "your day": no luggage or courtesy-stop lines.
+  const isDay = trips.length > 0 && trips.every((trip) => trip.dayService);
 
   useEffect(() => {
     let payId: string | null = null;
@@ -364,7 +366,7 @@ export default function CheckoutPage() {
             {t.title}
           </h1>
           <p className="mt-3 text-white/70">
-            {t.intro(trips.length)}
+            {isDay ? t.day.intro : t.intro(trips.length)}
           </p>
         </div>
       </section>
@@ -657,7 +659,7 @@ export default function CheckoutPage() {
               <div className="sticky top-24 space-y-6">
                 <div className="rounded-2xl border border-sunset-orange/20 bg-sunset-orange/5 p-6">
                   <div className="text-sm text-foreground/60">
-                    {t.total(trips.length)}
+                    {isDay ? t.day.total : t.total(trips.length)}
                   </div>
                   <div className="mt-1 text-3xl font-bold text-sunset-orange">${total}</div>
                   <div className="text-xs text-foreground/40">{t.vat}</div>
@@ -670,7 +672,7 @@ export default function CheckoutPage() {
                 <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
                   <h3 className="text-sm font-bold text-foreground">{t.includedTitle}</h3>
                   <ul className="mt-3 space-y-2.5">
-                    {t.included.map((item) => (
+                    {(isDay ? t.day.included : t.included).map((item) => (
                       <li key={item} className="flex items-center gap-2.5 text-sm text-foreground/70">
                         <svg className="h-4 w-4 shrink-0 text-sunset-orange" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
@@ -685,7 +687,7 @@ export default function CheckoutPage() {
                 <div className="rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
                   <h3 className="text-sm font-bold text-foreground">{t.importantTitle}</h3>
                   <ul className="mt-3 space-y-2.5">
-                    {t.important.map((item) => (
+                    {(isDay ? t.day.important : t.important).map((item) => (
                       <li key={item} className="flex items-center gap-2.5 text-sm text-foreground/70">
                         <svg className="h-4 w-4 shrink-0 text-foreground/30" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />

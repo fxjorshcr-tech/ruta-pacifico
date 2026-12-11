@@ -173,6 +173,8 @@ function customerEmailHtml(
   const firstName = escapeHtml(b.name.split(" ")[0] || b.name);
   const code = escapeHtml(b.confirmationCode);
   const tripsCount = b.trips.length;
+  // A full-day service reads as "your day", not "your shuttle".
+  const isDay = tripsCount > 0 && b.trips.every((trip) => trip.dayService);
   const internalHeader = opts.internalHeader ?? "";
   const preheader = opts.preheader ?? (p ?? t).preheader(code, firstName);
   return `
@@ -276,7 +278,7 @@ function customerEmailHtml(
             <!-- Trip cards -->
             <tr>
               <td style="padding:24px 32px 0;">
-                <h2 style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#888;">${t.shuttles(tripsCount)}</h2>
+                <h2 style="margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#888;">${isDay ? t.day.heading : t.shuttles(tripsCount)}</h2>
                 ${tripCardsHtml(b.trips, locale)}
               </td>
             </tr>
@@ -290,7 +292,7 @@ function customerEmailHtml(
                       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                         <tr>
                           <td style="vertical-align:middle;">
-                            <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);">${t.total(tripsCount)}</div>
+                            <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);">${isDay ? t.day.total : t.total(tripsCount)}</div>
                             <div style="margin-top:2px;font-size:11px;color:rgba(255,255,255,.4);">${t.vat}</div>
                           </td>
                           <td style="text-align:right;vertical-align:middle;">
@@ -332,8 +334,8 @@ function customerEmailHtml(
                       <div style="width:30px;height:30px;line-height:30px;background:#e36414;color:#fff;border-radius:50%;text-align:center;font-size:13px;font-weight:700;">3</div>
                     </td>
                     <td style="padding:0;vertical-align:top;">
-                      <div style="font-size:14px;font-weight:700;color:#1a1a1a;">${t.steps[2].title}</div>
-                      <div style="margin-top:2px;font-size:13px;line-height:1.55;color:#666;">${t.steps[2].body}</div>
+                      <div style="font-size:14px;font-weight:700;color:#1a1a1a;">${(isDay ? t.day.step3 : t.steps[2]).title}</div>
+                      <div style="margin-top:2px;font-size:13px;line-height:1.55;color:#666;">${(isDay ? t.day.step3 : t.steps[2]).body}</div>
                     </td>
                   </tr>
                 </table>
@@ -377,7 +379,7 @@ function customerEmailHtml(
                 <ul style="margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7;color:#555;">
                   <li>${t.goodToKnowItems[0]}</li>
                   <li>${t.goodToKnowItems[1]}</li>
-                  <li>${t.goodToKnowItems[2]}</li>
+                  <li>${isDay ? t.day.goodToKnowLast : t.goodToKnowItems[2]}</li>
                 </ul>
               </td>
             </tr>
