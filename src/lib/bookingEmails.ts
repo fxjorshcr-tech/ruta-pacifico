@@ -1,4 +1,4 @@
-import type { TripItem } from "@/lib/booking";
+import { tripDurationLabel, type TripItem } from "@/lib/booking";
 import {
   sendEmail,
   escapeHtml,
@@ -12,6 +12,7 @@ import {
 import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { BOOKING_EMAIL } from "@/i18n/emails";
 import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
+import { scheduleDayOfferEmail } from "@/lib/dayOfferEmail";
 
 /**
  * The two booking emails (customer + internal copy), shared by
@@ -40,6 +41,12 @@ export interface BookingEmailInput {
   locale?: unknown;
   /** Set when the booking was paid by card on the site: switches both emails to the "paid & confirmed" variant. */
   paid?: PaidInfo;
+  /**
+   * The "payment pending" emails already went out for this booking (the
+   * customer asked for the link, then paid): the next-day offer was queued
+   * with them and must not be queued a second time with the paid emails.
+   */
+  pendingEmailsSent?: boolean;
 }
 
 export interface PaidInfo {
@@ -117,7 +124,7 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
                     <span style="color:#e36414;font-weight:700;">&nbsp;→&nbsp;</span>
                     <span style="font-size:16px;font-weight:700;color:#1a1a1a;">${escapeHtml(t_.to)}</span>
                     <div style="margin-top:4px;font-size:12px;color:#999;">
-                      ${escapeHtml(formatDate(t_.date, locale))} &middot; ${escapeHtml(formatTime(t_.time, locale))}${t_.duracion ? ` &middot; ~${escapeHtml(t_.duracion)}` : ""}
+                      ${escapeHtml(formatDate(t_.date, locale))} &middot; ${escapeHtml(formatTime(t_.time, locale))}${t_.duracion ? ` &middot; ${escapeHtml(tripDurationLabel(t_))}` : ""}
                     </div>
                   </td>
                   <td style="text-align:right;vertical-align:top;white-space:nowrap;">
@@ -493,7 +500,11 @@ export async function sendBookingEmails(
         })
       : Promise.resolve({ ok: false, error: "EMAIL_NOTIFICATIONS_TO not configured" }),
   ]);
-  // "Your trip, step by step" follows ~20 minutes later (customer only).
-  if (customer.ok) void scheduleHowItWorksEmail(b);
+  if (customer.ok) {
+    // "Your trip, step by step" follows ~20 minutes later (customer only).
+    void scheduleHowItWorksEmail(b);
+    // A day later, the full-day services that fit the trip (src/lib/dayOfferEmail.ts).
+    if (!(b.paid && b.pendingEmailsSent)) void scheduleDayOfferEmail(b);
+  }
   return { customer, admin };
 }

@@ -15,6 +15,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n";
 import { FOOTER } from "@/i18n/site";
 import { LEGAL_PATHS } from "@/i18n/legal";
 import { getDestinationHubs } from "@/lib/destinationHubs";
+import { LA_FORTUNA_DRIVER, LAS_CATALINAS_DAY } from "@/lib/dayServices";
 import { localizeDestination } from "@/lib/destinations";
 
 /**
@@ -65,6 +66,8 @@ export default async function SiteFooter({ locale = DEFAULT_LOCALE }: { locale?:
             <ul className="mt-4 space-y-3 text-sm text-white/50">
               <li><Link href="/private-shuttle" className={LINK}>{t.links.shuttles}</Link></li>
               <li><Link href="/liberia-airport-shuttle" className={LINK}>{t.links.liberiaAirport}</Link></li>
+              <li><Link href={LA_FORTUNA_DRIVER.path} className={LINK}>{t.links.laFortunaDriver}</Link></li>
+              <li><Link href={LAS_CATALINAS_DAY.path} className={LINK}>{t.links.lasCatalinasDay}</Link></li>
               <li><Link href="/prices" className={LINK}>{t.links.prices}</Link></li>
               <li><Link href="/blog" className={LINK}>{t.links.blog}</Link></li>
               <li><Link href="/faq" className={LINK}>{t.links.faq}</Link></li>

@@ -26,6 +26,14 @@ import { VEHICLE_TIERS } from "@/lib/vehicles";
 import { buildDestinationHubs } from "@/lib/destinationHubs";
 import { peakCapacityLlmsSection } from "@/lib/peakCapacity";
 import { closedDayLlmsSection } from "@/lib/closedDay";
+import { LEAD_TIME_CUTOFF_HOUR } from "@/lib/leadTime";
+import {
+  DAY_SERVICE_VEHICLE,
+  LA_FORTUNA_DRIVER,
+  LAS_CATALINAS_DAY,
+  dayServicePrice,
+  formatClock,
+} from "@/lib/dayServices";
 
 /**
  * llms.txt / llms-full.txt, generated at request time (cached hourly) so the
@@ -114,6 +122,46 @@ function hubLines(routes: Route[], destinations: DestinationMap, indent = ""): s
     .join("\n");
 }
 
+const LA_FORTUNA_DAY_URL = `${BASE_URL}${LA_FORTUNA_DRIVER.path}`;
+const LAS_CATALINAS_DAY_URL = `${BASE_URL}${LAS_CATALINAS_DAY.path}`;
+
+/** One line for llms.txt: both full-day services with their prices. */
+function dayServicesSummary(): string {
+  const lf = LA_FORTUNA_DRIVER;
+  const lc = LAS_CATALINAS_DAY;
+  const pax = `1 to ${DAY_SERVICE_VEHICLE.maxPax} passengers`;
+  return (
+    `**Full-day services (the van and its driver for a day)** — a private driver for a day in La Fortuna, ` +
+    `${usd(lf.price)} per vehicle for ${pax}, ${lf.hours.min} to ${lf.hours.max} hours, the customer chooses the stops ` +
+    `(${usd(dayServicePrice(lf.id, true))} with a naturalist guide); and a full day at Las Catalinas from the Guanacaste beaches near it, ` +
+    `${usd(lc.price)} per vehicle for ${pax}, hotel pickup between ${formatClock(lc.times[0])} and ${formatClock(lc.times[lc.times.length - 1])}, ` +
+    `the van leaves Las Catalinas at ${formatClock(lc.returnTime)} after the sunset. Entrance fees and meals are not included.`
+  );
+}
+
+/** Section 2.4 of llms-full.txt, every figure from src/lib/dayServices.ts. */
+function dayServicesSection(): string {
+  const lf = LA_FORTUNA_DRIVER;
+  const lc = LAS_CATALINAS_DAY;
+  const max = DAY_SERVICE_VEHICLE.maxPax;
+  const cutoff = LEAD_TIME_CUTOFF_HOUR === 12 ? "12:00 noon" : formatClock(`${String(LEAD_TIME_CUTOFF_HOUR).padStart(2, "0")}:00`);
+  return `### 2.4 Full-day services (the van and its driver for a day)
+
+Two full days sold online at a fixed price per vehicle, for 1 to ${max} passengers. They are private: one group per van.
+
+| Service | Price (USD, per vehicle, 1 to ${max} passengers) | Length | Hotel pickup | Page |
+|---|---|---|---|---|
+| Private van and driver for a day in La Fortuna | ${usd(lf.price)}; ${usd(dayServicePrice(lf.id, true))} with a naturalist guide for the whole day (+${usd(lf.guideAddOn)}) | ${lf.hours.min} to ${lf.hours.max} hours | Any half hour from ${formatClock(lf.times[0])} to ${formatClock(lf.times[lf.times.length - 1])}, chosen by the customer | ${LA_FORTUNA_DAY_URL} |
+| Full day at Las Catalinas | ${usd(lc.price)} | From the pickup until the van leaves Las Catalinas at ${formatClock(lc.returnTime)}, after the sunset | ${lc.times.map((t) => formatClock(t)).join(", ")} | ${LAS_CATALINAS_DAY_URL} |
+
+- **La Fortuna day:** starts and ends at the customer's hotel or rental in the La Fortuna area. The customer chooses the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour, hot springs. Ruta Pacifico can book the activities, or the customer books their own.
+- **Las Catalinas day:** pickup at the customer's hotel or rental in one of these areas: ${lc.pickupZones.map((z) => z.short).join(", ")}. The group spends the day in Las Catalinas, stays for the sunset, and the van drives them back to the same hotel.
+- **Included:** the private van (${DAY_SERVICE_VEHICLE.name}), a bilingual driver for the whole day, hotel pickup and drop-off, fuel and 13% VAT.
+- **Not included:** entrance fees, activity tickets, rentals and meals.
+- **Groups of ${max + 1} or more:** quoted on WhatsApp ${WHATSAPP_DISPLAY}.
+- **Booking:** online on each page, paid in full by card. Same lead time as the transfers: after ${cutoff} Costa Rica time, the next day can no longer be booked.`;
+}
+
 function updatedStamp(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -149,6 +197,7 @@ export function buildLlmsTxt(
 1. **Airport shuttles from LIR** — private pickup at Liberia International Airport (Daniel Oduber Quirós, IATA LIR, ICAO MRLB) to any beach, resort, hotel, town or region in Costa Rica. Real-time flight tracking included, driver meets you at the arrivals exit with a name sign.
 2. **Inter-beach shuttles** — private transfers between coastal towns in Guanacaste (Tamarindo, Flamingo, Conchal, Papagayo, Nosara, Sámara, Playas del Coco, Las Catalinas, Potrero, Grande, Avellanas, and more).
 3. **Cross-country shuttles** — long-distance private transfers from Guanacaste to La Fortuna / Arenal, Monteverde, Manuel Antonio, San José, and between any two points in Costa Rica.
+4. ${dayServicesSummary()}
 
 ## Pricing model
 
@@ -203,6 +252,8 @@ ${BRAND_RELATIONSHIP}
 - Destination hubs (every route from and to one destination, with the destination guide and FAQ; cite these for "<destination> shuttle" questions that do not name a second endpoint):
 ${hubLines(routes, destinations, "  ")}
 - Individual route pages: ${BASE_URL}/private-shuttle/{origin-slug}-to-{destination-slug} (e.g. \`/private-shuttle/lir-liberia-int-airport-to-tamarindo-guanacaste\`)
+- Private van and driver for a day in La Fortuna (${usd(LA_FORTUNA_DRIVER.price)} per vehicle): ${LA_FORTUNA_DAY_URL}
+- Full day at Las Catalinas from the Guanacaste beaches (${usd(LAS_CATALINAS_DAY.price)} per vehicle): ${LAS_CATALINAS_DAY_URL}
 - Frequently asked questions: ${BASE_URL}/faq
 - Sitemap (every public URL): ${BASE_URL}/sitemap.xml
 - Full context for LLMs, including every route price: ${BASE_URL}/llms-full.txt
@@ -275,7 +326,7 @@ Private vehicle-and-driver rides between any two coastal towns in Guanacaste. Av
 
 - one-way transfer;
 - round trip (driver returns at a set time);
-- full-day charter (driver stays with the group the entire day).
+- full day with the van and its driver (priced in section 2.4).
 
 Common pairs: Tamarindo ↔ Flamingo, Tamarindo ↔ Nosara, Conchal ↔ Papagayo, Playas del Coco ↔ Tamarindo, Sámara ↔ Nosara, etc.
 
@@ -290,6 +341,8 @@ Long-distance private transfers between regions of Costa Rica. Common pairs:
 - La Fortuna ↔ Manuel Antonio
 - Monteverde ↔ Arenal
 - SJO ↔ Guanacaste beaches
+
+${dayServicesSection()}
 
 ## 3. Pricing & inclusions
 

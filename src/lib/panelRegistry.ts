@@ -92,7 +92,9 @@ export async function registerBookingInPanel(
       service_date: trip.date,
       pickup_time: trip.time || null,
       pickup_location: placeLabel(trip.from, trip.pickup) || null,
-      dropoff_location: placeLabel(trip.to, trip.dropoff) || null,
+      // A full-day service has no drop-off place: `to` is the service
+      // itself ("Full day at Las Catalinas (return at 6:30 PM)"), kept whole.
+      dropoff_location: (trip.dayService ? trip.to.trim() : placeLabel(trip.to, trip.dropoff)) || null,
       adults: trip.adults || 0,
       children: trip.children || 0,
       flight_info: trip.flight?.trim() || null,

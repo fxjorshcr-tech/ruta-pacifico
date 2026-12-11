@@ -10,6 +10,7 @@ import {
   BOOKING_STORAGE_KEY,
   formatDate,
   formatTime,
+  tripDurationLabel,
   type TripItem,
 } from "@/lib/booking";
 import { isVehicleKey, vehicleTierCopy } from "@/lib/vehicles";
@@ -291,7 +292,7 @@ export default function ConfirmationPage() {
                           {trip.from} → {trip.to}
                         </div>
                         {trip.duracion && (
-                          <div className="text-xs text-foreground/40">~{trip.duracion}</div>
+                          <div className="text-xs text-foreground/40">{tripDurationLabel(trip)}</div>
                         )}
                       </div>
                     </div>

@@ -93,6 +93,7 @@ export function rpBookingToEmailInput(row: RpBookingRow, paid?: PaidInfo): Booki
     createdAt: row.created_at,
     locale: row.locale ?? "en",
     paid,
+    pendingEmailsSent: !!row.pending_emails_sent_at,
   };
 }
 

@@ -155,6 +155,8 @@ export const FOOTER = defineCopy({
     links: {
       shuttles: "Private shuttles",
       liberiaAirport: "Liberia Airport (LIR) shuttle",
+      laFortunaDriver: "Private driver in La Fortuna",
+      lasCatalinasDay: "Las Catalinas day trip",
       prices: "Prices",
       blog: "Travel guide",
       faq: "FAQ",
@@ -195,6 +197,8 @@ export const FOOTER = defineCopy({
     links: {
       shuttles: "Shuttles privados",
       liberiaAirport: "Shuttle Aeropuerto de Liberia (LIR)",
+      laFortunaDriver: "Chofer privado en La Fortuna",
+      lasCatalinasDay: "Día en Las Catalinas",
       prices: "Precios",
       blog: "Guía de viaje",
       faq: "Preguntas frecuentes",

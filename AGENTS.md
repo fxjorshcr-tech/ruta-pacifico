@@ -62,3 +62,25 @@ Las redes se publican así (regla del dueño, 09-12-2026):
   subida con las fotos 4:5 y un texto por red.
 - Google Business va aparte, como novedad con foto horizontal y el botón
   «Más información» apuntando al artículo.
+
+# Servicios de día completo
+
+Además de los traslados, el sitio vende dos días completos con la van y su
+chofer, con pago en línea (regla del dueño, 10-12-2026):
+
+- Chofer privado por un día en La Fortuna (`/private-driver-la-fortuna`):
+  US$250 de 1 a 5 pasajeros, de 8 a 10 horas; con guía naturalista todo el
+  día, US$300.
+- Día completo en Las Catalinas (`/las-catalinas-day-trip`): US$275 de 1 a
+  5 pasajeros, recogida en el hotel a las 10:00, 10:30 u 11:00 a. m. y
+  salida de Las Catalinas a las 6:30 p. m.
+
+Precios, horas y zonas de recogida viven solo en `src/lib/dayServices.ts`;
+las páginas, `/api/day-service`, el correo de oferta del día siguiente
+(`src/lib/dayOfferEmail.ts`) y llms.txt los leen de ahí. El precio nunca
+llega del navegador. Se reserva con la misma regla de los traslados (antes
+del mediodía de Costa Rica para el día siguiente) y `/api/powertranz/start`
+vuelve a comprobar la fecha al pagar. Grupos de 6 o más se cotizan por
+WhatsApp. Los mismos productos existen en Can't Wait Travel
+(`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
+los dos.
