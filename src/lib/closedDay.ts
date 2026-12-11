@@ -34,9 +34,10 @@ export const CLOSED_DAY = {
 
   /**
    * The days of DATES that are closed on every route, Liberia Airport
-   * included (owner, 08-12-2026: December 29 takes no more sales at all).
+   * included (owner, 08-12-2026: December 29 takes no more sales at all;
+   * owner, 11-12-2026: December 26 neither).
    */
-  FULL_DATES: ["2026-12-29"] as readonly string[],
+  FULL_DATES: ["2026-12-26", "2026-12-29"] as readonly string[],
 } as const;
 
 type Lang = Locale;
