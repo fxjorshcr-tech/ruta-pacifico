@@ -138,6 +138,8 @@ export default function ConfirmationPage() {
   }
 
   const isPaid = paidFromUrl || booking.paid === true;
+  // A full-day service reads as "your day", not "your shuttle".
+  const isDay = booking.trips.length > 0 && booking.trips.every((trip) => trip.dayService);
   const routesLabel = booking.trips.map((trip) => `${trip.from} → ${trip.to}`).join(", ");
   const whatsappText = isPaid
     ? t.paid.whatsappText(booking.confirmationCode, routesLabel)
@@ -166,7 +168,7 @@ export default function ConfirmationPage() {
             {isPaid ? t.paid.title : t.title}
           </h1>
           <p className="mt-3 text-white/70">
-            {isPaid ? t.paid.thanks(booking.name) : t.thanks(booking.name)}
+            {isPaid ? (isDay ? t.day.paidThanks(booking.name) : t.paid.thanks(booking.name)) : t.thanks(booking.name)}
           </p>
           <div className="mt-5 inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-2.5 text-sm backdrop-blur-sm border border-white/10">
             <span className="text-white/60">{t.codeLabel}</span>
@@ -272,7 +274,7 @@ export default function ConfirmationPage() {
         {/* Shuttles */}
         <div className="mt-8 rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
           <h2 className="text-lg font-bold text-foreground">
-            {t.shuttles(booking.trips.length)}
+            {isDay ? t.day.heading : t.shuttles(booking.trips.length)}
           </h2>
 
           <div className="mt-5 space-y-4">
@@ -341,7 +343,7 @@ export default function ConfirmationPage() {
           <div className="mt-6 flex items-center justify-between rounded-2xl bg-foreground p-5">
             <div>
               <div className="text-sm text-white/60">
-                {t.total(booking.trips.length)}
+                {isDay ? t.day.total : t.total(booking.trips.length)}
               </div>
               <div className="text-xs text-white/40">{t.vat}</div>
             </div>
@@ -388,7 +390,7 @@ export default function ConfirmationPage() {
           <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
             <h3 className="text-sm font-bold text-foreground">{t.includedTitle}</h3>
             <ul className="mt-4 space-y-3">
-              {t.included.map((text, i) => (
+              {(isDay ? t.day.included : t.included).map((text, i) => (
                 <li key={text} className="flex items-center gap-3 text-sm text-foreground/70">
                   <svg className="h-4 w-4 shrink-0 text-sunset-orange" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d={INCLUDED_ICONS[i]} />
@@ -402,7 +404,7 @@ export default function ConfirmationPage() {
           <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
             <h3 className="text-sm font-bold text-foreground">{t.importantTitle}</h3>
             <ul className="mt-4 space-y-3">
-              {t.important.map((text, i) => (
+              {(isDay ? t.day.important : t.important).map((text, i) => (
                 <li key={text} className="flex items-center gap-3 text-sm text-foreground/70">
                   <svg className="h-4 w-4 shrink-0 text-foreground/40" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" d={IMPORTANT_ICONS[i]} />
