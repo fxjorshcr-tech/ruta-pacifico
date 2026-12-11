@@ -19,6 +19,21 @@ export interface TripItem {
   vehiclePax: string;
   price: number;
   isAirportPickup: boolean;
+  /**
+   * Set when the item is a full-day service (src/lib/dayServices.ts) instead
+   * of a transfer: `to` holds the service name, `pickup` and `dropoff` the
+   * hotel, and `duracion` a "full day" text rather than a drive time.
+   */
+  dayService?: "la-fortuna-driver" | "las-catalinas-day";
+}
+
+/**
+ * The duration as shown next to a trip: "~3 H" for a transfer (a drive time,
+ * so "about"), the text as it is for a day service ("Full day, 8 to 10 hours").
+ */
+export function tripDurationLabel(trip: Pick<TripItem, "duracion" | "dayService">): string {
+  if (!trip.duracion) return "";
+  return trip.dayService ? trip.duracion : `~${trip.duracion}`;
 }
 
 export interface Booking {

@@ -91,6 +91,9 @@ const COPY = {
       `Your driver meets you at ${time} at your pickup point${duration ? `; the drive takes about ${duration}` : ""}. For international flights we recommend being at the airport <strong>3 hours before departure</strong>. If your flight time is different from what you had in mind, tell us and we adjust the pickup.`,
     hotelTitle: "Door to door",
     hotelBody: (time: string) => `Your driver meets you at ${time} at the reception or at the address you gave us, and takes you straight to your destination. Please be ready <strong>10 minutes before</strong>.`,
+    /** A full-day service (src/lib/dayServices.ts): the van stays with the group. */
+    dayTitle: "Your day with the van",
+    dayBody: (time: string) => `Your driver meets you at ${time} at the reception or at the address you gave us, and the van stays with your group for the day until it takes you back. Please be ready <strong>10 minutes before</strong>.`,
     addrPickup: "Pickup",
     addrDropoff: "Drop-off",
     includedTitle: "What’s included",
@@ -101,6 +104,13 @@ const COPY = {
       "Luggage: 1 large suitcase + 1 carry-on per person. Surfboards or extra bags? Tell us in advance.",
       "Child seats and boosters free of charge, on request.",
       "Flight tracking on every airport pickup. No surcharge for night or holiday pickups.",
+    ],
+    /** The list for a booking made only of full-day services. */
+    includedDay: [
+      "A private van just for your group, with a bilingual professional driver.",
+      "Air conditioning and WiFi on board.",
+      "Child seats and boosters free of charge, on request.",
+      "Not included: entrance fees, tickets, rentals and meals.",
     ],
     driverTitle: "Your driver’s details",
     driverBody: "A few hours before pickup we send you the <strong>driver’s name, the type of vehicle and the licence plate</strong>, by email and WhatsApp, so you know exactly who is coming for you.",
@@ -147,6 +157,8 @@ const COPY = {
       `Tu conductor te recoge a las ${time} en tu punto de salida${duration ? `; el trayecto dura aproximadamente ${duration}` : ""}. Para vuelos internacionales recomendamos estar en el aeropuerto <strong>3 horas antes</strong>. Si la hora de tu vuelo es distinta de la que tenías en mente, avísanos y ajustamos la recogida.`,
     hotelTitle: "Puerta a puerta",
     hotelBody: (time: string) => `Tu conductor te recoge a las ${time} en la recepción o en la dirección que nos diste, y te lleva directo a tu destino. Por favor está listo <strong>10 minutos antes</strong>.`,
+    dayTitle: "Tu día con la van",
+    dayBody: (time: string) => `Tu chofer te recoge a las ${time} en la recepción o en la dirección que nos diste, y la van se queda con tu grupo durante el día hasta llevarte de regreso. Por favor está listo <strong>10 minutos antes</strong>.`,
     addrPickup: "Recogida",
     addrDropoff: "Destino",
     includedTitle: "Qué incluye",
@@ -157,6 +169,12 @@ const COPY = {
       "Equipaje: 1 maleta grande + 1 de mano por persona. ¿Tablas de surf o maletas extra? Avísanos con tiempo.",
       "Sillas para niños y boosters gratis, bajo solicitud.",
       "Seguimiento de vuelo en todas las recogidas de aeropuerto. Sin recargo nocturno ni por feriados.",
+    ],
+    includedDay: [
+      "Una van privada solo para tu grupo, con chofer profesional bilingüe.",
+      "Aire acondicionado y WiFi a bordo.",
+      "Sillas para niños y boosters gratis, bajo solicitud.",
+      "No incluye: entradas, tiquetes, alquileres ni comidas.",
     ],
     driverTitle: "Los datos de tu conductor",
     driverBody: "Unas horas antes de la recogida te enviamos el <strong>nombre del conductor, el tipo de vehículo y el número de placa</strong>, por correo y WhatsApp, para que sepas exactamente quién llega por ti.",
@@ -198,7 +216,11 @@ function legCard(trip: TripItem, index: number, total: number, t: Copy, locale: 
   const time = fmtTime(trip.time, locale);
   const duration = trip.duracion ? trip.duracion.replace(/\s*h$/i, " h") : null;
   let how = "";
-  if (kind === "arrival_lir" || kind === "arrival_sjo") {
+  if (trip.dayService) {
+    how = `
+      <p style="margin:12px 0 0;font-weight:700;color:${DARK};">🚐 ${t.dayTitle}</p>
+      <p style="margin:6px 0 0;font-size:14px;color:#444;">${t.dayBody(time)}</p>`;
+  } else if (kind === "arrival_lir" || kind === "arrival_sjo") {
     how = `
       <p style="margin:12px 0 0;font-weight:700;color:${DARK};">✈️ ${kind === "arrival_lir" ? t.arrivalLirTitle : t.arrivalSjoTitle}</p>
       ${steps(kind === "arrival_lir" ? t.arrivalLirSteps : t.arrivalSjoSteps)}
@@ -217,7 +239,7 @@ function legCard(trip: TripItem, index: number, total: number, t: Copy, locale: 
     <div style="border:1px solid #ececec;border-left:4px solid ${ORANGE};border-radius:14px;padding:16px 18px;margin-bottom:14px;background:#fff;">
       ${total > 1 ? `<div style="font-size:11px;font-weight:700;letter-spacing:1px;color:${ORANGE};text-transform:uppercase;">${t.legN(index + 1)}</div>` : ""}
       <div style="font-size:16px;font-weight:700;color:${DARK};margin-top:2px;">${escapeHtml(trip.from)} → ${escapeHtml(trip.to)}</div>
-      <div style="font-size:13px;color:#888;margin-top:4px;">${escapeHtml(fmtDate(trip.date, locale))} · ${escapeHtml(time)} · ${t.pax(trip.adults, trip.children)}${duration ? ` · ${t.duration(escapeHtml(duration))}` : ""}</div>
+      <div style="font-size:13px;color:#888;margin-top:4px;">${escapeHtml(fmtDate(trip.date, locale))} · ${escapeHtml(time)} · ${t.pax(trip.adults, trip.children)}${duration ? ` · ${trip.dayService ? escapeHtml(duration) : t.duration(escapeHtml(duration))}` : ""}</div>
       ${trip.flight ? `<div style="font-size:13px;color:#888;margin-top:2px;">${t.flight}: ${escapeHtml(trip.flight)}</div>` : ""}
       ${how}
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:12px;font-size:13px;">
@@ -251,7 +273,7 @@ export function renderHowItWorksHtml(b: BookingEmailInput): { subject: string; h
     </td></tr>
     ${section(`🧭 ${t.teamTitle}`, `<p style="margin:0 0 8px;">${t.teamBody}</p><p style="margin:0;font-size:13px;color:#777;">${t.teamWhy}</p>`)}
     ${section(`📍 ${t.legsTitle(b.trips.length)}`, b.trips.map((tr, i) => legCard(tr, i, b.trips.length, t, locale)).join(""))}
-    ${section(`✅ ${t.includedTitle}`, `<ul style="margin:0;padding-left:18px;">${t.included.map((i) => `<li style="margin:0 0 6px;">${i}</li>`).join("")}</ul>`)}
+    ${section(`✅ ${t.includedTitle}`, `<ul style="margin:0;padding-left:18px;">${(b.trips.every((tr) => tr.dayService) ? t.includedDay : t.included).map((i) => `<li style="margin:0 0 6px;">${i}</li>`).join("")}</ul>`)}
     ${section(`🪪 ${t.driverTitle}`, `<p style="margin:0;">${t.driverBody}</p>`)}
     ${section(`🕒 ${t.changesTitle}`, `<p style="margin:0 0 10px;">${t.changesBody}</p><p style="margin:0;font-size:13px;color:#777;"><strong style="color:#444;">${t.cancelTitle}:</strong> ${t.cancelBody}</p>`)}
     <tr><td style="padding:4px 28px 30px;text-align:center;">

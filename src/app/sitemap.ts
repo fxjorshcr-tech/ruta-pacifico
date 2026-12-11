@@ -9,6 +9,7 @@ import {
   selectIndexableRoutes,
 } from "@/lib/destinations";
 import { buildDestinationHubs } from "@/lib/destinationHubs";
+import { DAY_SERVICE_IDS, DAY_SERVICES } from "@/lib/dayServices";
 
 /** Re-generate daily; /api/revalidate publishes a change sooner. */
 export const revalidate = 86400;
@@ -25,6 +26,8 @@ const LEGAL_LAST_MODIFIED = new Date("2026-09-22");
 const LIR_HUB_LAST_MODIFIED = new Date("2026-10-30");
 /** The destination index (/destinations) went live on this date. */
 const DESTINATIONS_LAST_MODIFIED = new Date("2026-11-05");
+/** The full-day service pages (src/lib/dayServices.ts) went live on this date. */
+const DAY_SERVICES_LAST_MODIFIED = new Date("2026-12-11");
 
 type Entry = Omit<MetadataRoute.Sitemap[number], "url" | "alternates">;
 
@@ -52,6 +55,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...localized("/private-shuttle", { lastModified: STATIC_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 }),
     ...localized("/liberia-airport-shuttle", { lastModified: LIR_HUB_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.9 }),
     ...localized("/destinations", { lastModified: DESTINATIONS_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.85 }),
+    ...DAY_SERVICE_IDS.flatMap((id) =>
+      localized(DAY_SERVICES[id].path, { lastModified: DAY_SERVICES_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.8 }),
+    ),
     ...localized("/faq", { lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 }),
     ...localized("/blog", { lastModified: STATIC_LAST_MODIFIED, changeFrequency: "weekly", priority: 0.8 }),
     ...localized("/about-contact", { lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 }),

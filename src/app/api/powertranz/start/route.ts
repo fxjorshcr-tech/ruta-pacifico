@@ -9,6 +9,7 @@ import {
   friendlyMessage,
 } from "@/lib/powertranz";
 import { loadRpBooking, isRpBookingPaid } from "@/lib/rpBookings";
+import { unpayableDayService } from "@/lib/dayServiceBooking";
 
 /**
  * Step 1 of the Powertranz SPI + Hosted Payment Page flow: open a 3-D Secure
@@ -60,6 +61,13 @@ export async function POST(request: NextRequest) {
   if (!booking) return NextResponse.json({ error: "Booking not found" }, { status: 404 });
   if (isRpBookingPaid(booking)) {
     return NextResponse.json({ error: "This booking has already been paid" }, { status: 409 });
+  }
+  // A full-day service (src/lib/dayServices.ts) booked on the site can be
+  // paid days later from the same link: its date must still be bookable.
+  // 422, not 409: the checkout reads 409 as "already paid".
+  const closedDay = unpayableDayService(booking.trips, locale, new Date(), booking.created_at);
+  if (closedDay) {
+    return NextResponse.json({ error: closedDay.message, code: "date_closed" }, { status: 422 });
   }
   const amount = Number(booking.total_amount);
   if (!Number.isFinite(amount) || amount <= 0) {

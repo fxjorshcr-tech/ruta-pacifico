@@ -21,6 +21,7 @@ import {
   generateConfirmationCode,
   formatDate,
   formatTime,
+  tripDurationLabel,
   type TripItem,
 } from "@/lib/booking";
 
@@ -390,7 +391,7 @@ export default function CheckoutPage() {
                             <div className="font-bold text-foreground">{trip.from} → {trip.to}</div>
                             <div className="mt-0.5 text-xs text-foreground/50">
                               {formatDate(trip.date, locale)} · {formatTime(trip.time, locale)}
-                              {trip.duracion && <> · ~{trip.duracion}</>}
+                              {trip.duracion && <> · {tripDurationLabel(trip)}</>}
                             </div>
                           </div>
                         </div>
