@@ -109,3 +109,22 @@ Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
 Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
 `cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana
 para el dueño lo envía Can't Wait Travel e incluye los cobros de Ruta.
+
+# Mensajes a proveedores y ventas del día
+
+Cuando el dueño pide el mensaje de WhatsApp para los proveedores con los
+servicios de un día, va un mensaje por proveedor (regla del dueño,
+12-12-2026):
+
+- La primera palabra va en mayúsculas: «RECONFIRMANDO», y enseguida el dato
+  (la fecha y los servicios).
+- Si los servicios son para pasado mañana, lo avisa en la segunda línea:
+  «Ojo: es para pasado mañana».
+- Nunca se pide la placa. El conductor se pide solo a quien asigna choferes
+  (Allan Guanacaste y Dennis Manuel Antonio lo piden así); a Rodolfo Tucker
+  y a Carlos Mauricio Durán no, porque manejan ellos mismos, y se anotan
+  como conductores de su servicio en el panel.
+
+Al dar las ventas del día se suman también las reservas de agencias (por
+ejemplo, Private Travel CR), el día en que se registran, aunque la
+transferencia llegue después (regla del dueño, 12-12-2026).
