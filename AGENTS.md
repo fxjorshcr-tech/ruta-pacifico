@@ -182,6 +182,25 @@ Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
 `cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana
 para el dueño lo envía Can't Wait Travel e incluye los cobros de Ruta.
 
+# Reseñas de Google en vivo
+
+La portada y la página del aeropuerto de Liberia muestran «Lo que dicen los
+viajeros» con las reseñas del perfil de Google (regla del dueño,
+13-12-2026). Salen de la misma consulta que la calificación
+(`src/lib/googleRating.ts`, Places API (New), una cada 6 horas) y las dibuja
+`src/components/GoogleReviews.tsx`.
+
+- Se muestra lo que Google devuelve (hasta cinco), en su orden y tal como
+  las escribió cada autor. Nunca se escogen ni se esconden reseñas por sus
+  estrellas (`src/lib/googleReviews.ts`).
+- Cada reseña lleva el nombre y la foto de su autor, y un enlace para leerla
+  en Google Maps; al pie va «Google Maps» y cómo están ordenadas. Son las
+  condiciones de Google para mostrar sus reseñas.
+- Sin `GOOGLE_PLACES_API_KEY`, o si Google no responde, la sección no se
+  dibuja: nunca se muestran reseñas viejas ni escritas a mano.
+- No tenemos local: la búsqueda pide también negocios de área de servicio
+  (`includePureServiceAreaBusinesses`), o Google no devuelve el perfil.
+
 # Mensajes a proveedores y ventas del día
 
 Cuando el dueño pide el mensaje de WhatsApp para los proveedores con los

@@ -3,6 +3,7 @@ import Link from "@/components/LocaleLink";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import GoogleReviewBadge from "@/components/GoogleReviewBadge";
+import GoogleReviews from "@/components/GoogleReviews";
 import GuanacasteGallery from "@/components/GuanacasteGallery";
 import { VEHICLE_TIERS, vehicleTierCopy } from "@/lib/vehicles";
 import { FACEBOOK_URL, INSTAGRAM_URL } from "@/lib/contact";
@@ -319,6 +320,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </div>
       </section>
+
+      {/* ─── GOOGLE REVIEWS, LIVE (renders only when Google answers) ─── */}
+      <GoogleReviews locale={locale} />
 
       {/* ─── FLEET ─── */}
       <section className="bg-light-surface py-16 sm:py-24 border-t border-black/5">

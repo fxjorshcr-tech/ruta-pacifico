@@ -5,6 +5,7 @@ import Link from "@/components/LocaleLink";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
 import GoogleReviewBadge from "@/components/GoogleReviewBadge";
+import GoogleReviews from "@/components/GoogleReviews";
 import HubRoutePicker from "@/components/HubRoutePicker";
 import RouteCards from "@/components/RouteCards";
 import { getRoutes, type Route } from "@/lib/routes";
@@ -711,6 +712,9 @@ export default async function LiberiaAirportPage({ params }: { params: Params })
           </dl>
         </Fold>
       </section>
+
+      {/* ─── Google reviews, live (renders only when Google answers) ─── */}
+      <GoogleReviews locale={locale} variant="block" />
 
       {/* ─── CTA ─── */}
       <section className="mx-auto max-w-5xl px-4 pb-12 sm:px-6 sm:pb-16">
