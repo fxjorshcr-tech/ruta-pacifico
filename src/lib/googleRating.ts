@@ -69,8 +69,13 @@ const FALLBACK: GoogleRating = {
 /** Place ID resolved by the CID search, kept for the life of the server. */
 let resolvedPlaceId: string | undefined;
 
+/** Google answers https://maps.google.com/?cid=…&g_mp=…; the cid must be ours exactly. */
 function matchesProfile(place: PlaceFields): boolean {
-  return place.googleMapsUri?.includes(`cid=${GOOGLE_CID}`) ?? false;
+  try {
+    return new URL(place.googleMapsUri ?? "").searchParams.get("cid") === GOOGLE_CID;
+  } catch {
+    return false;
+  }
 }
 
 async function fetchDetails(key: string, placeId: string): Promise<PlaceFields | null> {
