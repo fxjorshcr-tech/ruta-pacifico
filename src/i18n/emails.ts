@@ -99,8 +99,8 @@ export const BOOKING_EMAIL = defineCopy({
       intro2:
         "This email is your receipt and your voucher. Keep it handy: it has your booking code, your pickup details and how to reach us.",
       paymentTitle: "Payment received",
-      paymentBody: (amount: string, auth: string, txId: string, date: string) =>
-        `Charged <strong>${amount}</strong> to your card on ${date} via BAC Credomatic (Powertranz). Authorization <strong>${auth}</strong> &middot; Transaction <strong>${txId}</strong>. Nothing is paid at pickup.`,
+      paymentBody: (amount: string, auth: string, date: string) =>
+        `Charged <strong>${amount}</strong> to your card on ${date} via BAC Credomatic (Powertranz). Authorization <strong>${auth}</strong>. Nothing is paid at pickup.`,
       step1: { title: "Payment received", body: "Your booking is final. No further action is needed." },
       whatsappMessage: (code: string) => `Hi! Booking ${code} is paid — I have a question about my pickup.`,
     },
@@ -184,8 +184,8 @@ export const BOOKING_EMAIL = defineCopy({
       intro2:
         "Este correo es tu recibo y tu voucher. Guárdalo a mano: tiene tu código de reserva, los detalles de la recogida y cómo contactarnos.",
       paymentTitle: "Pago recibido",
-      paymentBody: (amount: string, auth: string, txId: string, date: string) =>
-        `Cobramos <strong>${amount}</strong> a tu tarjeta el ${date} a través de BAC Credomatic (Powertranz). Autorización <strong>${auth}</strong> &middot; Transacción <strong>${txId}</strong>. No se paga nada en la recogida.`,
+      paymentBody: (amount: string, auth: string, date: string) =>
+        `Cobramos <strong>${amount}</strong> a tu tarjeta el ${date} a través de BAC Credomatic (Powertranz). Autorización <strong>${auth}</strong>. No se paga nada en la recogida.`,
       step1: { title: "Pago recibido", body: "Tu reserva está en firme. No tienes que hacer nada más." },
       whatsappMessage: (code: string) => `¡Hola! La reserva ${code} ya está pagada; tengo una consulta sobre mi recogida.`,
     },
