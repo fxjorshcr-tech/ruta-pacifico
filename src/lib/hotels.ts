@@ -293,8 +293,26 @@ export const CURATED_HOTELS: CuratedGroup[] = [
       { name: "Las Avellanas Villas", area: "Playa Avellanas" },
       { name: "Mauna Loa Surf Resort", area: "Playa Avellanas" },
       { name: "Cabinas Las Olas", area: "Playa Avellanas" },
+    ],
+  },
+  // Playa Negra (Los Pargos) and Playa Junquillal, south of Avellanas: each is
+  // its own route point, a little farther and a little more than Avellanas.
+  {
+    match: ["playa negra"],
+    hotels: [
       { name: "Hotel Playa Negra", area: "Playa Negra" },
       { name: "Café Playa Negra Hotel", area: "Playa Negra" },
+      { name: "Villa Deevena", area: "Los Pargos, Playa Negra" },
+      { name: "Mono Congo Lodge", area: "Los Pargos, Playa Negra" },
+    ],
+  },
+  {
+    match: ["junquillal"],
+    hotels: [
+      { name: "Iguanazul Hotel", area: "Playa Junquillal" },
+      { name: "Guacamaya Lodge", area: "Playa Junquillal" },
+      { name: "Mundo Milo Eco Lodge", area: "Playa Junquillal" },
+      { name: "Hotel Tatanka", area: "Playa Junquillal" },
     ],
   },
   {
@@ -463,14 +481,16 @@ export const CURATED_HOTELS: CuratedGroup[] = [
   },
 
   // ===========================================================================
-  // CARIBBEAN — PUERTO VIEJO / CAHUITA
+  // CARIBBEAN — PUERTO VIEJO / CAHUITA / COCLES / CHIQUITA / PUNTA UVA / MANZANILLO
+  // Each beach is its own route point with its own fare, so every hotel names
+  // the beach it sits on: one with no area would be offered under all six.
   // ===========================================================================
   {
-    match: ["puerto viejo", "cahuita", "caribbean"],
+    match: ["puerto viejo", "cahuita", "cocles", "chiquita", "punta uva", "manzanillo"],
     hotels: [
       { name: "Le Caméléon Boutique Hotel", area: "Playa Cocles" },
-      { name: "Hotel Aguas Claras" },
-      { name: "Hotel Banana Azul", area: "Playa Negra" },
+      { name: "Hotel Aguas Claras", area: "Playa Chiquita" },
+      { name: "Hotel Banana Azul", area: "Playa Negra, Puerto Viejo" },
       { name: "Almonds & Corals Hotel", area: "Manzanillo" },
       { name: "Shawandha Lodge", area: "Playa Chiquita" },
       { name: "Cariblue Beach & Jungle Resort", area: "Playa Cocles" },
@@ -480,11 +500,11 @@ export const CURATED_HOTELS: CuratedGroup[] = [
       { name: "Azania Bungalows", area: "Playa Cocles" },
       { name: "Hotel La Costa de Papito", area: "Playa Cocles" },
       { name: "Physis Caribbean Bed & Breakfast", area: "Playa Cocles" },
-      { name: "Villas del Caribe", area: "Playa Cocles" },
+      { name: "Villas del Caribe", area: "Playa Chiquita" },
       { name: "Tree House Lodge", area: "Punta Uva" },
-      { name: "Umami Hotel" },
-      { name: "Blue Conga Hotel" },
-      { name: "Escape Caribeño" },
+      { name: "Umami Hotel", area: "Puerto Viejo" },
+      { name: "Blue Conga Hotel", area: "Puerto Viejo" },
+      { name: "Escape Caribeño", area: "Puerto Viejo" },
       { name: "Congo Bongo EcoVillage", area: "Manzanillo" },
       { name: "Atlántida Lodge", area: "Cahuita" },
       { name: "Hotel Suizo Loco Lodge", area: "Cahuita" },
@@ -745,6 +765,33 @@ export const LANDMARK_ALIASES: { name: string; match: string[] }[] = [
   { name: "Tenorio Volcano National Park", match: ["rio celeste"] },
   { name: "Rincón de la Vieja Volcano", match: ["rincon de la vieja"] },
   { name: "Tortuguero", match: ["la pavona"] },
+  // Caribbean coast: the names travelers use for places we price.
+  { name: "Puerto Viejo de Talamanca (Limón)", match: ["puerto viejo"] },
+  { name: "Punta Cocles", match: ["cocles"] },
+  { name: "Cahuita National Park", match: ["cahuita"] },
+  { name: "Gandoca-Manzanillo Wildlife Refuge", match: ["manzanillo"] },
+  // The Puntarenas dock where the ferry to the Nicoya Peninsula leaves.
+  { name: "Ferry to Paquera (Puntarenas dock)", match: ["puntarenas ferry"] },
+  { name: "Naviera Tambor ferry (Puntarenas dock)", match: ["puntarenas ferry"] },
+  // Guanacaste beaches inside a route point we already price: same fare
+  // as the point they resolve to.
+  { name: "Playa Langosta", match: ["tamarindo"] },
+  { name: "Playa Penca", match: ["potrero"] },
+  { name: "Playa Prieta", match: ["potrero"] },
+  { name: "Playa Pan de Azúcar", match: ["potrero"] },
+  { name: "Playa Danta", match: ["catalinas"] },
+  { name: "Playa Matapalo (Guanacaste)", match: ["riu"] },
+  { name: "Playa Ventanas (Playa Grande)", match: ["playa grande"] },
+  { name: "Playa Ventanas (Ojochal)", match: ["ojochal"] },
+  { name: "Playa Mansita", match: ["hacienda pinilla"] },
+  { name: "Los Pargos", match: ["playa negra"] },
+  { name: "Playa Pelada", match: ["nosara"] },
+  { name: "Playa Garza", match: ["nosara"] },
+  { name: "Playa Nacascolo", match: ["papagayo"] },
+  { name: "Bahía Culebra", match: ["papagayo"] },
+  { name: "Playa El Jobo", match: ["costa elena"] },
+  { name: "Playa Rajada", match: ["costa elena"] },
+  { name: "Sardinal (Playas del Coco area)", match: ["playas del coco"] },
 ];
 
 interface Alias {

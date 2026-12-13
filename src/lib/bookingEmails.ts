@@ -303,7 +303,7 @@ function customerEmailHtml(
                     <td style="padding:16px 18px;">
                       <div style="font-size:13px;font-weight:700;color:#166534;">${p.paymentTitle}</div>
                       <div style="margin-top:4px;font-size:13px;line-height:1.6;color:#14532d;">
-                        ${p.paymentBody(`$${b.paid.amount.toFixed(2)} USD`, escapeHtml(b.paid.authCode || "—"), escapeHtml(b.paid.transactionId), escapeHtml(formatPaidDate(b.paid.paidAt, locale)))}
+                        ${p.paymentBody(`$${b.paid.amount.toFixed(2)} USD`, escapeHtml(b.paid.authCode || "—"), escapeHtml(formatPaidDate(b.paid.paidAt, locale)))}
                       </div>
                     </td>
                   </tr>
