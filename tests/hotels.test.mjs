@@ -50,6 +50,8 @@ const POINTS = [
   "Playa Cocles",
   "Playa Grande (Guanacaste)",
   "Playa Hermosa (Guanacaste)",
+  "Playa Junquillal (Guanacaste)",
+  "Playa Negra (Guanacaste)",
   "Playa Panama (Guanacaste)",
   "Playa Potrero (Guanacaste)",
   "Playas del Coco (Guanacaste)",
@@ -138,6 +140,14 @@ test("Guanacaste beaches inside a priced point are found by name", () => {
   assert.equal(first("mansita").location, "Hacienda Pinilla (Guanacaste)");
   assert.equal(first("jobo").location, "JW Marriott Costa Elena (La Cruz)");
   assert.equal(first("sardinal").location, "Playas del Coco (Guanacaste)");
+});
+
+test("Playa Negra and Junquillal are their own points, apart from the Caribbean Playa Negra", () => {
+  assert.deepEqual(pointsFor("Hotel Playa Negra"), ["Playa Negra (Guanacaste)"]);
+  assert.deepEqual(pointsFor("Los Pargos"), ["Playa Negra (Guanacaste)"]);
+  assert.deepEqual(pointsFor("Iguanazul Hotel"), ["Playa Junquillal (Guanacaste)"]);
+  assert.deepEqual(pointsFor("Hotel Banana Azul"), ["Puerto Viejo (Caribbean Coast)"]);
+  assert.deepEqual(pointsFor("Las Avellanas Villas"), ["Playa Avellanas (Guanacaste)"]);
 });
 
 test("the names travelers use for the Caribbean are found", () => {

@@ -73,6 +73,8 @@ const GUANACASTE_PRIORITY = [
   "Playa Avellanas (Guanacaste)",
   "Playa Grande (Guanacaste)",
   "Playa Hermosa (Guanacaste)",
+  "Playa Junquillal (Guanacaste)",
+  "Playa Negra (Guanacaste)",
   "Playa Panama (Guanacaste)",
   "Playa Potrero (Guanacaste)",
   "Playas del Coco (Guanacaste)",

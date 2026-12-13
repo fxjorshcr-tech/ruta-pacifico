@@ -71,6 +71,8 @@ export const LIR_SHORT_BEACHES: readonly string[] = [
   "Playa Grande (Guanacaste)",
   "Tamarindo (Guanacaste)",
   "Playa Avellanas (Guanacaste)",
+  "Playa Negra (Guanacaste)",
+  "Playa Junquillal (Guanacaste)",
   "Hacienda Pinilla (Guanacaste)",
   "JW Marriott (Guanacaste)",
 ];

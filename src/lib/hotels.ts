@@ -293,8 +293,26 @@ export const CURATED_HOTELS: CuratedGroup[] = [
       { name: "Las Avellanas Villas", area: "Playa Avellanas" },
       { name: "Mauna Loa Surf Resort", area: "Playa Avellanas" },
       { name: "Cabinas Las Olas", area: "Playa Avellanas" },
+    ],
+  },
+  // Playa Negra (Los Pargos) and Playa Junquillal, south of Avellanas: each is
+  // its own route point, a little farther and a little more than Avellanas.
+  {
+    match: ["playa negra"],
+    hotels: [
       { name: "Hotel Playa Negra", area: "Playa Negra" },
       { name: "Café Playa Negra Hotel", area: "Playa Negra" },
+      { name: "Villa Deevena", area: "Los Pargos, Playa Negra" },
+      { name: "Mono Congo Lodge", area: "Los Pargos, Playa Negra" },
+    ],
+  },
+  {
+    match: ["junquillal"],
+    hotels: [
+      { name: "Iguanazul Hotel", area: "Playa Junquillal" },
+      { name: "Guacamaya Lodge", area: "Playa Junquillal" },
+      { name: "Mundo Milo Eco Lodge", area: "Playa Junquillal" },
+      { name: "Hotel Tatanka", area: "Playa Junquillal" },
     ],
   },
   {
@@ -766,6 +784,7 @@ export const LANDMARK_ALIASES: { name: string; match: string[] }[] = [
   { name: "Playa Ventanas (Playa Grande)", match: ["playa grande"] },
   { name: "Playa Ventanas (Ojochal)", match: ["ojochal"] },
   { name: "Playa Mansita", match: ["hacienda pinilla"] },
+  { name: "Los Pargos", match: ["playa negra"] },
   { name: "Playa Pelada", match: ["nosara"] },
   { name: "Playa Garza", match: ["nosara"] },
   { name: "Playa Nacascolo", match: ["papagayo"] },
