@@ -34,7 +34,7 @@ values
     {"q": "When did the JW Marriott Costa Elena open?", "a": "The resort started taking guests on 10 September 2026, and Marriott International made the official opening announcement on 6 October 2026. It is the first all-inclusive resort under the JW Marriott brand anywhere in the world."},
     {"q": "Is the JW Marriott Costa Elena the old Dreams Las Mareas?", "a": "Yes. It is the same beachfront on Playa El Jobo in La Cruz. The property changed hands in 2025 and was rebuilt as a JW Marriott in a $60 million transformation run by Mullen Hospitality Management, the franchise operator. Any route or price you saw for Dreams Las Mareas now applies to the JW Marriott Costa Elena."},
     {"q": "How far is the JW Marriott Costa Elena from Liberia Airport?", "a": "About 75 km (47 mi), which is a private transfer of 1 hour 20 minutes to 1 hour 40 minutes on paved road. You take the Pan-American Highway north past Santa Rosa National Park to La Cruz, then the coastal road down to Bahía Salinas and Playa El Jobo."},
-    {"q": "How much is a private transfer from LIR to the JW Marriott Costa Elena?", "a": "Ruta Pacifico charges a fixed $170 per vehicle for 1 to 5 passengers, $190 for 6 to 9 and $250 for 10 to 12, in either direction. Taxes, flight tracking, child seats and a grocery stop on the way are included, and there is no surcharge for early or late flights."},
+    {"q": "How much is a private transfer from LIR to the JW Marriott Costa Elena?", "a": "Ruta Pacifico charges a fixed $170 per vehicle for 1 to 5 passengers, $190 for 6 to 9 and $250 for 10 to 12, in either direction. Taxes, flight tracking, child seats and a quick grocery stop on the way are included, and there is no surcharge for early or late flights."},
     {"q": "Is there a town near the JW Marriott Costa Elena?", "a": "No. The resort is alone on its beach inside the Costa Elena development. La Cruz, a small town with a supermarket and a few sodas, is about 20 minutes away; Playas del Coco is roughly an hour. Most guests stay on the all-inclusive and book a driver for day trips to Santa Rosa National Park, Rincón de la Vieja or the Papagayo gulf."}
   ]$j$::jsonb,
   $md$Every year or two a hotel opens in Guanacaste that changes where people ask us to drive them. In 2025 it was Nekajui on Peninsula Papagayo. This year it is the JW Marriott Costa Elena, which took its first guests on 10 September 2026 on Playa El Jobo, up in La Cruz, about as far north as you can go in Costa Rica before you reach Nicaragua. Marriott made the opening official on 6 October, and the bookings for the drive from Liberia Airport started arriving the same week. This is what the resort is, what changed from the hotel that stood there before, and what the trip from LIR is really like.
@@ -98,7 +98,7 @@ Live prices and booking are on the [LIR to JW Marriott Costa Elena route page](/
 
 | Option | Time to the hotel | Cost | Worth knowing |
 | --- | --- | --- | --- |
-| Private transfer | 1 h 20 – 1 h 40, direct | $170 fixed for 1–5 passengers | Flight tracked, child seats included, one grocery stop |
+| Private transfer | 1 h 20 – 1 h 40, direct | $170 fixed for 1–5 passengers | Flight tracked, child seats included, a quick 15-minute supermarket stop |
 | Hotel car service | Same drive | Premium rate through the concierge | Usually the most expensive option |
 | Rental car | Same drive plus pickup paperwork | $40–90 a day plus mandatory insurance and a deposit | Only pays off if you leave the resort every day; there is little to drive to |
 | Shared shuttle | Not offered to La Cruz on a fixed schedule | — | Shared vans serve Coco, Tamarindo and Flamingo, not Bahía Salinas |
@@ -120,7 +120,7 @@ All of these are quoted as private round trips with the driver waiting, which is
 
 ## A few things our drivers would tell you
 
-- The resort is the only hotel on its beach and the nearest shop is 20 minutes away, so if you want anything that is not on the all-inclusive, stop at the supermarket in Liberia or La Cruz on the way in. The stop costs nothing.
+- The resort is the only hotel on its beach and the nearest shop is 20 minutes away, so if you want anything that is not on the all-inclusive, stop at the supermarket in Liberia or La Cruz on the way in. A quick stop of about 15 minutes at the supermarket is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - The LIR arrivals hall is busiest between noon and 4 p.m., when the US flights land together. Allow up to an hour for immigration before you meet the driver; we track the flight and adjust.
 - For the departure, book the pickup 4.5 hours before an international flight: 1.5 hours of driving plus the 3 hours the airport asks for in high season.
 - Keep passports in your hand luggage. The border is close and the police checkpoints on Route 1 occasionally ask for identification.
@@ -150,7 +150,7 @@ update public.blog_posts_ruta_pacifico set
     {"q": "¿Cuándo abrió el JW Marriott Costa Elena?", "a": "El resort empezó a recibir huéspedes el 10 de septiembre de 2026 y Marriott International hizo el anuncio oficial de apertura el 6 de octubre de 2026. Es el primer resort todo incluido de la marca JW Marriott en el mundo."},
     {"q": "¿El JW Marriott Costa Elena es el antiguo Dreams Las Mareas?", "a": "Sí. Es la misma playa, Playa El Jobo en La Cruz. La propiedad cambió de dueño en 2025 y se reconstruyó como JW Marriott con una inversión de $60 millones a cargo de Mullen Hospitality Management, el operador de la franquicia. Cualquier ruta o precio que hayas visto para Dreams Las Mareas aplica ahora al JW Marriott Costa Elena."},
     {"q": "¿A qué distancia está el JW Marriott Costa Elena del Aeropuerto de Liberia?", "a": "A unos 75 km (47 mi), un traslado privado de 1 hora 20 minutos a 1 hora 40 minutos por carretera asfaltada. Se toma la Interamericana al norte, pasando el Parque Nacional Santa Rosa hasta La Cruz, y luego la carretera costera que baja a Bahía Salinas y Playa El Jobo."},
-    {"q": "¿Cuánto cuesta un traslado privado de LIR al JW Marriott Costa Elena?", "a": "Ruta Pacifico cobra una tarifa fija de $170 por vehículo para 1 a 5 pasajeros, $190 para 6 a 9 y $250 para 10 a 12, en cualquiera de los dos sentidos. Incluye impuestos, seguimiento de vuelo, sillas para niños y una parada para víveres en el camino, y no hay recargo por vuelos de madrugada o de noche."},
+    {"q": "¿Cuánto cuesta un traslado privado de LIR al JW Marriott Costa Elena?", "a": "Ruta Pacifico cobra una tarifa fija de $170 por vehículo para 1 a 5 pasajeros, $190 para 6 a 9 y $250 para 10 a 12, en cualquiera de los dos sentidos. Incluye impuestos, seguimiento de vuelo, sillas para niños y una parada rápida para víveres en el camino, y no hay recargo por vuelos de madrugada o de noche."},
     {"q": "¿Hay algún pueblo cerca del JW Marriott Costa Elena?", "a": "No. El resort está solo en su playa, dentro del desarrollo Costa Elena. La Cruz, un pueblo pequeño con supermercado y algunas sodas, queda a unos 20 minutos; Playas del Coco, a más o menos una hora. La mayoría de los huéspedes se queda en el todo incluido y reserva un chofer para paseos de un día al Parque Nacional Santa Rosa, Rincón de la Vieja o el golfo de Papagayo."}
   ]$j$::jsonb,
   content_md_es = $es$Cada uno o dos años abre en Guanacaste un hotel que cambia a dónde nos piden que llevemos a la gente. En 2025 fue Nekajui, en Península Papagayo. Este año es el JW Marriott Costa Elena, que recibió a sus primeros huéspedes el 10 de septiembre de 2026 en Playa El Jobo, en La Cruz, casi tan al norte como se puede ir en Costa Rica antes de llegar a Nicaragua. Marriott hizo oficial la apertura el 6 de octubre, y las reservas del viaje desde el Aeropuerto de Liberia empezaron a llegar esa misma semana. Esto es lo que es el resort, qué cambió respecto al hotel que estaba ahí antes y cómo es realmente el viaje desde LIR.
@@ -214,7 +214,7 @@ Los precios actualizados y la reserva están en la [página de la ruta LIR a JW 
 
 | Opción | Tiempo hasta el hotel | Costo | Conviene saber |
 | --- | --- | --- | --- |
-| Traslado privado | 1 h 20 – 1 h 40, directo | $170 fijo para 1–5 pasajeros | Vuelo monitoreado, sillas para niños incluidas, una parada para víveres |
+| Traslado privado | 1 h 20 – 1 h 40, directo | $170 fijo para 1–5 pasajeros | Vuelo monitoreado, sillas para niños incluidas, una parada rápida de 15 minutos en el supermercado |
 | Servicio de carro del hotel | El mismo trayecto | Tarifa premium a través del concierge | Suele ser la opción más cara |
 | Carro de alquiler | El mismo trayecto más trámites de entrega | $40–90 al día más seguro obligatorio y depósito | Solo compensa si sales del resort todos los días; hay poco a dónde manejar |
 | Shuttle compartido | No hay servicio con horario fijo a La Cruz | — | Las vans compartidas van al Coco, Tamarindo y Flamingo, no a Bahía Salinas |
@@ -236,7 +236,7 @@ Todos se cotizan como viajes privados de ida y vuelta con el chofer esperando, q
 
 ## Algunas cosas que te dirían nuestros choferes
 
-- El resort es el único hotel de su playa y la tienda más cercana queda a 20 minutos, así que si quieres algo que no esté en el todo incluido, para en el supermercado de Liberia o de La Cruz de camino. La parada no cuesta nada.
+- El resort es el único hotel de su playa y la tienda más cercana queda a 20 minutos, así que si quieres algo que no esté en el todo incluido, para en el supermercado de Liberia o de La Cruz de camino. Una parada rápida de unos 15 minutos en el supermercado va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - La sala de llegadas de LIR está más llena entre el mediodía y las 4 p. m., cuando aterrizan juntos los vuelos de Estados Unidos. Calcula hasta una hora de migración antes de encontrarte con el chofer; nosotros monitoreamos el vuelo y nos ajustamos.
 - Para la salida, reserva la recogida 4,5 horas antes de un vuelo internacional: 1,5 horas de camino más las 3 horas que pide el aeropuerto en temporada alta.
 - Lleva los pasaportes en el equipaje de mano. La frontera queda cerca y los retenes policiales de la Ruta 1 a veces piden identificación.

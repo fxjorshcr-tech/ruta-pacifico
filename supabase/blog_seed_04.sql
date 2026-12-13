@@ -53,7 +53,8 @@ A lot of people who book the Four Seasons assume the transfer from Liberia will 
 | Private transfer, 1–5 passengers | $105 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $130 per vehicle |
 | Private transfer, 10–12 passengers | $170 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -90,7 +91,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 
 ## A few things our drivers would tell you
 
-- Since there is no shop on the peninsula, it makes sense to stop for groceries on the way in. The supermarket in Sardinal and the Automercado in Playas del Coco are both close to the route, and the stop costs nothing on a private transfer.
+- Since there is no shop on the peninsula, it makes sense to stop for groceries on the way in. The supermarket in Sardinal and the Automercado in Playas del Coco are both close to the route. A quick stop of about 15 minutes at the supermarket is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - Check-in is at 3 p.m. If you land late morning, you will arrive early. The resort holds luggage and most people spend the wait at the pool.
 - Rincón de la Vieja and Tamarindo are each about an hour and a quarter away. Booking those day trips as private round trips is usually cheaper than what the concierge quotes.
 
@@ -144,7 +145,8 @@ Mucha gente que reserva el Four Seasons da por hecho que el traslado desde Liber
 | Traslado privado, 1–5 pasajeros | $105 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $130 por vehículo |
 | Traslado privado, 10–12 pasajeros | $170 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -181,7 +183,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 
 ## Algunas cosas que te dirían nuestros choferes
 
-- Como en la península no hay tienda, conviene parar a comprar víveres en el camino. El supermercado de Sardinal y el Automercado de Playas del Coco quedan cerca de la ruta, y la parada no cuesta nada en un traslado privado.
+- Como en la península no hay tienda, conviene parar a comprar víveres en el camino. El supermercado de Sardinal y el Automercado de Playas del Coco quedan cerca de la ruta. Una parada rápida de unos 15 minutos en el supermercado va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - El check-in es a las 3 p. m. Si aterrizas a media mañana, vas a llegar temprano. El resort guarda el equipaje y la mayoría pasa la espera en la piscina.
 - Rincón de la Vieja y Tamarindo quedan a una hora y cuarto cada uno. Reservar esas excursiones como viajes privados de ida y vuelta suele salir más barato que lo que cotiza el concierge.
 
@@ -237,7 +239,8 @@ Nekajui opened in 2025 and it took only a few months for it to become one of the
 | Private transfer, 1–5 passengers | $105 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $130 per vehicle |
 | Private transfer, 10–12 passengers | $170 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -275,7 +278,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 ## A few things our drivers would tell you
 
 - Nekajui is on the same route as the Four Seasons, so the private transfer costs the same fixed fare even though it is another ten minutes along the ridge.
-- There is no shop anywhere on the peninsula. If you need groceries or a pharmacy, ask the driver to stop in Playas del Coco on the way; it adds a few minutes and costs nothing.
+- There is no shop anywhere on the peninsula. If you need groceries or a pharmacy, ask the driver to stop in Playas del Coco on the way: a quick stop of about 15 minutes is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - Arriving after dark is not a problem. The peninsula road is paved and lit at the gate, and the resort has staff around the clock.
 
 ## Booking
@@ -328,7 +331,8 @@ Nekajui abrió en 2025 y en pocos meses se convirtió en uno de los hoteles por 
 | Traslado privado, 1–5 pasajeros | $105 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $130 por vehículo |
 | Traslado privado, 10–12 pasajeros | $170 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -366,7 +370,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 ## Algunas cosas que te dirían nuestros choferes
 
 - Nekajui está en la misma ruta que el Four Seasons, así que el traslado privado cuesta la misma tarifa fija aunque sean diez minutos más por la cresta.
-- No hay tienda en ninguna parte de la península. Si necesitas víveres o farmacia, pídele al chofer parar en Playas del Coco de camino; añade unos minutos y no cuesta nada.
+- No hay tienda en ninguna parte de la península. Si necesitas víveres o farmacia, pídele al chofer parar en Playas del Coco de camino: una parada rápida de unos 15 minutos va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - Llegar de noche no es problema. La carretera de la península es asfaltada e iluminada en el portón, y el resort tiene personal las 24 horas.
 
 ## Reserva
@@ -421,7 +425,8 @@ Of the three hotels on Peninsula Papagayo, the Andaz is the one people tend to p
 | Private transfer, 1–5 passengers | $105 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $130 per vehicle |
 | Private transfer, 10–12 passengers | $170 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -459,7 +464,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 ## A few things our drivers would tell you
 
 - The Andaz, the Four Seasons and Nekajui all sit on the Peninsula Papagayo route, so the private transfer to any of them is the same fixed price.
-- For groceries there is a small supermarket in Playa Panamá village just before the gate. The Automercado in Playas del Coco is bigger and only a short detour. Either stop is free on a private transfer.
+- For groceries there is a small supermarket in Playa Panamá village just before the gate. The Automercado in Playas del Coco is bigger and only a short detour. A quick stop of about 15 minutes at either one is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - Rincón de la Vieja is about an hour and a quarter from the Andaz. A private round trip with the driver waiting is the simplest way to do it if you have not rented a car.
 
 ## Booking
@@ -512,7 +517,8 @@ De los tres hoteles de Península Papagayo, el Andaz es el que la gente suele el
 | Traslado privado, 1–5 pasajeros | $105 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $130 por vehículo |
 | Traslado privado, 10–12 pasajeros | $170 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -550,7 +556,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 ## Algunas cosas que te dirían nuestros choferes
 
 - El Andaz, el Four Seasons y Nekajui están en la ruta de Península Papagayo, así que el traslado privado a cualquiera de los tres tiene el mismo precio fijo.
-- Para víveres hay un supermercado pequeño en el pueblo de Playa Panamá justo antes del portón. El Automercado de Playas del Coco es más grande y queda a un desvío corto. Cualquiera de las dos paradas es gratis en un traslado privado.
+- Para víveres hay un supermercado pequeño en el pueblo de Playa Panamá justo antes del portón. El Automercado de Playas del Coco es más grande y queda a un desvío corto. Una parada rápida de unos 15 minutos en cualquiera de los dos va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - Rincón de la Vieja está a una hora y cuarto del Andaz. Un viaje privado de ida y vuelta con el chofer esperando es la forma más sencilla de hacerlo si no alquilaste carro.
 
 ## Reserva
@@ -605,7 +611,8 @@ Secrets Papagayo is the honeymoon hotel of this part of the coast, and it is als
 | Private transfer, 1–5 passengers | $105 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $130 per vehicle |
 | Private transfer, 10–12 passengers | $170 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | No community checkpoint |
 
 ## Where the hotel is
@@ -696,7 +703,8 @@ Secrets Papagayo es el hotel de luna de miel de esta parte de la costa, y tambi�
 | Traslado privado, 1–5 pasajeros | $105 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $130 por vehículo |
 | Traslado privado, 10–12 pasajeros | $170 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sin puesto de control comunitario |
 
 ## Dónde queda el hotel
@@ -789,7 +797,8 @@ If you booked the Riu Guanacaste or the Riu Palace as part of a package, you wer
 | Private transfer, 1–5 passengers | $120 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $130 per vehicle |
 | Private transfer, 10–12 passengers | $185 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | No community checkpoint |
 
 ## Where the hotel is
@@ -828,7 +837,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 
 - For a family of four, a private transfer usually costs less per person than the tour-operator shuttle and takes a fraction of the time.
 - Tell us which Riu you are staying at. The two lobbies are about 500 metres apart and it saves the driver circling the complex.
-- The resort shops charge a lot for sunscreen and snacks. A stop at the supermarket in Sardinal on the way in costs nothing and saves money over a week.
+- The resort shops charge a lot for sunscreen and snacks. A stop at the supermarket in Sardinal on the way in saves money over a week. A quick stop of about 15 minutes at the supermarket is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 
 ## Booking
 
@@ -880,7 +889,8 @@ Si reservaste el Riu Guanacaste o el Riu Palace como parte de un paquete, segura
 | Traslado privado, 1–5 pasajeros | $120 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $130 por vehículo |
 | Traslado privado, 10–12 pasajeros | $185 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sin puesto de control comunitario |
 
 ## Dónde queda el hotel
@@ -919,7 +929,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 
 - Para una familia de cuatro, un traslado privado suele costar menos por persona que el shuttle del operador y tarda una fracción del tiempo.
 - Dinos en cuál Riu te quedas. Los dos lobbies están a unos 500 metros uno del otro y le ahorra al chofer dar vueltas por el complejo.
-- Las tiendas del resort cobran mucho por bloqueador y snacks. Una parada en el supermercado de Sardinal de camino no cuesta nada y ahorra dinero en una semana.
+- Las tiendas del resort cobran mucho por bloqueador y snacks. Una parada en el supermercado de Sardinal de camino ahorra dinero en una semana. Una parada rápida de unos 15 minutos en el supermercado va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 
 ## Reserva
 
@@ -973,7 +983,8 @@ A good share of the all-inclusive guests who land at Liberia are heading for the
 | Private transfer, 1–5 passengers | $130 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $165 per vehicle |
 | Private transfer, 10–12 passengers | $220 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -1010,7 +1021,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 
 ## A few things our drivers would tell you
 
-- There is a supermarket in Huacas on the way to the resort and a larger Automercado in Tamarindo. Stopping at either is free on a private transfer.
+- There is a supermarket in Huacas on the way to the resort and a larger Automercado in Tamarindo. A quick stop at either one, of about 15 minutes, is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - A popular evening is a private round trip that stops at the Flamingo viewpoint for sunset and then continues to Tamarindo for dinner.
 - Playa Conchal is a public beach and fills up with local families on weekends, mostly at the Brasilito end. The stretch in front of the resort stays quiet.
 
@@ -1064,7 +1075,8 @@ Una buena parte de los huéspedes de todo incluido que aterrizan en Liberia va r
 | Traslado privado, 1–5 pasajeros | $130 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $165 por vehículo |
 | Traslado privado, 10–12 pasajeros | $220 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -1101,7 +1113,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 
 ## Algunas cosas que te dirían nuestros choferes
 
-- Hay un supermercado en Huacas de camino al resort y un Automercado más grande en Tamarindo. Parar en cualquiera de los dos es gratis en un traslado privado.
+- Hay un supermercado en Huacas de camino al resort y un Automercado más grande en Tamarindo. Una parada rápida en cualquiera de los dos, de unos 15 minutos, va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - Una salida popular es un viaje privado de ida y vuelta que para en el mirador de Flamingo para el atardecer y sigue a Tamarindo a cenar.
 - Playa Conchal es pública y se llena de familias locales los fines de semana, sobre todo del lado de Brasilito. El tramo frente al resort se mantiene tranquilo.
 
@@ -1157,7 +1169,8 @@ The W Costa Rica shares a gate, a beach and a transfer fare with the Westin next
 | Private transfer, 1–5 passengers | $130 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $165 per vehicle |
 | Private transfer, 10–12 passengers | $220 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -1195,7 +1208,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 ## A few things our drivers would tell you
 
 - Since meals are not included, it is worth planning a couple of dinners in Tamarindo. A private round trip works out cheaper than two taxis and you are not waiting for one at the end of the night.
-- The minibar is expensive. Pick up drinks and snacks at the supermarket in Huacas or the Automercado in Tamarindo on the way in; the stop is free.
+- The minibar is expensive. Pick up drinks and snacks at the supermarket in Huacas or the Automercado in Tamarindo on the way in. A quick stop of about 15 minutes at the supermarket is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - When you book, say the W rather than the Westin. They share the gate but have separate entrances, and it saves the driver a loop through the reserve.
 
 ## Booking
@@ -1248,7 +1261,8 @@ El W Costa Rica comparte portón, playa y tarifa de traslado con el Westin de al
 | Traslado privado, 1–5 pasajeros | $130 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $165 por vehículo |
 | Traslado privado, 10–12 pasajeros | $220 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -1286,7 +1300,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 ## Algunas cosas que te dirían nuestros choferes
 
 - Como las comidas no están incluidas, vale la pena planificar un par de cenas en Tamarindo. Un viaje privado de ida y vuelta sale más barato que dos taxis y no te quedas esperando uno al final de la noche.
-- El minibar es caro. Compra bebidas y snacks en el supermercado de Huacas o en el Automercado de Tamarindo de camino; la parada es gratis.
+- El minibar es caro. Compra bebidas y snacks en el supermercado de Huacas o en el Automercado de Tamarindo de camino. Una parada rápida de unos 15 minutos en el supermercado va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - Al reservar, indica el W y no el Westin. Comparten portón pero tienen entradas separadas, y le ahorra al chofer una vuelta por la reserva.
 
 ## Reserva
@@ -1341,7 +1355,8 @@ Margaritaville is the hotel in Flamingo we drive the most families to, and the q
 | Private transfer, 1–5 passengers | $130 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $165 per vehicle |
 | Private transfer, 10–12 passengers | $220 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | No community checkpoint |
 
 ## Where the hotel is
@@ -1379,7 +1394,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 ## A few things our drivers would tell you
 
 - Child seats come with the private transfer at no charge, two or three if you need them. Shared shuttles rarely guarantee that.
-- The mini-market in Flamingo is small and not cheap. There is a proper supermarket in Huacas on the way, and stopping there is free.
+- The mini-market in Flamingo is small and not cheap. There is a proper supermarket in Huacas on the way. A quick stop of about 15 minutes at the supermarket is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - Most of the sunset catamaran trips leave from the Flamingo marina, which is walking distance from the resort.
 
 ## Booking
@@ -1432,7 +1447,8 @@ Margaritaville es el hotel de Flamingo al que más familias llevamos, y las preg
 | Traslado privado, 1–5 pasajeros | $130 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $165 por vehículo |
 | Traslado privado, 10–12 pasajeros | $220 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sin puesto de control comunitario |
 
 ## Dónde queda el hotel
@@ -1470,7 +1486,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 ## Algunas cosas que te dirían nuestros choferes
 
 - Las sillas para niños vienen con el traslado privado sin costo, dos o tres si las necesitas. Los shuttles compartidos rara vez lo garantizan.
-- El minisúper de Flamingo es pequeño y no es barato. Hay un supermercado como tal en Huacas de camino, y parar ahí es gratis.
+- El minisúper de Flamingo es pequeño y no es barato. Hay un supermercado como tal en Huacas de camino. Una parada rápida de unos 15 minutos en el supermercado va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - La mayoría de los paseos en catamarán al atardecer salen de la marina de Flamingo, que queda a distancia caminable del resort.
 
 ## Reserva
@@ -1529,7 +1545,8 @@ We drive to the JW Marriott more often than to any other hotel in Guanacaste, an
 | Private transfer, 1–5 passengers | $135 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $175 per vehicle |
 | Private transfer, 10–12 passengers | $260 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | Yes, the driver has to be registered in advance |
 
 ## Where the hotel is
@@ -1567,7 +1584,7 @@ For two people a private transfer costs about the same as a taxi and takes the g
 ## A few things our drivers would tell you
 
 - There is no shared shuttle or bus to the JW. The shared vans stop in Tamarindo, and the resort is another twenty minutes inside a gated estate. It is either a private transfer or a rental car.
-- The supermarket in Villarreal is the last one on the road to the Pinilla gate without detouring into Tamarindo. Stopping there costs nothing on a private transfer.
+- The supermarket in Villarreal is the last one on the road to the Pinilla gate without detouring into Tamarindo. A quick stop there, of about 15 minutes, is included in the transfer. If you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - If you would like a dinner in Tamarindo during your stay, mention it when you book the airport transfer and we will quote the round trip with the driver waiting.
 
 ## Booking
@@ -1624,7 +1641,8 @@ Manejamos al JW Marriott más seguido que a cualquier otro hotel de Guanacaste, 
 | Traslado privado, 1–5 pasajeros | $135 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $175 por vehículo |
 | Traslado privado, 10–12 pasajeros | $260 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sí, el chofer debe estar registrado de antemano |
 
 ## Dónde queda el hotel
@@ -1662,7 +1680,7 @@ Para dos personas un traslado privado cuesta más o menos lo mismo que un taxi y
 ## Algunas cosas que te dirían nuestros choferes
 
 - No hay shuttle compartido ni bus hasta el JW. Las vans compartidas paran en Tamarindo, y el resort está veinte minutos más adentro de una finca con portón. Es traslado privado o carro de alquiler.
-- El supermercado de Villarreal es el último en el camino al portón de Pinilla sin desviarse a Tamarindo. Parar ahí no cuesta nada en un traslado privado.
+- El supermercado de Villarreal es el último en el camino al portón de Pinilla sin desviarse a Tamarindo. Una parada rápida ahí, de unos 15 minutos, va incluida en el traslado. Si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - Si te gustaría cenar en Tamarindo durante tu estancia, menciónalo al reservar el traslado del aeropuerto y te cotizamos el viaje de ida y vuelta con el chofer esperando.
 
 ## Reserva
@@ -1721,7 +1739,8 @@ Most of the big resorts in Guanacaste are behind a gate with no town for miles. 
 | Private transfer, 1–5 passengers | $130 per vehicle, fixed |
 | Private transfer, 6–9 passengers | $165 per vehicle |
 | Private transfer, 10–12 passengers | $220 per vehicle |
-| Included | Taxes, tolls, flight tracking, child seats, one stop for groceries |
+| Included | Taxes, tolls, flight tracking, child seats, a quick 15-minute supermarket stop |
+| Longer supermarket stop (optional) | Up to 1 hour instead of the quick stop: +$20, added when you book |
 | Gated access | No community checkpoint |
 
 ## Where the hotel is
@@ -1816,7 +1835,8 @@ La mayoría de los resorts grandes de Guanacaste están detrás de un portón si
 | Traslado privado, 1–5 pasajeros | $130 por vehículo, fijo |
 | Traslado privado, 6–9 pasajeros | $165 por vehículo |
 | Traslado privado, 10–12 pasajeros | $220 por vehículo |
-| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada para víveres |
+| Incluye | Impuestos, peajes, seguimiento de vuelo, sillas para niños, una parada rápida de 15 minutos en el supermercado |
+| Parada larga en supermercado (opcional) | Hasta 1 hora en lugar de la parada rápida: +$20, se agrega al reservar |
 | Acceso con portón | Sin puesto de control comunitario |
 
 ## Dónde queda el hotel

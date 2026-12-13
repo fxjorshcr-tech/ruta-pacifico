@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
+import { STOPS, tripStopLines } from "@/i18n/stops";
 import {
   getCart,
   removeFromCart,
@@ -15,6 +16,7 @@ import {
 export default function FloatingCart() {
   const locale = useLocale();
   const t = BOOKING[locale].floating;
+  const s = STOPS[locale];
   const [cart, setCart] = useState<TripItem[]>([]);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -77,6 +79,14 @@ export default function FloatingCart() {
                   {item.duracion && (
                     <div className="text-xs text-foreground/40">{item.duracion}</div>
                   )}
+                  {tripStopLines(item, cart, locale).map((line) => (
+                    <div key={line.stop} className="text-xs text-foreground/50">
+                      + {line.name}{" "}
+                      <span className="font-semibold text-foreground/70">
+                        {line.free ? s.free.toLowerCase() : `$${line.price}`}
+                      </span>
+                    </div>
+                  ))}
                 </div>
                 <div className="text-sm font-bold text-foreground">${item.price}</div>
                 <button

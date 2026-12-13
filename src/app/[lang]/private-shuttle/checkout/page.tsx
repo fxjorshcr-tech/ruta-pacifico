@@ -6,6 +6,7 @@ import Link from "@/components/LocaleLink";
 import SiteNav from "@/components/SiteNav";
 import PhoneInput from "@/components/PhoneInput";
 import PowertranzHostedPayment from "@/components/PowertranzHostedPayment";
+import TripStops, { LunchStopNotice, StopsReceipt } from "@/components/TripStops";
 import { useLocale } from "@/components/LocaleProvider";
 import { localePath } from "@/lib/i18n";
 import { useSafeRouter } from "@/lib/safeNavigation";
@@ -21,6 +22,7 @@ import {
   generateConfirmationCode,
   formatDate,
   formatTime,
+  setTripStop,
   tripDurationLabel,
   type TripItem,
 } from "@/lib/booking";
@@ -94,7 +96,13 @@ export default function CheckoutPage() {
   const [resume, setResume] = useState<{ loading: boolean; trips: TripItem[] } | null>(null);
 
   const trips = resume ? resume.trips : cart;
-  const total = resume ? getCartTotal(resume.trips) : getCartTotal(cart);
+  // Route prices plus the paid stops (src/lib/lunchStop.ts). Once the booking
+  // is saved, the figure is the one the server worked out: what the card
+  // step charges.
+  const total = cardStep ? cardStep.total : getCartTotal(trips);
+  // The stops can change until the booking is saved; a saved booking (the
+  // card step, a pay-by-link visit) only lists the ones it has.
+  const stopsEditable = !resume && !cardStep && !submitting;
   // A full-day service reads as "your day": no luggage or courtesy-stop lines.
   const isDay = trips.length > 0 && trips.every((trip) => trip.dayService);
 
@@ -407,9 +415,17 @@ export default function CheckoutPage() {
                         <div><span className="text-foreground/40">{t.labels.dropoff}</span> {trip.dropoff}</div>
                         {trip.notes && <div className="sm:col-span-2"><span className="text-foreground/40">{t.labels.notes}</span> {trip.notes}</div>}
                       </div>
+                      {/* Paid stops: a tick box each while the trip can change, a plain list after. */}
+                      <TripStops
+                        trip={trip}
+                        trips={trips}
+                        onToggle={stopsEditable ? (stop, on) => setTripStop(trip.id, stop, on) : undefined}
+                        className="mt-4 border-t border-black/5 pt-4"
+                      />
                     </div>
                   );
                 })}
+                {stopsEditable && <LunchStopNotice trips={trips} />}
                 {!resume && (
                 <div className="text-right">
                   <Link href="/private-shuttle" className="text-sm font-semibold text-sunset-orange transition hover:text-sunset-red">
@@ -658,6 +674,12 @@ export default function CheckoutPage() {
               {/* Total + Pay */}
               <div className="sticky top-24 space-y-6">
                 <div className="rounded-2xl border border-sunset-orange/20 bg-sunset-orange/5 p-6">
+                  {/* Stops at list price, and what 3 transfers take off. */}
+                  <StopsReceipt
+                    trips={trips}
+                    total={total}
+                    className="mb-4 border-b border-sunset-orange/20 pb-4"
+                  />
                   <div className="text-sm text-foreground/60">
                     {isDay ? t.day.total : t.total(trips.length)}
                   </div>

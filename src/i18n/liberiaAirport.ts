@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { COURTESY_STOP_MINUTES, LUNCH_STOP, SUPERMARKET_STOP } from "@/lib/lunchStop";
 
 /**
  * Copy for the Liberia Airport (LIR) hub page (/liberia-airport-shuttle):
@@ -11,6 +12,12 @@ import { defineCopy } from "@/lib/i18n";
  * Voice: a Liberia transport operator who has done this pickup thousands of
  * times. Plain statements, concrete details, no sales adjectives.
  */
+/** Stops on the way, every figure from src/lib/lunchStop.ts. */
+const QUICK_STOP = COURTESY_STOP_MINUTES;
+const LUNCH_PRICE = `US$${LUNCH_STOP.price}`;
+const MARKET_PRICE = `US$${SUPERMARKET_STOP.price}`;
+const FREE_FROM = LUNCH_STOP.freeFrom;
+
 export const LIBERIA_AIRPORT = defineCopy({
   en: {
     metaTitle: "Liberia Airport (LIR) Shuttle — Private Transfers to Guanacaste Beaches",
@@ -94,7 +101,7 @@ export const LIBERIA_AIRPORT = defineCopy({
         },
         {
           title: "To your door",
-          body: "Playas del Coco is 25 minutes away, Tamarindo about 50, Nosara about two hours. If you want to stop for groceries, cash or a bathroom on the way, tell the driver.",
+          body: "Playas del Coco is 25 minutes away, Tamarindo about 50, Nosara about two hours. If you want a quick stop for cash, a bathroom or a few things from a shop on the way, tell the driver.",
         },
       ],
       guideHeading: "Arriving at Liberia Airport",
@@ -155,7 +162,7 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "Can we stop at a supermarket or an ATM on the way?",
-        a: "Yes. A stop for groceries, cash or a bathroom is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. If you want a longer stop, such as lunch, mention it when you book.",
+        a: `Yes. A quick stop of about ${QUICK_STOP} minutes at a supermarket, an ATM or a bathroom is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. If you need more time for a full grocery run, add the supermarket stop when you book: up to 1 hour for ${MARKET_PRICE}. On the longer drives (La Fortuna, Monteverde, Sámara, Nosara and beyond) you can also add a lunch stop for ${LUNCH_PRICE}, free when your booking has ${FREE_FROM} or more transfers.`,
       },
       {
         q: "When should I leave for my flight home from LIR?",
@@ -168,7 +175,7 @@ export const LIBERIA_AIRPORT = defineCopy({
     ],
     cta: {
       heading: "Book your Liberia airport shuttle",
-      body: "Pick your route, check the price and book in a couple of minutes. Nothing is paid at pickup, and you can cancel free of charge up to 24 hours before.",
+      body: "Pick your route, check the price and book in a couple of minutes. Nothing is paid at pickup, and changes are free up to 48 hours before.",
       book: "Book now",
       whatsapp: "Ask on WhatsApp",
     },
@@ -265,7 +272,7 @@ export const LIBERIA_AIRPORT = defineCopy({
         },
         {
           title: "Hasta tu puerta",
-          body: "Playas del Coco queda a 25 minutos, Tamarindo a unos 50, Nosara a unas dos horas. Si quieres parar por compras, efectivo o un baño en el camino, díselo al chofer.",
+          body: "Playas del Coco queda a 25 minutos, Tamarindo a unos 50, Nosara a unas dos horas. Si quieres una parada rápida por efectivo, un baño o comprar algo puntual en el camino, díselo al chofer.",
         },
       ],
       guideHeading: "Llegar al Aeropuerto de Liberia",
@@ -326,7 +333,7 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "¿Podemos parar en un supermercado o un cajero en el camino?",
-        a: "Sí. Una parada por compras, efectivo o baño es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. Si quieres una parada más larga, como un almuerzo, dínoslo al reservar.",
+        a: `Sí. Una parada rápida de unos ${QUICK_STOP} minutos en un supermercado, un cajero o un baño es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. Si necesitas más tiempo para hacer la compra completa, agrega la parada en supermercado al reservar: hasta 1 hora por ${MARKET_PRICE}. En los trayectos largos (La Fortuna, Monteverde, Sámara, Nosara y más allá) también puedes agregar una parada para almorzar por ${LUNCH_PRICE}, gratis si tu reserva tiene ${FREE_FROM} traslados o más.`,
       },
       {
         q: "¿A qué hora debo salir para mi vuelo de regreso desde LIR?",
@@ -339,7 +346,7 @@ export const LIBERIA_AIRPORT = defineCopy({
     ],
     cta: {
       heading: "Reserva tu shuttle del aeropuerto de Liberia",
-      body: "Elige tu ruta, revisa el precio y reserva en un par de minutos. No se paga nada en la recogida y puedes cancelar sin costo hasta 24 horas antes.",
+      body: "Elige tu ruta, revisa el precio y reserva en un par de minutos. No se paga nada en la recogida y los cambios son gratis hasta 48 horas antes.",
       book: "Reservar ahora",
       whatsapp: "Preguntar por WhatsApp",
     },

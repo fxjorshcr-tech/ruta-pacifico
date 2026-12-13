@@ -1,5 +1,6 @@
 import { defineCopy } from "@/lib/i18n";
 import { LEAD_TIME_MESSAGE } from "@/lib/leadTime";
+import { STOPS } from "@/i18n/stops";
 
 /** Spanish twin of LEAD_TIME_MESSAGE (src/lib/leadTime.ts). */
 const LEAD_TIME_MESSAGE_ES =
@@ -44,6 +45,14 @@ const IMPORTANT_ES = [
   "Sin reembolso dentro de las 48 h previas a la recogida",
   "Cambios gratis hasta 48 h antes",
 ];
+
+/**
+ * The checkout adds the 3-transfer rule of src/lib/lunchStop.ts right after
+ * the courtesy stop, while the trip can still change. The confirmation keeps
+ * the plain list (its icons are matched to it by position).
+ */
+const CHECKOUT_IMPORTANT_EN = [...IMPORTANT_EN.slice(0, 2), STOPS.en.checkoutLine, ...IMPORTANT_EN.slice(2)];
+const CHECKOUT_IMPORTANT_ES = [...IMPORTANT_ES.slice(0, 2), STOPS.es.checkoutLine, ...IMPORTANT_ES.slice(2)];
 
 /** The same two lists for a full-day service (trip.dayService): no luggage or courtesy-stop lines. */
 const DAY_INCLUDED_EN = [
@@ -137,7 +146,7 @@ export const CHECKOUT = defineCopy({
     includedTitle: "What's Included",
     included: INCLUDED_EN,
     importantTitle: "Important Information",
-    important: IMPORTANT_EN,
+    important: CHECKOUT_IMPORTANT_EN,
     /** Wording for a full-day service (trip.dayService) in place of the shuttle lines. */
     day: {
       intro: "Review your day and complete your booking.",
@@ -215,7 +224,7 @@ export const CHECKOUT = defineCopy({
     includedTitle: "Qué incluye",
     included: INCLUDED_ES,
     importantTitle: "Información importante",
-    important: IMPORTANT_ES,
+    important: CHECKOUT_IMPORTANT_ES,
     day: {
       intro: "Revisa tu día y completa tu reserva.",
       total: "Total (1 día)",

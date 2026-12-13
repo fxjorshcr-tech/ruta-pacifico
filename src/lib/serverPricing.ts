@@ -1,4 +1,5 @@
 import type { TripItem } from "@/lib/booking";
+import { bookingTotal, withOfferedStops } from "@/lib/lunchStop";
 import { getRoutes, type Route } from "@/lib/routes";
 import { getTier, isVehicleKey } from "@/lib/vehicles";
 
@@ -9,6 +10,12 @@ import { getTier, isVehicleKey } from "@/lib/vehicles";
  * route's `origen` / `destino` verbatim and `vehicleKey` picks the tier. The
  * price the browser sends is only ever used for display; the amount we charge
  * is looked up again here in the shared `routes` table.
+ *
+ * Paid stops (src/lib/lunchStop.ts) follow the same rule: the browser only
+ * says which transfers carry one. A stop asked for on a route that does not
+ * offer it is dropped here, and what the stops cost (US$45 per lunch stop,
+ * free with 3 or more transfers; US$20 per supermarket stop) is added to the
+ * total from that file, never from the request.
  */
 export type RepriceResult =
   | { ok: true; trips: TripItem[]; total: number; adjusted: boolean }
@@ -47,9 +54,13 @@ export async function repriceTrips(trips: TripItem[]): Promise<RepriceResult> {
       return { ok: false, error: `${tier.name} is not offered on ${trip.from} → ${trip.to}.` };
     }
     if (Math.round(price * 100) !== Math.round(Number(trip.price) * 100)) adjusted = true;
-    repriced.push({ ...trip, price, duracion: trip.duracion ?? route.duracion ?? null });
+    repriced.push(
+      withOfferedStops({ ...trip, price, duracion: trip.duracion ?? route.duracion ?? null }),
+    );
   }
 
-  const total = Math.round(repriced.reduce((sum, t) => sum + t.price, 0) * 100) / 100;
+  // Route prices plus the stops, counted over the whole booking: the lunch
+  // stop is free once the booking has 3 transfers or more.
+  const total = bookingTotal(repriced);
   return { ok: true, trips: repriced, total, adjusted };
 }

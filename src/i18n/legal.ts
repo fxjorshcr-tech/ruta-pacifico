@@ -43,6 +43,12 @@ export interface LegalCopy {
 }
 
 const UPDATED = "2026-09-22";
+/**
+ * Terms and Refund Policy: the window for free changes was aligned to 48
+ * hours before pickup, the figure the checkout, the emails and the FAQ
+ * already gave (13-12-2026). The Privacy Policy did not change.
+ */
+const UPDATED_BOOKING_TERMS = "2026-12-13";
 const CONTACT_EN = `${RESERVATIONS_EMAIL} or WhatsApp ${WHATSAPP_DISPLAY}`;
 const CONTACT_ES = `${RESERVATIONS_EMAIL} o WhatsApp ${WHATSAPP_DISPLAY}`;
 
@@ -61,7 +67,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         "Terms and conditions for booking a private shuttle with Ruta Pacifico: bookings, payment, cancellations, changes, liability and customer conduct.",
       title: "Terms & Conditions",
       updatedLabel: "Last updated",
-      updated: UPDATED,
+      updated: UPDATED_BOOKING_TERMS,
       intro:
         "Ruta Pacifico (\"we\", \"us\", \"our\") provides private shuttle transfers in Guanacaste and across Costa Rica. By booking a transfer through rutapacifico.com (the \"Site\"), by WhatsApp or by email, you agree to the terms below. Please read them before you book.",
       sections: [
@@ -100,7 +106,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "6. Changes requested by you",
           paragraphs: [
-            `Changes to the date, time or pickup location are subject to availability and should be requested by email or WhatsApp at least 24 hours before pickup. We do our best to accommodate later requests but cannot guarantee them. Requests within 24 hours should also be sent by WhatsApp to ${WHATSAPP_DISPLAY} so we see them in time.`,
+            `Changes to the date, time or pickup location are subject to availability and should be requested by email or WhatsApp at least 48 hours before pickup. We do our best to accommodate later requests but cannot guarantee them. Requests within 48 hours should also be sent by WhatsApp to ${WHATSAPP_DISPLAY} so we see them in time.`,
           ],
         },
         {
@@ -243,7 +249,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         "Ruta Pacifico's cancellation and refund policy for private shuttles: the 48-hour rule, no-shows, changes, refund timing and what happens when we cancel.",
       title: "Refund Policy",
       updatedLabel: "Last updated",
-      updated: UPDATED,
+      updated: UPDATED_BOOKING_TERMS,
       intro:
         "This policy applies to every private shuttle transfer booked through rutapacifico.com, by WhatsApp or by email. By paying for a transfer you accept the terms below.",
       sections: [
@@ -270,7 +276,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "4. Changes instead of cancellation",
           paragraphs: [
-            "If you need a different date, time or pickup point rather than a cancellation, write to us. Changes requested at least 24 hours before pickup are free, subject to availability. Within 24 hours we do what we can, but a change is not guaranteed.",
+            "If you need a different date, time or pickup point rather than a cancellation, write to us. Changes requested at least 48 hours before pickup are free, subject to availability. Within 48 hours we do what we can, but a change is not guaranteed.",
           ],
         },
         {
@@ -318,7 +324,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         "Términos y condiciones para reservar un shuttle privado con Ruta Pacifico: reservas, pago, cancelaciones, cambios, responsabilidad y conducta del pasajero.",
       title: "Términos y Condiciones",
       updatedLabel: "Última actualización",
-      updated: UPDATED,
+      updated: UPDATED_BOOKING_TERMS,
       intro:
         "Ruta Pacifico (\"nosotros\", \"nuestro\") presta servicios de traslado privado en Guanacaste y en toda Costa Rica. Al reservar un traslado a través de rutapacifico.com (el \"Sitio\"), por WhatsApp o por correo, usted acepta los términos siguientes. Le pedimos leerlos antes de reservar.",
       sections: [
@@ -357,7 +363,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "6. Cambios solicitados por usted",
           paragraphs: [
-            `Los cambios de fecha, hora o lugar de recogida están sujetos a disponibilidad y deben solicitarse por correo o WhatsApp con al menos 24 horas de anticipación. Hacemos lo posible por atender solicitudes posteriores, pero no podemos garantizarlas. Las solicitudes con menos de 24 horas deben enviarse también por WhatsApp al ${WHATSAPP_DISPLAY} para que las veamos a tiempo.`,
+            `Los cambios de fecha, hora o lugar de recogida están sujetos a disponibilidad y deben solicitarse por correo o WhatsApp con al menos 48 horas de anticipación. Hacemos lo posible por atender solicitudes posteriores, pero no podemos garantizarlas. Las solicitudes con menos de 48 horas deben enviarse también por WhatsApp al ${WHATSAPP_DISPLAY} para que las veamos a tiempo.`,
           ],
         },
         {
@@ -500,7 +506,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         "Política de cancelación y reembolso de Ruta Pacifico para shuttles privados: la regla de 48 horas, no-shows, cambios, plazos de reembolso y qué pasa si cancelamos nosotros.",
       title: "Política de Reembolso",
       updatedLabel: "Última actualización",
-      updated: UPDATED,
+      updated: UPDATED_BOOKING_TERMS,
       intro:
         "Esta política aplica a todos los traslados privados reservados a través de rutapacifico.com, por WhatsApp o por correo. Al pagar un traslado, usted acepta los términos siguientes.",
       sections: [
@@ -527,7 +533,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "4. Cambios en lugar de cancelación",
           paragraphs: [
-            "Si necesita otra fecha, hora o punto de recogida en lugar de cancelar, escríbanos. Los cambios solicitados con al menos 24 horas de anticipación son gratuitos, sujetos a disponibilidad. Con menos de 24 horas hacemos lo posible, pero el cambio no está garantizado.",
+            "Si necesita otra fecha, hora o punto de recogida en lugar de cancelar, escríbanos. Los cambios solicitados con al menos 48 horas de anticipación son gratuitos, sujetos a disponibilidad. Con menos de 48 horas hacemos lo posible, pero el cambio no está garantizado.",
           ],
         },
         {

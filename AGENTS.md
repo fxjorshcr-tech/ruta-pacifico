@@ -85,6 +85,63 @@ WhatsApp. Los mismos productos existen en Can't Wait Travel
 (`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
 los dos.
 
+# Paradas del traslado: almuerzo y supermercado
+
+Dos paradas de pago que el cliente agrega por traslado al reservar (regla del
+dueño, 12-12-2026):
+
+- Parada para almorzar: cerca de hora y media en un restaurante local sobre
+  la ruta, US$45 por traslado; la comida la paga el cliente en el
+  restaurante. Con 3 traslados privados o más en la misma reserva sale
+  gratis en cada traslado que la tenga. Los días completos no cuentan para
+  los 3; un traslado cuya ruta no la ofrece sí cuenta.
+- No se ofrece en los trayectos cortos entre el aeropuerto de Liberia (LIR)
+  y las playas cercanas de Guanacaste, de Costa Elena a Hacienda Pinilla, en
+  ninguno de los dos sentidos. Sí se ofrece entre LIR y Sámara, Nosara y la
+  península de Nicoya, y en todas las demás rutas.
+- Parada rápida: unos 15 minutos en un supermercado, un cajero o un baño. Va
+  incluida en todo traslado, sin costo.
+- Parada larga en supermercado (en prueba): para quien necesita más tiempo,
+  hasta 1 hora por US$20, solo en llegadas de LIR a una playa de Guanacaste
+  o de la península de Nicoya. Nunca sale gratis: la regla de los 3
+  traslados es solo para el almuerzo.
+- Todo texto (el formulario, el pago, los correos, el blog) lo dice así, para
+  que el cliente decida: la parada rápida en el supermercado va incluida; si
+  necesita más tiempo, paga US$20 y puede quedarse hasta 1 hora.
+
+Precios, duración, las dos listas de destinos y la aritmética viven solo en
+`src/lib/lunchStop.ts`; los textos, en `src/i18n/stops.ts`. El navegador solo
+dice qué traslados llevan parada: el servidor (`repriceTrips`) descarta la
+que la ruta no ofrece y suma el cargo al total. En el panel, la parada va en
+las notas del tramo (la instrucción para el chofer y una línea «Interno:»
+con lo cobrado) y `price_usd` incluye el cargo, de modo que los tramos suman
+lo cobrado. La misma regla existe en Can't Wait Travel
+(`cwt-web/reservas-app/src/lib/lunch-stop-perk.ts`): un cambio va en los dos.
+
+Cuando la parada para almorzar sale gratis, el cliente lo tiene que leer
+(regla del dueño, 12-12-2026): el correo de confirmación, la página de
+confirmación después del pago y el correo «paso a paso» dicen en verde,
+en cada tramo, «✓ Sin costo: tu reserva tiene 3 traslados o más». En el
+total, la parada conserva su precio de lista (US$45 por tramo) y una sola
+línea la descuenta («Parada para almorzar gratis (3 traslados o más)
+−$135»), de modo que el total es lo cobrado. La parada en supermercado
+siempre aparece como extra pagado.
+
+Lo que leen las IA y los clientes va escrito como consejo, no solo como
+regla (regla del dueño, 12-12-2026): quien tenga varios traslados gana la
+parada gratis si los reserva todos juntos con nosotros. El consejo
+(`BOOK_TOGETHER_TIP`), la pregunta «¿Hay precio de paquete si reservo varios
+traslados?» y la guía para asistentes (`stopsAssistantGuidance`) viven en
+`src/i18n/stops.ts` y salen en llms.txt, llms-full.txt, la página de
+precios, las preguntas frecuentes y las páginas de ruta; el carrito y el
+pago lo recuerdan con 1 o 2 traslados. Se dice con sus límites (la comida
+se paga en el restaurante, los trayectos cortos LIR ↔ playa no la tienen) y
+sin afirmar nada que no podamos mostrar: nada de «recomendados por las IA»
+ni cifras inventadas.
+
+Los cambios de fecha, hora o lugar de recogida son gratis hasta 48 horas
+antes de la recogida, nunca 24: así debe decirlo todo texto del sitio.
+
 # Correos automáticos al cliente
 
 Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
@@ -109,3 +166,22 @@ Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
 Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
 `cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana
 para el dueño lo envía Can't Wait Travel e incluye los cobros de Ruta.
+
+# Mensajes a proveedores y ventas del día
+
+Cuando el dueño pide el mensaje de WhatsApp para los proveedores con los
+servicios de un día, va un mensaje por proveedor (regla del dueño,
+12-12-2026):
+
+- La primera palabra va en mayúsculas: «RECONFIRMANDO», y enseguida el dato
+  (la fecha y los servicios).
+- Si los servicios son para pasado mañana, lo avisa en la segunda línea:
+  «Ojo: es para pasado mañana».
+- Nunca se pide la placa. El conductor se pide solo a quien asigna choferes
+  (Allan Guanacaste y Dennis Manuel Antonio lo piden así); a Rodolfo Tucker
+  y a Carlos Mauricio Durán no, porque manejan ellos mismos, y se anotan
+  como conductores de su servicio en el panel.
+
+Al dar las ventas del día se suman también las reservas de agencias (por
+ejemplo, Private Travel CR), el día en que se registran, aunque la
+transferencia llegue después (regla del dueño, 12-12-2026).

@@ -37,6 +37,18 @@ import {
 import { localePath } from "@/lib/i18n";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
+import { STOPS } from "@/i18n/stops";
+import { StopOption } from "@/components/TripStops";
+import {
+  LUNCH_STOP,
+  SUPERMARKET_STOP,
+  isLunchStopFree,
+  isLunchStopOffered,
+  isSupermarketStopOffered,
+  transfersUntilLunchStopFree,
+  tripStopsCharge,
+  type StopTrip,
+} from "@/lib/lunchStop";
 
 interface Props {
   route: Route;
@@ -48,6 +60,11 @@ interface Props {
   destinationShort?: string;
   /** The reverse route, when sold: one tap to add the way back. */
   returnRoute?: { href: string; price: number } | null;
+  /**
+   * What is already in the trip. The lunch stop is free from 3 transfers in
+   * the same booking, so the form needs to know how many this one joins.
+   */
+  cartItems?: TripItem[];
 }
 
 interface VehicleOption extends VehicleTier {
@@ -62,10 +79,12 @@ export default function BookingForm({
   originShort,
   destinationShort,
   returnRoute,
+  cartItems,
 }: Props) {
   const router = useSafeRouter();
   const locale = useLocale();
   const t = BOOKING[locale].form;
+  const s = STOPS[locale];
   const successRef = useRef<HTMLDivElement>(null);
   const vehicleErrorRef = useRef<HTMLParagraphElement>(null);
   const dateTimeErrorRef = useRef<HTMLParagraphElement>(null);
@@ -99,6 +118,27 @@ export default function BookingForm({
   const [pickupAddr, setPickupAddr] = useState("");
   const [dropoffAddr, setDropoffAddr] = useState("");
   const [notes, setNotes] = useState("");
+  // Paid stops (src/lib/lunchStop.ts): each is offered only where the route
+  // sells it. The prices shown here are for display; the server works out
+  // what is charged.
+  const [lunchStop, setLunchStop] = useState(false);
+  const [supermarketStop, setSupermarketStop] = useState(false);
+  const lunchOffered = isLunchStopOffered(route.origen, route.destino);
+  const supermarketOffered = isSupermarketStopOffered(route.origen, route.destino);
+  const stopPreview: StopTrip = {
+    from: route.origen,
+    to: route.destino,
+    lunchStop: lunchOffered && lunchStop,
+    supermarketStop: supermarketOffered && supermarketStop,
+  };
+  // The trip as it would be with this transfer in it.
+  const tripWithThis: StopTrip[] = [...(cartItems ?? []), stopPreview];
+  const lunchFree = isLunchStopFree(tripWithThis);
+  const stopsExtra = tripStopsCharge(stopPreview, tripWithThis);
+  // Under the lunch stop: free already, or what booking 3 together gets.
+  const lunchNote = lunchFree
+    ? s.lunch.freeNote
+    : `${s.lunch.rule}${transfersUntilLunchStopFree(tripWithThis) === 1 ? ` ${s.oneAwayWithThis}` : ""}`;
 
   // Personal info is collected on the checkout page
 
@@ -215,6 +255,8 @@ export default function BookingForm({
       price: selectedVehicle.price,
       isAirportPickup,
     };
+    if (lunchOffered && lunchStop) tripItem.lunchStop = true;
+    if (supermarketOffered && supermarketStop) tripItem.supermarketStop = true;
 
     const updatedCart = addToCart(tripItem);
     onCartUpdate?.(updatedCart);
@@ -573,6 +615,39 @@ export default function BookingForm({
           />
           <p className="mt-1 text-xs text-foreground/40">{t.notesHint}</p>
         </div>
+
+        {/* Paid stops, where this route sells them. Once the shuttle is in the
+            trip the same boxes live in the cart below, where they still work. */}
+        {!added && (lunchOffered || supermarketOffered) && (
+          <div className="mt-6">
+            <div className="text-sm font-medium text-foreground/70">
+              {s.title} <span className="text-foreground/40">{s.optional}</span>
+            </div>
+            <div className="mt-2 space-y-2">
+              {lunchOffered && (
+                <StopOption
+                  name={s.lunch.name}
+                  detail={s.lunch.detail}
+                  price={LUNCH_STOP.price}
+                  free={lunchFree}
+                  checked={lunchStop}
+                  onChange={setLunchStop}
+                  note={lunchNote}
+                />
+              )}
+              {supermarketOffered && (
+                <StopOption
+                  name={s.supermarket.name}
+                  detail={s.supermarket.detail}
+                  price={SUPERMARKET_STOP.price}
+                  checked={supermarketStop}
+                  onChange={setSupermarketStop}
+                />
+              )}
+            </div>
+            <p className="mt-2 text-xs text-foreground/60">{s.quickStop}</p>
+          </div>
+        )}
       </section>
 
       {/* ── Submit ── */}
@@ -628,7 +703,7 @@ export default function BookingForm({
             <div>
               <div className="text-sm text-foreground/60">{t.thisShuttle}</div>
               <div className="text-3xl font-bold text-sunset-orange">
-                ${selectedVehicle.price}
+                ${selectedVehicle.price + stopsExtra}
               </div>
               <div className="text-xs text-foreground/40">
                 {t.vatIncluded}

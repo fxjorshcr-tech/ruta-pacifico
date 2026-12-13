@@ -8,6 +8,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import PeakCapacityNotice from "@/components/PeakCapacityNotice";
 import ClosedDayNotice from "@/components/ClosedDayNotice";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
+import { stopFaqs } from "@/i18n/stops";
 import { getFeaturedFaqs } from "@/lib/faqs";
 import PopularRoutes from "@/components/PopularRoutes";
 import { getRoutes, type Route } from "@/lib/routes";
@@ -143,9 +144,10 @@ export default async function TransferPage({ params }: { params: Params }) {
     getFeaturedFaqs(6, locale),
     getDestinations(),
   ]);
-  // Holiday-availability question first while the window is live.
+  // Holiday-availability question first while the window is live, then the
+  // two about stops and the package rule (src/lib/lunchStop.ts).
   const peakFaq = peakCapacityFaq(locale);
-  const faqs = peakFaq ? [peakFaq, ...dbFaqs] : dbFaqs;
+  const faqs = [...(peakFaq ? [peakFaq] : []), ...stopFaqs(locale), ...dbFaqs];
   const indexable = selectIndexableRoutes(routes, destinations);
   const popular = popularAirportRoutes(routes, destinations, 12);
   const pricedCount = indexable.filter((r) => lowestPrice(r)).length;
