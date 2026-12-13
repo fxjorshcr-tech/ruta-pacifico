@@ -65,6 +65,7 @@ const GUANACASTE_PRIORITY = [
   "Flamingo (Guanacaste)",
   "Hacienda Pinilla (Guanacaste)",
   "JW Marriott (Guanacaste)",
+  "JW Marriott Costa Elena (La Cruz)",
   "Las Catalinas, Guanacaste",
   "Nosara (Playa Guiones Area)",
   "Ocotal (Guanacaste)",

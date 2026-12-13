@@ -1,0 +1,148 @@
+// The search box resolves a hotel, a beach or a dock to the route point we
+// price (src/lib/hotels.ts). A name that resolves to the wrong point quotes
+// the wrong fare, so every alias has to land on exactly one. Run with
+// `npm test`.
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+import {
+  CURATED_HOTELS,
+  LANDMARK_ALIASES,
+  resolveHotelMatches,
+} from "../src/lib/hotels.ts";
+
+// The route points of the shared `routes` table (13-12-2026).
+const POINTS = [
+  "Alajuela City",
+  "Bajos del Toro (Cloud Forest)",
+  "Bijagua (Origins Lodge)",
+  "Brasilito (Guanacaste)",
+  "Cahuita",
+  "Conchal (Guanacaste)",
+  "Dominical (Beach Town)",
+  "Esterillos (Este & Oeste Beach)",
+  "Flamingo (Guanacaste)",
+  "Guapiles",
+  "Hacienda Pinilla (Guanacaste)",
+  "Herradura (Los Sueños)",
+  "Jaco",
+  "JW Marriott (Guanacaste)",
+  "JW Marriott Costa Elena (La Cruz)",
+  "La Fortuna (Arenal)",
+  "La Pavona (Tortuguero)",
+  "La Paz Waterfall Gardens",
+  "Las Catalinas, Guanacaste",
+  "LIR - Liberia Int. Airport",
+  "Los Chiles (Nicaragua Border)",
+  "Malpaís (Nicoya Peninsula)",
+  "Manuel Antonio / Quepos",
+  "Manzanillo",
+  "Monteverde (Cloud Forest)",
+  "Montezuma (Nicoya Peninsula)",
+  "Nosara (Playa Guiones Area)",
+  "Ocotal (Guanacaste)",
+  "Ojochal",
+  "Papagayo Peninsula, Guanacaste",
+  "Penas Blancas (Nicaragua Border)",
+  "Playa Avellanas (Guanacaste)",
+  "Playa Chiquita",
+  "Playa Cocles",
+  "Playa Grande (Guanacaste)",
+  "Playa Hermosa (Guanacaste)",
+  "Playa Panama (Guanacaste)",
+  "Playa Potrero (Guanacaste)",
+  "Playas del Coco (Guanacaste)",
+  "Puerto Caldera",
+  "Puerto Jimenez (Osa Peninsula)",
+  "Puerto Viejo (Caribbean Coast)",
+  "Punta Islita (Hotel & Beach)",
+  "Punta Leona (Resort)",
+  "Punta Uva",
+  "Puntarenas",
+  "Puntarenas Ferry Terminal",
+  "Rincon de la Vieja (National Park)",
+  "Rio Celeste",
+  "Rio Perdido",
+  "RIU Guanacaste Hotel / RIU Palace Hotel (Guanacaste)",
+  "Samara / Playa Carrillo (Guanacaste)",
+  "San Gerardo de Dota (Cloud Forest)",
+  "San Jose Downtown",
+  "Santa Teresa (Nicoya Peninsula)",
+  "Sarapiqui, Heredia",
+  "Sierpe",
+  "SJO - Juan Santamaria Int. Airport",
+  "Tamarindo (Guanacaste)",
+  "Uvita",
+];
+
+const pointsFor = (name) =>
+  resolveHotelMatches(name, POINTS)
+    .filter((m) => m.hotel === name)
+    .map((m) => m.location);
+
+test("every Caribbean hotel lands on one beach, the one it sits on", () => {
+  const group = CURATED_HOTELS.find((g) => g.match.includes("cocles"));
+  assert.ok(group, "the Caribbean group exists");
+  for (const hotel of group.hotels) {
+    assert.equal(
+      pointsFor(hotel.name).length,
+      1,
+      `${hotel.name} → ${pointsFor(hotel.name).join(" | ")}`
+    );
+  }
+  assert.deepEqual(pointsFor("Le Caméléon Boutique Hotel"), ["Playa Cocles"]);
+  assert.deepEqual(pointsFor("Hotel Aguas Claras"), ["Playa Chiquita"]);
+  assert.deepEqual(pointsFor("Tree House Lodge"), ["Punta Uva"]);
+  assert.deepEqual(pointsFor("Almonds & Corals Hotel"), ["Manzanillo"]);
+  assert.deepEqual(pointsFor("Hotel La Diosa"), ["Cahuita"]);
+  assert.deepEqual(pointsFor("Hotel Banana Azul"), [
+    "Puerto Viejo (Caribbean Coast)",
+  ]);
+});
+
+test("every landmark resolves to exactly one route point", () => {
+  for (const landmark of LANDMARK_ALIASES) {
+    const hits = POINTS.filter((p) =>
+      landmark.match.some((kw) =>
+        p
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[̀-ͯ]/g, "")
+          .includes(kw)
+      )
+    );
+    assert.equal(hits.length, 1, `${landmark.name} → ${hits.join(" | ")}`);
+  }
+});
+
+test("the ferry to Paquera is the ferry terminal, not the city", () => {
+  const hits = resolveHotelMatches("paquera", POINTS).map((m) => m.location);
+  assert.deepEqual(hits, ["Puntarenas Ferry Terminal"]);
+  assert.deepEqual(
+    resolveHotelMatches("naviera", POINTS).map((m) => m.location),
+    ["Puntarenas Ferry Terminal"]
+  );
+});
+
+test("Guanacaste beaches inside a priced point are found by name", () => {
+  const first = (q) => resolveHotelMatches(q, POINTS)[0];
+  assert.equal(first("playa langosta").location, "Tamarindo (Guanacaste)");
+  assert.equal(first("penca").location, "Playa Potrero (Guanacaste)");
+  assert.equal(first("danta").location, "Las Catalinas, Guanacaste");
+  assert.equal(
+    first("matapalo").location,
+    "RIU Guanacaste Hotel / RIU Palace Hotel (Guanacaste)"
+  );
+  assert.equal(first("pelada").location, "Nosara (Playa Guiones Area)");
+  assert.equal(first("mansita").location, "Hacienda Pinilla (Guanacaste)");
+  assert.equal(first("jobo").location, "JW Marriott Costa Elena (La Cruz)");
+  assert.equal(first("sardinal").location, "Playas del Coco (Guanacaste)");
+});
+
+test("the names travelers use for the Caribbean are found", () => {
+  const locations = (q) => resolveHotelMatches(q, POINTS).map((m) => m.location);
+  assert.ok(locations("talamanca").includes("Puerto Viejo (Caribbean Coast)"));
+  assert.ok(locations("limon").includes("Puerto Viejo (Caribbean Coast)"));
+  assert.ok(locations("gandoca").includes("Manzanillo"));
+});
