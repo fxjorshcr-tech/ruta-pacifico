@@ -224,7 +224,7 @@ test("the panel gets the instruction for the driver and, apart, what was charged
   assert.deepEqual(panelStopNotes(paid[0], paid), [
     "Parada para almorzar (aprox. 1.5 h)",
     "Interno: parada para almorzar cobrada, US$45",
-    "Parada en supermercado, 45 min a 1 h",
+    "Parada larga en supermercado, hasta 1 h",
     "Interno: parada en supermercado cobrada, US$20",
   ]);
   const free = [paid[0], trip(NOSARA, FORTUNA, 330), trip(FORTUNA, LIR, 220)];

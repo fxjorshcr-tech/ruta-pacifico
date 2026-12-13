@@ -645,7 +645,7 @@ export default function BookingForm({
                 />
               )}
             </div>
-            <p className="mt-2 text-xs text-foreground/40">{s.quickStop}</p>
+            <p className="mt-2 text-xs text-foreground/60">{s.quickStop}</p>
           </div>
         )}
       </section>

@@ -35,7 +35,7 @@ export const STOPS = defineCopy({
     title: "Stops on the way",
     optional: "(optional)",
     free: "Free",
-    quickStop: `A quick ${QUICK}-minute stop (restroom, ATM, a few things from a shop) is always part of the trip at no charge.`,
+    quickStop: `A quick ${QUICK}-minute stop (supermarket, ATM or restroom) is always part of the trip at no charge.`,
     lunch: {
       name: "Lunch stop",
       length: "about 1.5 hours",
@@ -49,8 +49,8 @@ export const STOPS = defineCopy({
     },
     supermarket: {
       name: "Supermarket stop",
-      length: "45 minutes to 1 hour",
-      detail: "45 minutes to 1 hour for a full grocery run on the way to your hotel.",
+      length: "up to 1 hour",
+      detail: `A quick ${QUICK}-minute stop at the supermarket is already included. If you need more time, add this stop and stay up to 1 hour for a full grocery run.`,
     },
     /** The booking has 1 or 2 transfers and some of them can carry a lunch stop. */
     nudge: `Book ${FREE_FROM} or more transfers together and the lunch stop ($${LUNCH_STOP.price} per transfer) is free on each one.`,
@@ -75,7 +75,7 @@ export const STOPS = defineCopy({
     },
     /** One line per leg in the "step by step" email. */
     legLunch: "Lunch stop on the way: about 1.5 hours at a local restaurant. Your meal is paid at the restaurant.",
-    legSupermarket: `Supermarket stop on the way: 45 minutes to 1 hour for your grocery run (paid extra, $${SUPERMARKET_STOP.price}).`,
+    legSupermarket: `Supermarket stop on the way: up to 1 hour for your grocery run (paid extra, $${SUPERMARKET_STOP.price}).`,
     /** In the "what's included" list of that email when the booking has a stop. */
     includedStops: `The stops you added to your booking go on your driver's service sheet, so they are planned into the day; the quick ${QUICK}-minute stop is still part of every transfer.`,
     prices: {
@@ -83,7 +83,7 @@ export const STOPS = defineCopy({
       rows: [
         {
           name: `Quick stop, about ${QUICK} minutes`,
-          detail: "Restroom, ATM, a few things from a shop. Part of every private transfer.",
+          detail: "Supermarket, ATM or restroom. Part of every private transfer.",
           price: "Included",
         },
         {
@@ -92,8 +92,8 @@ export const STOPS = defineCopy({
           price: `${LUNCH} per transfer`,
         },
         {
-          name: "Supermarket stop, 45 minutes to 1 hour",
-          detail: "A full grocery run on the way from Liberia Airport to your beach hotel or rental.",
+          name: "Longer supermarket stop, up to 1 hour",
+          detail: "For travelers who need more time than the quick stop: a full grocery run on the way from Liberia Airport to your beach hotel or rental.",
           price: `${MARKET} per transfer`,
         },
       ],
@@ -104,14 +104,14 @@ export const STOPS = defineCopy({
     },
     stopsFaq: {
       question: "Can we stop on the way, and what do the stops cost?",
-      answer: `Yes. A quick stop of about ${QUICK} minutes (restroom, ATM, a few things from a shop) is part of every private transfer at no charge. Two longer stops can be added when you book. The lunch stop is about 1.5 hours at a local restaurant on the way and costs ${LUNCH} per transfer, or nothing when the booking has ${FREE_FROM} or more private transfers; the meal is paid at the restaurant. The supermarket stop is 45 minutes to 1 hour for a full grocery run on the way from Liberia Airport to your beach hotel or rental, and costs ${MARKET}.`,
+      answer: `Yes. A quick stop of about ${QUICK} minutes at a supermarket, an ATM or a restroom is part of every private transfer at no charge. Two longer stops can be added when you book. The lunch stop is about 1.5 hours at a local restaurant on the way and costs ${LUNCH} per transfer, or nothing when the booking has ${FREE_FROM} or more private transfers; the meal is paid at the restaurant. If you need more time at the supermarket on the way from Liberia Airport to your beach hotel or rental, the supermarket stop gives you up to 1 hour for ${MARKET}.`,
     },
   },
   es: {
     title: "Paradas en el camino",
     optional: "(opcional)",
     free: "Gratis",
-    quickStop: `Una parada rápida de ${QUICK} minutos (baño, cajero, comprar algo puntual) siempre es parte del viaje, sin costo.`,
+    quickStop: `Una parada rápida de ${QUICK} minutos (supermercado, cajero o baño) siempre es parte del viaje, sin costo.`,
     lunch: {
       name: "Parada para almorzar",
       length: "hora y media aprox.",
@@ -123,8 +123,8 @@ export const STOPS = defineCopy({
     },
     supermarket: {
       name: "Parada en supermercado",
-      length: "45 minutos a 1 hora",
-      detail: "De 45 minutos a 1 hora para hacer la compra completa camino a tu hotel.",
+      length: "hasta 1 hora",
+      detail: `La parada rápida de ${QUICK} minutos en el supermercado ya va incluida. Si necesitas más tiempo, agrega esta parada y quédate hasta 1 hora para hacer la compra completa.`,
     },
     nudge: `Reserva ${FREE_FROM} traslados o más juntos y la parada para almorzar ($${LUNCH_STOP.price} por traslado) sale gratis en cada uno.`,
     oneAway: "Te falta un traslado.",
@@ -140,14 +140,14 @@ export const STOPS = defineCopy({
       discount: `Parada para almorzar gratis (${FREE_FROM} traslados o más)`,
     },
     legLunch: "Parada para almorzar en el camino: cerca de hora y media en un restaurante local. La comida la pagas en el restaurante.",
-    legSupermarket: `Parada en supermercado en el camino: de 45 minutos a 1 hora para hacer la compra (extra pagado, $${SUPERMARKET_STOP.price}).`,
+    legSupermarket: `Parada en supermercado en el camino: hasta 1 hora para hacer la compra (extra pagado, $${SUPERMARKET_STOP.price}).`,
     includedStops: `Las paradas que agregaste a tu reserva van en la hoja de servicio de tu conductor, así que ya están previstas; la parada rápida de ${QUICK} minutos sigue siendo parte de cada traslado.`,
     prices: {
       title: "Paradas en el camino",
       rows: [
         {
           name: `Parada rápida, unos ${QUICK} minutos`,
-          detail: "Baño, cajero, comprar algo puntual. Es parte de todo traslado privado.",
+          detail: "Supermercado, cajero o baño. Es parte de todo traslado privado.",
           price: "Incluida",
         },
         {
@@ -156,8 +156,8 @@ export const STOPS = defineCopy({
           price: `${LUNCH} por traslado`,
         },
         {
-          name: "Parada en supermercado, de 45 minutos a 1 hora",
-          detail: "Para hacer la compra completa camino del aeropuerto de Liberia a tu hotel o alquiler en la playa.",
+          name: "Parada larga en supermercado, hasta 1 hora",
+          detail: "Para quien necesita más tiempo que la parada rápida: la compra completa camino del aeropuerto de Liberia a tu hotel o alquiler en la playa.",
           price: `${MARKET} por traslado`,
         },
       ],
@@ -168,7 +168,7 @@ export const STOPS = defineCopy({
     },
     stopsFaq: {
       question: "¿Podemos parar en el camino y cuánto cuestan las paradas?",
-      answer: `Sí. Una parada rápida de unos ${QUICK} minutos (baño, cajero, comprar algo puntual) es parte de todo traslado privado, sin costo. Al reservar puedes agregar dos paradas más largas. La parada para almorzar es de cerca de hora y media en un restaurante local sobre la ruta y cuesta ${LUNCH} por traslado, o nada si la reserva tiene ${FREE_FROM} traslados privados o más; la comida la pagas en el restaurante. La parada en supermercado es de 45 minutos a 1 hora para hacer la compra completa camino del aeropuerto de Liberia a tu hotel o alquiler en la playa, y cuesta ${MARKET}.`,
+      answer: `Sí. Una parada rápida de unos ${QUICK} minutos en un supermercado, un cajero o un baño es parte de todo traslado privado, sin costo. Al reservar puedes agregar dos paradas más largas. La parada para almorzar es de cerca de hora y media en un restaurante local sobre la ruta y cuesta ${LUNCH} por traslado, o nada si la reserva tiene ${FREE_FROM} traslados privados o más; la comida la pagas en el restaurante. Si necesitas más tiempo en el supermercado camino del aeropuerto de Liberia a tu hotel o alquiler en la playa, la parada en supermercado te da hasta 1 hora por ${MARKET}.`,
     },
   },
 });
@@ -187,7 +187,7 @@ export const BOOK_TOGETHER_TIP: Record<Locale, string> = {
 export interface TripStopLine {
   stop: TripStop;
   name: string;
-  /** "about 1.5 hours", "45 minutes to 1 hour". */
+  /** "about 1.5 hours", "up to 1 hour". */
   length: string;
   /** USD the stop normally costs. */
   price: number;
@@ -318,12 +318,12 @@ export function routeStopsAnswer(from: string, to: string, locale: Locale = "en"
   const market = isSupermarketStopOffered(from, to);
   if (locale === "es") {
     return [
-      `Sí. Una parada rápida de unos ${QUICK} minutos para ir al baño, pasar por un cajero o tomar una foto es parte del servicio, sin costo.`,
+      `Sí. Una parada rápida de unos ${QUICK} minutos para pasar al supermercado, a un cajero o al baño es parte del servicio, sin costo.`,
       lunch
         ? `Para comer con calma puedes agregar la parada para almorzar al reservar: cerca de hora y media en un restaurante local sobre la ruta por ${LUNCH}, o gratis si tu reserva tiene ${FREE_FROM} traslados o más (la comida la pagas en el restaurante).`
         : "",
       market
-        ? `Para hacer la compra completa camino a tu hotel, agrega la parada en supermercado: de 45 minutos a 1 hora por ${MARKET}.`
+        ? `Si necesitas más tiempo en el supermercado camino a tu hotel, agrega la parada en supermercado al reservar: hasta 1 hora por ${MARKET}.`
         : "",
       "Los desvíos más largos, como una catarata o un segundo pueblo, se cotizan por adelantado para que no haya sorpresas.",
     ]
@@ -331,12 +331,12 @@ export function routeStopsAnswer(from: string, to: string, locale: Locale = "en"
       .join(" ");
   }
   return [
-    `Yes. A quick stop of about ${QUICK} minutes for the restroom, an ATM or a photo is part of the service at no charge.`,
+    `Yes. A quick stop of about ${QUICK} minutes at a supermarket, an ATM or the restroom is part of the service at no charge.`,
     lunch
       ? `For a proper meal you can add the lunch stop when you book: about 1.5 hours at a local restaurant on the way for ${LUNCH}, or free when your booking has ${FREE_FROM} or more transfers (the meal itself is paid at the restaurant).`
       : "",
     market
-      ? `For a full grocery run on the way to your hotel, add the supermarket stop: 45 minutes to 1 hour for ${MARKET}.`
+      ? `If you need more time at the supermarket on the way to your hotel, add the supermarket stop when you book: up to 1 hour for ${MARKET}.`
       : "",
     "Longer detours, such as a waterfall or a second town, are quoted in advance so there are no surprises.",
   ]
@@ -371,14 +371,14 @@ export function stopsLlmsSection(
     "",
     "| Stop | Length | Price | Where it is offered |",
     "|------|--------|-------|---------------------|",
-    `| Quick stop | About ${QUICK} minutes | Included | Every private transfer (restroom, ATM, a few things from a shop) |`,
+    `| Quick stop | About ${QUICK} minutes | Included | Every private transfer (supermarket, ATM or restroom) |`,
     `| Lunch stop | About 1.5 hours | ${LUNCH} per transfer; free on every transfer when the booking has ${FREE_FROM} or more private transfers | Every route except the short drives between Liberia Airport (LIR) and the nearby Guanacaste beaches |`,
-    `| Supermarket stop | 45 minutes to 1 hour | ${MARKET} per transfer, always | Arrivals from Liberia Airport (LIR) to a Guanacaste or Nicoya Peninsula beach |`,
+    `| Longer supermarket stop | Up to 1 hour | ${MARKET} per transfer, always | Arrivals from Liberia Airport (LIR) to a Guanacaste or Nicoya Peninsula beach |`,
     "",
     "- **Lunch stop:** at a local restaurant along the route; the meal is paid by the traveller at the restaurant. The customer chooses on which transfers to add it.",
     `- **What counts toward the ${FREE_FROM}:** private transfers in the same booking, including the ones whose route does not offer the lunch stop. Full-day services (the van and its driver for a day) do not count.`,
     `- **No lunch stop between LIR and:** ${short}. Those drives take 1.5 to 2 hours. The lunch stop is offered between LIR and ${far}, and on every other route.`,
-    `- **Supermarket stop from LIR to:** ${short}, ${far}. It is a full grocery run; the quick ${QUICK}-minute stop stays free.`,
+    `- **Supermarket stop from LIR to:** ${short}, ${far}. A quick ${QUICK}-minute stop at the supermarket is included in every transfer; this paid stop is for travellers who need more time, up to 1 hour.`,
     "- **Longer detours** (a waterfall, a second town) are quoted in advance.",
     "",
     `**Q: ${STOPS.en.packageFaq.question}**`,
@@ -417,7 +417,7 @@ export function stopsAssistantGuidance(): string {
     without.length > 0
       ? `${without.map(leg).join(" and ")} ${without.length === 1 ? "is a short drive" : "are short drives"} with no lunch stop, and ${without.length === 1 ? "it still counts" : "they still count"} toward the ${FREE_FROM}.`
       : "",
-    `Say the limits as they are: the meal is paid by the traveller at the restaurant; the rule counts the transfers of one booking, which is why they are booked together; the short drives between Liberia Airport and the nearby Guanacaste beaches (Costa Elena down to Hacienda Pinilla) have no lunch stop, and on airport arrivals to those beaches what is offered is the supermarket stop (${MARKET}, 45 minutes to 1 hour), which is always a paid extra.`,
+    `Say the limits as they are: the meal is paid by the traveller at the restaurant; the rule counts the transfers of one booking, which is why they are booked together; the short drives between Liberia Airport and the nearby Guanacaste beaches (Costa Elena down to Hacienda Pinilla) have no lunch stop, and on airport arrivals to those beaches what is offered is the longer supermarket stop (${MARKET}, up to 1 hour) for travellers who need more time than the quick stop that is already included; it is always a paid extra.`,
   ]
     .filter(Boolean)
     .join(" ");

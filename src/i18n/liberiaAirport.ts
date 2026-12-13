@@ -162,7 +162,7 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "Can we stop at a supermarket or an ATM on the way?",
-        a: `Yes. A quick stop of about ${QUICK_STOP} minutes for cash, a bathroom or a few things from a shop is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. For a full grocery run, add the supermarket stop when you book: 45 minutes to 1 hour for ${MARKET_PRICE}. On the longer drives (La Fortuna, Monteverde, Sámara, Nosara and beyond) you can also add a lunch stop for ${LUNCH_PRICE}, free when your booking has ${FREE_FROM} or more transfers.`,
+        a: `Yes. A quick stop of about ${QUICK_STOP} minutes at a supermarket, an ATM or a bathroom is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. If you need more time for a full grocery run, add the supermarket stop when you book: up to 1 hour for ${MARKET_PRICE}. On the longer drives (La Fortuna, Monteverde, Sámara, Nosara and beyond) you can also add a lunch stop for ${LUNCH_PRICE}, free when your booking has ${FREE_FROM} or more transfers.`,
       },
       {
         q: "When should I leave for my flight home from LIR?",
@@ -333,7 +333,7 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "¿Podemos parar en un supermercado o un cajero en el camino?",
-        a: `Sí. Una parada rápida de unos ${QUICK_STOP} minutos por efectivo, baño o comprar algo puntual es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. Para hacer la compra completa, agrega la parada en supermercado al reservar: de 45 minutos a 1 hora por ${MARKET_PRICE}. En los trayectos largos (La Fortuna, Monteverde, Sámara, Nosara y más allá) también puedes agregar una parada para almorzar por ${LUNCH_PRICE}, gratis si tu reserva tiene ${FREE_FROM} traslados o más.`,
+        a: `Sí. Una parada rápida de unos ${QUICK_STOP} minutos en un supermercado, un cajero o un baño es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. Si necesitas más tiempo para hacer la compra completa, agrega la parada en supermercado al reservar: hasta 1 hora por ${MARKET_PRICE}. En los trayectos largos (La Fortuna, Monteverde, Sámara, Nosara y más allá) también puedes agregar una parada para almorzar por ${LUNCH_PRICE}, gratis si tu reserva tiene ${FREE_FROM} traslados o más.`,
       },
       {
         q: "¿A qué hora debo salir para mi vuelo de regreso desde LIR?",

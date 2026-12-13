@@ -10,14 +10,15 @@
  *    free on every transfer that has it. The meal is paid at the restaurant.
  *    Not offered on the short drives between Liberia Airport and the nearby
  *    Guanacaste beaches (LIR_SHORT_BEACHES), in either direction.
- *  - Supermarket stop: 45 minutes to 1 hour for a full grocery run, US$20,
+ *  - Supermarket stop: for whoever needs more time than the quick stop, up
+ *    to 1 hour for a full grocery run, US$20,
  *    only on arrivals from Liberia Airport to a beach (LIR_SHORT_BEACHES and
  *    LIR_FAR_BEACHES). Never free: the 3-transfer rule is about lunch only.
  *
- * The quick stop of about 15 minutes (restroom, ATM, a few things from a
- * shop) is part of every transfer and stays free.
+ * The quick stop of about 15 minutes (supermarket, ATM or restroom) is part
+ * of every transfer and stays free.
  *
- * Owner's rule, 13-12-2026. Cant Wait Travel applies the same one in
+ * Owner's rule, 12-12-2026. Cant Wait Travel applies the same one in
  * cwt-web/reservas-app/src/lib/lunch-stop-perk.ts: a change goes in both.
  *
  * No customer copy lives here (see src/i18n/stops.ts), and nothing is
@@ -292,7 +293,7 @@ export function panelStopNotes(trip: StopTrip, trips: readonly StopTrip[]): stri
     );
   }
   if (hasSupermarketStop(trip)) {
-    notes.push("Parada en supermercado, 45 min a 1 h");
+    notes.push("Parada larga en supermercado, hasta 1 h");
     notes.push(`Interno: parada en supermercado cobrada, US$${SUPERMARKET_STOP.price}`);
   }
   return notes;

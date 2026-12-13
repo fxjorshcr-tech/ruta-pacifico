@@ -47,7 +47,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "What is included in the price?",
-        a: "The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water, child or booster seats on request and, on airport pickups, real-time flight tracking with a name sign at arrivals. A quick 15-minute stop on the way is included too. The optional extras are a driver gratuity and the two paid stops in the table above: the lunch stop and the supermarket stop.",
+        a: "The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water, child or booster seats on request and, on airport pickups, real-time flight tracking with a name sign at arrivals. A quick 15-minute stop on the way (supermarket, ATM or restroom) is included too. The optional extras are a driver gratuity and the two paid stops in the table above: the lunch stop and the supermarket stop.",
       },
       // The package rule and the stops, worded once in src/i18n/stops.ts from
       // the figures the checkout charges (src/lib/lunchStop.ts).
@@ -162,7 +162,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "¿Qué incluye el precio?",
-        a: "El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada, sillas para niños o boosters a solicitud y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. También va incluida una parada rápida de 15 minutos en el camino. Los extras opcionales son la propina para el chofer y las dos paradas de pago de la tabla de arriba: la parada para almorzar y la parada en supermercado.",
+        a: "El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada, sillas para niños o boosters a solicitud y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. También va incluida una parada rápida de 15 minutos en el camino (supermercado, cajero o baño). Los extras opcionales son la propina para el chofer y las dos paradas de pago de la tabla de arriba: la parada para almorzar y la parada en supermercado.",
       },
       { q: STOPS.es.packageFaq.question, a: STOPS.es.packageFaq.answer },
       { q: STOPS.es.stopsFaq.question, a: STOPS.es.stopsFaq.answer },
