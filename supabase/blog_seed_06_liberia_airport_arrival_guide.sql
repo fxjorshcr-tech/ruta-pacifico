@@ -86,7 +86,7 @@ Not to leave the airport. Dollars are accepted in hotels, restaurants, tours and
 
 - **Skip the exchange counter.** The rate is poor. Use the ATM in the terminal or one in Liberia.
 - **The colón is strong right now.** The dollar traded at about ₡442 in early December 2026, against roughly ₡497 at the start of the year. A price in colones costs you more dollars than it did a year ago, so paying in dollars where both prices are posted is often the better deal.
-- **We stop on the way.** An ATM or supermarket stop in Liberia is part of every transfer. Tell the driver when you get in.
+- **We stop on the way.** A quick stop of about 15 minutes in Liberia, at an ATM or a supermarket, is part of every transfer. Tell the driver when you get in.
 
 ## SIM cards and Wi-Fi
 
@@ -129,7 +129,7 @@ Every route and van size is on the [price list](/prices), and real drive times t
 - **Land before 11 or after 3 if you can.** Same airport, a much shorter queue.
 - **Sit near the front of the plane.** The first people off the plane are the first in the immigration line.
 - **Do not hand your bags to anyone you did not book.** Porters and touts work the exit. Your driver has your name on a sign.
-- **Buy groceries in Liberia.** Supermarkets there are bigger and cheaper than at the beach. The stop is included.
+- **Buy groceries in Liberia.** Supermarkets there are bigger and cheaper than at the beach. The quick stop is included; if you need more time, add the supermarket stop when you book: for $20 you can stay up to 1 hour.
 - **It is hot.** Liberia afternoons average 33 °C in January and get hotter until April. Water is waiting in the van.
 
 ## Flying home from LIR
@@ -179,7 +179,7 @@ $md$,
     "q": "Is there Uber at Liberia Airport?"
   },
   {
-    "a": "Ruta Pacifico charges a fixed $130 per vehicle for 1 to 5 passengers and $165 for 6 to 9, with taxes, flight tracking, child seats, WiFi and one grocery or ATM stop included. The drive takes about an hour. Playas del Coco and Papagayo are $105 and about 25 to 30 minutes.",
+    "a": "Ruta Pacifico charges a fixed $130 per vehicle for 1 to 5 passengers and $165 for 6 to 9, with taxes, flight tracking, child seats, WiFi and one quick grocery or ATM stop included. The drive takes about an hour. Playas del Coco and Papagayo are $105 and about 25 to 30 minutes.",
     "q": "How much is a private transfer from Liberia Airport to Tamarindo?"
   },
   {
@@ -258,7 +258,7 @@ Para salir del aeropuerto, no. En Guanacaste aceptan dólares en hoteles, restau
 
 - **Evita la casa de cambio.** El tipo de cambio es malo. Usa el cajero de la terminal o uno en Liberia.
 - **El colón está fuerte.** El dólar se negoció a unos ₡442 a inicios de diciembre de 2026, contra cerca de ₡497 al empezar el año. Un precio en colones te cuesta más dólares que hace un año, así que donde el precio esté en las dos monedas suele convenir pagar en dólares.
-- **Paramos en el camino.** Una parada en un cajero o supermercado de Liberia es parte de todos los traslados. Dile al chofer al subir.
+- **Paramos en el camino.** Una parada rápida de unos 15 minutos en Liberia, en un cajero o un supermercado, es parte de todos los traslados. Dile al chofer al subir.
 
 ## Chip de celular y Wi-Fi
 
@@ -301,7 +301,7 @@ Todas las rutas y tamaños de buseta están en la [lista de precios](/prices), y
 - **Aterriza antes de las 11 o después de las 3 si puedes.** El mismo aeropuerto, una fila mucho más corta.
 - **Siéntate adelante en el avión.** Los primeros en bajar son los primeros en la fila de migración.
 - **No le entregues tus maletas a nadie que no hayas reservado.** En la salida hay maleteros y gente ofreciendo transporte. Tu chofer tiene tu nombre en un rótulo.
-- **Compra el súper en Liberia.** Los supermercados son más grandes y baratos que en la playa. La parada va incluida.
+- **Compra el súper en Liberia.** Los supermercados son más grandes y baratos que en la playa. La parada rápida va incluida; si necesitas más tiempo, agrega la parada en supermercado al reservar: por $20 puedes quedarte hasta 1 hora.
 - **Hace calor.** Las tardes de Liberia promedian 33 °C en enero y siguen subiendo hasta abril. En la buseta te espera agua.
 
 ## El vuelo de regreso desde LIR
@@ -347,7 +347,7 @@ $md$,
     "q": "¿Hay Uber en el Aeropuerto de Liberia?"
   },
   {
-    "a": "Ruta Pacifico cobra un precio fijo de $130 por vehículo para 1 a 5 pasajeros y $165 para 6 a 9, con impuestos, seguimiento de vuelo, sillas para niños, WiFi y una parada en supermercado o cajero incluidos. El viaje dura cerca de una hora. Playas del Coco y Papagayo cuestan $105 y quedan a unos 25 a 30 minutos.",
+    "a": "Ruta Pacifico cobra un precio fijo de $130 por vehículo para 1 a 5 pasajeros y $165 para 6 a 9, con impuestos, seguimiento de vuelo, sillas para niños, WiFi y una parada rápida en supermercado o cajero incluidos. El viaje dura cerca de una hora. Playas del Coco y Papagayo cuestan $105 y quedan a unos 25 a 30 minutos.",
     "q": "¿Cuánto cuesta un traslado privado del Aeropuerto de Liberia a Tamarindo?"
   },
   {
