@@ -4,6 +4,7 @@ import type { Locale } from "@/lib/i18n";
 import { isAirportOrigin } from "@/lib/slug";
 import { VEHICLE_TIERS } from "@/lib/vehicles";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
+import { packagePriceFaq, routeStopsAnswer } from "@/i18n/stops";
 
 /**
  * Route-specific questions and answers, generated from the data we already
@@ -94,9 +95,11 @@ interface Context {
 }
 
 /**
- * The seven questions for one route. English output is unchanged from the
- * original implementation; Spanish is a separate branch so the two never
- * drift into literal translations of each other.
+ * The questions for one route: seven topics from the route's own data, plus
+ * the package-price question, whose answer and the one about stops come from
+ * src/i18n/stops.ts so they always match what the checkout charges. Spanish
+ * is a separate branch so the two never drift into literal translations of
+ * each other.
  */
 export function buildRouteFaqs(
   route: Route,
@@ -129,6 +132,10 @@ export function buildRouteFaqs(
       : `Prices are per vehicle, not per person, and include the driver, fuel, tolls and 13% VAT. Search the route on the booking page to see the exact figure for your group size.`,
   });
 
+  // 2a. Package price: the lunch-stop rule of src/lib/lunchStop.ts.
+  const pack = packagePriceFaq("en");
+  faqs.push({ q: pack.question, a: pack.answer });
+
   // 2b. Holiday availability, only while the window is live (src/lib/peakCapacity.ts).
   const peak = peakCapacityFaq("en");
   if (peak) faqs.push({ q: peak.question, a: peak.answer });
@@ -157,7 +164,9 @@ export function buildRouteFaqs(
   // 4. Stops
   faqs.push({
     q: `Can we stop along the way from ${O} to ${D}?`,
-    a: `Yes. Short stops for food, a supermarket, an ATM or photos are part of the service. Longer detours, such as a waterfall or a second town, are quoted in advance so there are no surprises.`,
+    // The quick stop always; the lunch and supermarket stops only where
+    // this route sells them (src/lib/lunchStop.ts).
+    a: routeStopsAnswer(route.origen, route.destino, "en"),
   });
 
   // 5. Child seats
@@ -190,8 +199,8 @@ export function buildRouteFaqs(
 
 /**
  * Spanish twin of the block above, written as the answers a Costa Rican
- * operator would give (tú form), not as a translation. Same seven topics in
- * the same order so both FAQPage graphs describe the same page.
+ * operator would give (tú form), not as a translation. Same topics in the
+ * same order so both FAQPage graphs describe the same page.
  */
 function buildRouteFaqsEs(route: Route, ctx: Context): RouteFaq[] {
   const O = ctx.origin?.short_name ?? route.origen;
@@ -217,6 +226,10 @@ function buildRouteFaqsEs(route: Route, ctx: Context): RouteFaq[] {
       ? `${prices} El precio es por vehículo, no por persona, e incluye el chofer, el combustible, los peajes y el 13% de IVA. No tienes que pagar nada al momento de la recogida.`
       : `Los precios son por vehículo, no por persona, e incluyen el chofer, el combustible, los peajes y el 13% de IVA. Busca la ruta en la página de reservas para ver el monto exacto según el tamaño de tu grupo.`,
   });
+
+  // 2a. Precio de paquete: la regla de la parada para almorzar (src/lib/lunchStop.ts).
+  const pack = packagePriceFaq("es");
+  faqs.push({ q: pack.question, a: pack.answer });
 
   // 2b. Disponibilidad en temporada alta, solo mientras la ventana esté activa.
   const peak = peakCapacityFaq("es");
@@ -246,7 +259,7 @@ function buildRouteFaqsEs(route: Route, ctx: Context): RouteFaq[] {
   // 4. Paradas
   faqs.push({
     q: `¿Podemos hacer paradas en el camino de ${O} a ${D}?`,
-    a: `Sí. Las paradas cortas para comer, pasar por un supermercado o un cajero automático, o tomar fotos, son parte del servicio. Los desvíos más largos, como una catarata o un segundo pueblo, se cotizan por adelantado para que no haya sorpresas.`,
+    a: routeStopsAnswer(route.origen, route.destino, "es"),
   });
 
   // 5. Sillas para niños

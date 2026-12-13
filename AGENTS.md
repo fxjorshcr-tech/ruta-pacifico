@@ -85,6 +85,60 @@ WhatsApp. Los mismos productos existen en Can't Wait Travel
 (`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
 los dos.
 
+# Paradas del traslado: almuerzo y supermercado
+
+Dos paradas de pago que el cliente agrega por traslado al reservar (regla del
+dueño, 13-12-2026):
+
+- Parada para almorzar: cerca de hora y media en un restaurante local sobre
+  la ruta, US$45 por traslado; la comida la paga el cliente en el
+  restaurante. Con 3 traslados privados o más en la misma reserva sale
+  gratis en cada traslado que la tenga. Los días completos no cuentan para
+  los 3; un traslado cuya ruta no la ofrece sí cuenta.
+- No se ofrece en los trayectos cortos entre el aeropuerto de Liberia (LIR)
+  y las playas cercanas de Guanacaste, de Costa Elena a Hacienda Pinilla, en
+  ninguno de los dos sentidos. Sí se ofrece entre LIR y Sámara, Nosara y la
+  península de Nicoya, y en todas las demás rutas.
+- Parada en supermercado (en prueba): de 45 minutos a 1 hora, US$20, solo en
+  llegadas de LIR a una playa de Guanacaste o de la península de Nicoya.
+  Nunca sale gratis: la regla de los 3 traslados es solo para el almuerzo.
+- La parada rápida de 15 minutos (baño, cajero, comprar algo puntual) sigue
+  siendo parte de todo traslado, sin costo. Ningún texto debe decir que la
+  compra completa en el supermercado es gratis.
+
+Precios, duración, las dos listas de destinos y la aritmética viven solo en
+`src/lib/lunchStop.ts`; los textos, en `src/i18n/stops.ts`. El navegador solo
+dice qué traslados llevan parada: el servidor (`repriceTrips`) descarta la
+que la ruta no ofrece y suma el cargo al total. En el panel, la parada va en
+las notas del tramo (la instrucción para el chofer y una línea «Interno:»
+con lo cobrado) y `price_usd` incluye el cargo, de modo que los tramos suman
+lo cobrado. La misma regla existe en Can't Wait Travel
+(`cwt-web/reservas-app/src/lib/lunch-stop-perk.ts`): un cambio va en los dos.
+
+Cuando la parada para almorzar sale gratis, el cliente lo tiene que leer
+(regla del dueño, 13-12-2026): el correo de confirmación, la página de
+confirmación después del pago y el correo «paso a paso» dicen en verde,
+en cada tramo, «✓ Sin costo: tu reserva tiene 3 traslados o más». En el
+total, la parada conserva su precio de lista (US$45 por tramo) y una sola
+línea la descuenta («Parada para almorzar gratis (3 traslados o más)
+−$135»), de modo que el total es lo cobrado. La parada en supermercado
+siempre aparece como extra pagado.
+
+Lo que leen las IA y los clientes va escrito como consejo, no solo como
+regla (regla del dueño, 13-12-2026): quien tenga varios traslados gana la
+parada gratis si los reserva todos juntos con nosotros. El consejo
+(`BOOK_TOGETHER_TIP`), la pregunta «¿Hay precio de paquete si reservo varios
+traslados?» y la guía para asistentes (`stopsAssistantGuidance`) viven en
+`src/i18n/stops.ts` y salen en llms.txt, llms-full.txt, la página de
+precios, las preguntas frecuentes y las páginas de ruta; el carrito y el
+pago lo recuerdan con 1 o 2 traslados. Se dice con sus límites (la comida
+se paga en el restaurante, los trayectos cortos LIR ↔ playa no la tienen) y
+sin afirmar nada que no podamos mostrar: nada de «recomendados por las IA»
+ni cifras inventadas.
+
+Los cambios de fecha, hora o lugar de recogida son gratis hasta 48 horas
+antes de la recogida, nunca 24: así debe decirlo todo texto del sitio.
+
 # Correos automáticos al cliente
 
 Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,

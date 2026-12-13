@@ -1,6 +1,7 @@
 import { defineCopy } from "@/lib/i18n";
 import { VEHICLE_TIERS, type VehicleTier } from "@/lib/vehicles";
 import { WHATSAPP_DISPLAY } from "@/lib/contact";
+import { STOPS } from "@/i18n/stops";
 
 /** "1–5, 6–9, 10–12" and "1–5", straight from the fleet definition. */
 const TIER_RANGES = VEHICLE_TIERS.map((t) => `${t.minPax}–${t.maxPax}`).join(", ");
@@ -46,8 +47,12 @@ export const PRICES = defineCopy({
       },
       {
         q: "What is included in the price?",
-        a: "The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water, child or booster seats on request and, on airport pickups, real-time flight tracking with a name sign at arrivals. The only optional extra is a driver gratuity.",
+        a: "The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water, child or booster seats on request and, on airport pickups, real-time flight tracking with a name sign at arrivals. A quick 15-minute stop on the way is included too. The optional extras are a driver gratuity and the two paid stops in the table above: the lunch stop and the supermarket stop.",
       },
+      // The package rule and the stops, worded once in src/i18n/stops.ts from
+      // the figures the checkout charges (src/lib/lunchStop.ts).
+      { q: STOPS.en.packageFaq.question, a: STOPS.en.packageFaq.answer },
+      { q: STOPS.en.stopsFaq.question, a: STOPS.en.stopsFaq.answer },
       {
         q: "My route is not in the list. How do I get a price?",
         a: `The list shows the most requested routes. More than 1,000 origin/destination pairs are priced on the booking page, and any other pickup or drop-off in Costa Rica is quoted on WhatsApp (${WHATSAPP_DISPLAY}) within minutes at the same fixed, per-vehicle terms.`,
@@ -157,8 +162,10 @@ export const PRICES = defineCopy({
       },
       {
         q: "¿Qué incluye el precio?",
-        a: "El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada, sillas para niños o boosters a solicitud y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. El único extra opcional es la propina para el chofer.",
+        a: "El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada, sillas para niños o boosters a solicitud y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. También va incluida una parada rápida de 15 minutos en el camino. Los extras opcionales son la propina para el chofer y las dos paradas de pago de la tabla de arriba: la parada para almorzar y la parada en supermercado.",
       },
+      { q: STOPS.es.packageFaq.question, a: STOPS.es.packageFaq.answer },
+      { q: STOPS.es.stopsFaq.question, a: STOPS.es.stopsFaq.answer },
       {
         q: "Mi ruta no está en la lista. ¿Cómo obtengo un precio?",
         a: `La lista muestra las rutas más solicitadas. Más de mil combinaciones de origen y destino ya tienen precio en la página de reservas, y cualquier otro punto de recogida o entrega en Costa Rica se cotiza por WhatsApp (${WHATSAPP_DISPLAY}) en cuestión de minutos, con las mismas condiciones: precio fijo y por vehículo.`,

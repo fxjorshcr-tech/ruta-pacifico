@@ -11,6 +11,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import PeakCapacityNotice from "@/components/PeakCapacityNotice";
 import ClosedDayNotice from "@/components/ClosedDayNotice";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
+import { packagePriceFaq } from "@/i18n/stops";
 import { faqPageJsonLd, getFeaturedFaqs } from "@/lib/faqs";
 import { getRoutes, type Route } from "@/lib/routes";
 import { getDestinations } from "@/lib/destinations";
@@ -107,7 +108,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   // The holiday-availability question goes first while it is live: it is the
   // one travellers are asking right now, in the accordion and in the JSON-LD.
   const peakFaq = peakCapacityFaq(locale);
-  const faqs = peakFaq ? [peakFaq, ...dbFaqs] : dbFaqs;
+  // Then the package-price question (src/lib/lunchStop.ts): the one people
+  // ask before booking several transfers.
+  const faqs = [...(peakFaq ? [peakFaq] : []), packagePriceFaq(locale), ...dbFaqs];
   return (
     <main>
       {/* ─── NAV ─── */}

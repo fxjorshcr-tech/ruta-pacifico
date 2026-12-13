@@ -141,7 +141,7 @@ Every route and van size is on the [price list](/prices), and real drive times t
 
 ## Booking
 
-The [Liberia Airport shuttle page](/liberia-airport-shuttle) lists every route from LIR with today's price, and a booking takes a couple of minutes. You can cancel free of charge up to 24 hours before. If your hotel is not on the list, write to us on WhatsApp and one of the drivers will answer.
+The [Liberia Airport shuttle page](/liberia-airport-shuttle) lists every route from LIR with today's price, and a booking takes a couple of minutes. Changes are free up to 48 hours before pickup. If your hotel is not on the list, write to us on WhatsApp and one of the drivers will answer.
 
 ![A white-sand Guanacaste beach in the dry season, less than an hour from Liberia Airport](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/guanacaste-beach.webp)
 $md$,
@@ -313,7 +313,7 @@ Todas las rutas y tamaños de buseta están en la [lista de precios](/prices), y
 
 ## Reserva
 
-La [página del shuttle del Aeropuerto de Liberia](/liberia-airport-shuttle) tiene todas las rutas desde LIR con el precio de hoy, y reservar toma un par de minutos. Puedes cancelar sin costo hasta 24 horas antes. Si tu hotel no aparece en la lista, escríbenos por WhatsApp y te responde uno de los choferes.
+La [página del shuttle del Aeropuerto de Liberia](/liberia-airport-shuttle) tiene todas las rutas desde LIR con el precio de hoy, y reservar toma un par de minutos. Los cambios son gratis hasta 48 horas antes de la recogida. Si tu hotel no aparece en la lista, escríbenos por WhatsApp y te responde uno de los choferes.
 
 ![Playa de arena blanca en Guanacaste en época seca, a menos de una hora del Aeropuerto de Liberia](https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/guanacaste-beach.webp)
 $md$,
