@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { customerLocale, type BookingEmailInput } from "@/lib/bookingEmails";
+import { panelStopNotes, tripAmount } from "@/lib/lunchStop";
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from "@/lib/supabaseAdmin";
 
 /**
@@ -98,8 +99,14 @@ export async function registerBookingInPanel(
       adults: trip.adults || 0,
       children: trip.children || 0,
       flight_info: trip.flight?.trim() || null,
-      notes: trip.notes?.trim() || null,
-      price_usd: Number(trip.price) || 0,
+      // What the customer wrote, then the paid stops of this leg
+      // (src/lib/lunchStop.ts): the instruction for the driver, and an
+      // "Interno:" line with what was charged, which the provider's service
+      // sheet leaves out.
+      notes: [trip.notes?.trim(), ...panelStopNotes(trip, b.trips)].filter(Boolean).join(" · ") || null,
+      // The route price plus this leg's stops, so the legs of a booking add
+      // up to the amount charged.
+      price_usd: tripAmount(trip, b.trips),
       payment_method: "link",
       apply_bank_fee: true,
       bank_fee_pct: 2.5,

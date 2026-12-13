@@ -6,6 +6,7 @@ import Link from "@/components/LocaleLink";
 import SiteNav from "@/components/SiteNav";
 import { useLocale } from "@/components/LocaleProvider";
 import { CONFIRMATION } from "@/i18n/checkout";
+import TripStops, { StopsReceipt } from "@/components/TripStops";
 import {
   BOOKING_STORAGE_KEY,
   formatDate,
@@ -334,20 +335,36 @@ export default function ConfirmationPage() {
                       </div>
                     )}
                   </div>
+                  {/* Paid stops of this transfer, as booked. */}
+                  <TripStops
+                    trip={trip}
+                    trips={booking.trips}
+                    className="mt-3 border-t border-black/5 pt-3"
+                  />
                 </div>
               );
             })}
           </div>
 
-          {/* Total */}
-          <div className="mt-6 flex items-center justify-between rounded-2xl bg-foreground p-5">
-            <div>
-              <div className="text-sm text-white/60">
-                {isDay ? t.day.total : t.total(booking.trips.length)}
+          {/* Total. A booking with stops gets its receipt first: each stop at
+              list price and, from 3 transfers, the line that takes the lunch
+              stops off, so the customer sees what rode free. */}
+          <div className="mt-6 rounded-2xl bg-foreground p-5">
+            <StopsReceipt
+              trips={booking.trips}
+              total={booking.total}
+              dark
+              className="mb-4 border-b border-white/10 pb-4"
+            />
+            <div className="flex items-center justify-between">
+              <div>
+                <div className="text-sm text-white/60">
+                  {isDay ? t.day.total : t.total(booking.trips.length)}
+                </div>
+                <div className="text-xs text-white/40">{t.vat}</div>
               </div>
-              <div className="text-xs text-white/40">{t.vat}</div>
+              <div className="text-3xl font-extrabold text-white">${booking.total}</div>
             </div>
-            <div className="text-3xl font-extrabold text-white">${booking.total}</div>
           </div>
         </div>
 

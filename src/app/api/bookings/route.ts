@@ -10,6 +10,7 @@ import { PEAK_CAPACITY_API_MESSAGE, isPeakCapacityBlocked } from "@/lib/peakCapa
 import { closedDayApiMessage, isClosedDayBlocked } from "@/lib/closedDay";
 import { getTier, isVehicleKey } from "@/lib/vehicles";
 import { repriceTrips } from "@/lib/serverPricing";
+import { bookingTotal, withOfferedStops } from "@/lib/lunchStop";
 import { registerBookingInPanel } from "@/lib/panelRegistry";
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from "@/lib/supabaseAdmin";
 import { getClientIP } from "@/lib/rateLimit";
@@ -163,9 +164,15 @@ export async function POST(request: NextRequest) {
     }
   }
 
-  // ── Payment-link flow (unchanged): email the customer + the team ─────────
-  void registerBookingInPanel(body, { status: "pending" });
-  const { customer, admin } = await sendBookingEmails(body);
+  // ── Payment-link flow: email the customer + the team ─────────────────────
+  // Route prices are the ones the browser showed (the team sends the payment
+  // link by hand), but the paid stops are not taken on trust: a stop the route
+  // does not offer is dropped, and the total is added up again with the stop
+  // prices of src/lib/lunchStop.ts.
+  const linkTrips = body.trips.map((trip) => withOfferedStops(trip));
+  const linkBooking: BookingRequestBody = { ...body, trips: linkTrips, total: bookingTotal(linkTrips) };
+  void registerBookingInPanel(linkBooking, { status: "pending" });
+  const { customer, admin } = await sendBookingEmails(linkBooking);
   if (!customer.ok) {
     console.error("[bookings] customer email failed:", customer.error);
   }

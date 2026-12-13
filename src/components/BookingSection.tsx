@@ -11,7 +11,9 @@ import BookingCart from "@/components/BookingCart";
 import {
   CART_STORAGE_KEY,
   removeFromCart,
+  setTripStop,
   type TripItem,
+  type TripStop,
 } from "@/lib/booking";
 import type { Route } from "@/lib/routes";
 import type { VehicleKey } from "@/lib/vehicles";
@@ -84,6 +86,10 @@ export default function BookingSection({
     removeFromCart(id);
   }
 
+  function handleToggleStop(id: string, stop: TripStop, on: boolean) {
+    setTripStop(id, stop, on);
+  }
+
   // Is the route of this page already in the trip? When it is not, the
   // cart below the form says so, so nobody heads to checkout believing
   // the shuttle they are looking at is included.
@@ -101,11 +107,13 @@ export default function BookingSection({
         originShort={originShort}
         destinationShort={destinationShort}
         returnRoute={returnRoute}
+        cartItems={cart}
       />
       {cart.length > 0 && (
         <BookingCart
           items={cart}
           onRemove={handleRemove}
+          onToggleStop={handleToggleStop}
           pendingRoute={thisRouteInCart ? null : `${originShort ?? route.origen} → ${destinationShort ?? route.destino}`}
         />
       )}

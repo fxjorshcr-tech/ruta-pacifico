@@ -3,16 +3,19 @@
 import Link from "@/components/LocaleLink";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
-import { formatDate, formatTime, getCartTotal, type TripItem } from "@/lib/booking";
+import TripStops, { LunchStopNotice } from "@/components/TripStops";
+import { formatDate, formatTime, getCartTotal, type TripItem, type TripStop } from "@/lib/booking";
 
 interface Props {
   items: TripItem[];
   onRemove: (id: string) => void;
+  /** Add or take off a paid stop on one transfer; without it the stops are only listed. */
+  onToggleStop?: (id: string, stop: TripStop, on: boolean) => void;
   /** "LIR → Tamarindo" when the route of the page is not in the trip yet. */
   pendingRoute?: string | null;
 }
 
-export default function BookingCart({ items, onRemove, pendingRoute = null }: Props) {
+export default function BookingCart({ items, onRemove, onToggleStop, pendingRoute = null }: Props) {
   const locale = useLocale();
   const t = BOOKING[locale].cart;
   if (items.length === 0) return null;
@@ -34,35 +37,47 @@ export default function BookingCart({ items, onRemove, pendingRoute = null }: Pr
         {items.map((item, idx) => (
           <div
             key={item.id}
-            className="flex items-center gap-4 rounded-2xl border border-black/5 bg-light-surface p-4"
+            className="rounded-2xl border border-black/5 bg-light-surface p-4"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sunset-orange/10 text-xs font-bold text-sunset-orange">
-              {idx + 1}
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="text-sm font-bold text-foreground">
-                {item.from} → {item.to}
+            <div className="flex items-center gap-4">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sunset-orange/10 text-xs font-bold text-sunset-orange">
+                {idx + 1}
               </div>
-              <div className="mt-0.5 text-xs text-foreground/50">
-                {formatDate(item.date, locale)} · {formatTime(item.time, locale)} · {item.vehicleName}
+              <div className="min-w-0 flex-1">
+                <div className="text-sm font-bold text-foreground">
+                  {item.from} → {item.to}
+                </div>
+                <div className="mt-0.5 text-xs text-foreground/50">
+                  {formatDate(item.date, locale)} · {formatTime(item.time, locale)} · {item.vehicleName}
+                </div>
               </div>
+              <div className="text-right">
+                <div className="text-sm font-bold text-sunset-orange">${item.price}</div>
+              </div>
+              <button
+                type="button"
+                onClick={() => onRemove(item.id)}
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/30 transition hover:bg-red-50 hover:text-red-500"
+                aria-label={t.remove}
+              >
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+                </svg>
+              </button>
             </div>
-            <div className="text-right">
-              <div className="text-sm font-bold text-sunset-orange">${item.price}</div>
-            </div>
-            <button
-              type="button"
-              onClick={() => onRemove(item.id)}
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground/30 transition hover:bg-red-50 hover:text-red-500"
-              aria-label={t.remove}
-            >
-              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
-            </button>
+            {/* Paid stops this route sells: a tick box each, priced for the whole trip. */}
+            <TripStops
+              trip={item}
+              trips={items}
+              onToggle={onToggleStop ? (stop, on) => onToggleStop(item.id, stop, on) : undefined}
+              className="mt-3"
+            />
           </div>
         ))}
       </div>
+
+      {/* Book 3 or more together and the lunch stop is free, or it already is. */}
+      <LunchStopNotice trips={items} className="mt-4" />
 
       {pendingRoute && (
         <p className="mt-4 flex items-start gap-2 rounded-xl border border-sunset-gold/40 bg-sunset-gold/10 px-4 py-3 text-sm text-foreground/80">

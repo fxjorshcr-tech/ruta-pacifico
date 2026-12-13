@@ -3,6 +3,7 @@ import { sendEmail, escapeHtml, EMAIL_FONT_STACK, EMAIL_FONT_LINK } from "@/lib/
 import { INTL_LOCALE, type Locale } from "@/lib/i18n";
 import type { BookingEmailInput } from "@/lib/bookingEmails";
 import { customerLocale } from "@/lib/bookingEmails";
+import { STOPS, tripStopLines } from "@/i18n/stops";
 
 /**
  * "Your trip, step by step": the follow-up the customer gets ~20 minutes after
@@ -211,7 +212,32 @@ function section(title: string, body: string): string {
     </td></tr>`;
 }
 
-function legCard(trip: TripItem, index: number, total: number, t: Copy, locale: Locale): string {
+/**
+ * The paid stops of a leg (src/lib/lunchStop.ts), under how the pickup works:
+ * what the stop is and, for a lunch stop that rode free because the booking
+ * has 3 or more transfers, a green line saying so. The supermarket stop is
+ * always a paid extra.
+ */
+function legStops(trip: TripItem, trips: TripItem[], locale: Locale): string {
+  const s = STOPS[locale];
+  return tripStopLines(trip, trips, locale)
+    .map((line) =>
+      line.stop === "lunchStop"
+        ? `
+      <p style="margin:12px 0 0;font-size:13px;color:#444;">🍽️ ${s.legLunch}</p>${
+        line.free
+          ? `
+      <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:#15803d;">&#10003; ${s.lunch.freeLine}</p>`
+          : ""
+      }`
+        : `
+      <p style="margin:12px 0 0;font-size:13px;color:#444;">🛒 ${s.legSupermarket}</p>`,
+    )
+    .join("");
+}
+
+function legCard(trip: TripItem, index: number, trips: TripItem[], t: Copy, locale: Locale): string {
+  const total = trips.length;
   const kind = legKind(trip);
   const time = fmtTime(trip.time, locale);
   const duration = trip.duracion ? trip.duracion.replace(/\s*h$/i, " h") : null;
@@ -241,7 +267,7 @@ function legCard(trip: TripItem, index: number, total: number, t: Copy, locale: 
       <div style="font-size:16px;font-weight:700;color:${DARK};margin-top:2px;">${escapeHtml(trip.from)} → ${escapeHtml(trip.to)}</div>
       <div style="font-size:13px;color:#888;margin-top:4px;">${escapeHtml(fmtDate(trip.date, locale))} · ${escapeHtml(time)} · ${t.pax(trip.adults, trip.children)}${duration ? ` · ${trip.dayService ? escapeHtml(duration) : t.duration(escapeHtml(duration))}` : ""}</div>
       ${trip.flight ? `<div style="font-size:13px;color:#888;margin-top:2px;">${t.flight}: ${escapeHtml(trip.flight)}</div>` : ""}
-      ${how}
+      ${how}${legStops(trip, trips, locale)}
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:12px;font-size:13px;">
         <tr><td style="color:#888;padding:2px 10px 2px 0;white-space:nowrap;">${t.addrPickup}:</td><td style="color:#222;">${escapeHtml(trip.pickup)}</td></tr>
         <tr><td style="color:#888;padding:2px 10px 2px 0;white-space:nowrap;">${t.addrDropoff}:</td><td style="color:#222;">${escapeHtml(trip.dropoff)}</td></tr>
@@ -254,6 +280,13 @@ export function renderHowItWorksHtml(b: BookingEmailInput): { subject: string; h
   const t: Copy = COPY[locale];
   const firstName = b.name.trim().split(/\s+/)[0] || b.name;
   const wa = `https://wa.me/${WHATSAPP_RAW}?text=${encodeURIComponent(t.whatsappText(b.confirmationCode))}`;
+  // "What's included": the list for transfers or for a day service and, when
+  // the booking carries a paid stop, one line right after the quick stop so
+  // the two are not confused.
+  const included: string[] = [...(b.trips.every((tr) => tr.dayService) ? t.includedDay : t.included)];
+  if (b.trips.some((tr) => tripStopLines(tr, b.trips, locale).length > 0)) {
+    included.splice(3, 0, STOPS[locale].includedStops);
+  }
   const html = `<!DOCTYPE html>
 <html lang="${locale}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">${EMAIL_FONT_LINK}<title>${t.title}</title></head>
@@ -272,8 +305,8 @@ export function renderHowItWorksHtml(b: BookingEmailInput): { subject: string; h
       <p style="margin:0;color:#444;">${t.intro(escapeHtml(b.confirmationCode))}</p>
     </td></tr>
     ${section(`🧭 ${t.teamTitle}`, `<p style="margin:0 0 8px;">${t.teamBody}</p><p style="margin:0;font-size:13px;color:#777;">${t.teamWhy}</p>`)}
-    ${section(`📍 ${t.legsTitle(b.trips.length)}`, b.trips.map((tr, i) => legCard(tr, i, b.trips.length, t, locale)).join(""))}
-    ${section(`✅ ${t.includedTitle}`, `<ul style="margin:0;padding-left:18px;">${(b.trips.every((tr) => tr.dayService) ? t.includedDay : t.included).map((i) => `<li style="margin:0 0 6px;">${i}</li>`).join("")}</ul>`)}
+    ${section(`📍 ${t.legsTitle(b.trips.length)}`, b.trips.map((tr, i) => legCard(tr, i, b.trips, t, locale)).join(""))}
+    ${section(`✅ ${t.includedTitle}`, `<ul style="margin:0;padding-left:18px;">${included.map((i) => `<li style="margin:0 0 6px;">${i}</li>`).join("")}</ul>`)}
     ${section(`🪪 ${t.driverTitle}`, `<p style="margin:0;">${t.driverBody}</p>`)}
     ${section(`🕒 ${t.changesTitle}`, `<p style="margin:0 0 10px;">${t.changesBody}</p><p style="margin:0;font-size:13px;color:#777;"><strong style="color:#444;">${t.cancelTitle}:</strong> ${t.cancelBody}</p>`)}
     <tr><td style="padding:4px 28px 30px;text-align:center;">

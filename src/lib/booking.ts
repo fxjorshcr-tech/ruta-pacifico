@@ -1,4 +1,5 @@
 import { INTL_LOCALE, type Locale } from "@/lib/i18n";
+import { bookingTotal } from "@/lib/lunchStop";
 
 export interface TripItem {
   id: string; // unique per cart item
@@ -25,7 +26,18 @@ export interface TripItem {
    * hotel, and `duracion` a "full day" text rather than a drive time.
    */
   dayService?: "la-fortuna-driver" | "las-catalinas-day";
+  /**
+   * Paid stops the customer added to this transfer (src/lib/lunchStop.ts).
+   * Only the choice lives here: `price` stays the route price, and what each
+   * stop costs is worked out for the whole booking, on the server, from that
+   * file. A flag on a route that does not offer the stop counts as not there.
+   */
+  lunchStop?: boolean;
+  supermarketStop?: boolean;
 }
+
+/** The paid stops a transfer can carry: the keys of the two flags above. */
+export type TripStop = "lunchStop" | "supermarketStop";
 
 /**
  * The duration as shown next to a trip: "~3 H" for a transfer (a drive time,
@@ -85,11 +97,23 @@ export function getCart(): TripItem[] {
   }
 }
 
+/**
+ * Fired on `window` after every cart write. `storage` events only reach other
+ * tabs, so this is how the components of this tab (the cart under the form,
+ * the checkout, the route pickers) learn that the trip changed.
+ */
+export const CART_CHANGE_EVENT = "rp-cart-change";
+
 export function saveCart(items: TripItem[]): void {
   try {
     sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
   } catch {
     // sessionStorage disabled
+  }
+  try {
+    window.dispatchEvent(new Event(CART_CHANGE_EVENT));
+  } catch {
+    // no window (server) or events unavailable
   }
 }
 
@@ -106,8 +130,26 @@ export function removeFromCart(id: string): TripItem[] {
   return cart;
 }
 
+/** Add or take off a paid stop on one transfer of the cart. */
+export function setTripStop(id: string, stop: TripStop, on: boolean): TripItem[] {
+  const cart = getCart().map((item) => {
+    if (item.id !== id) return item;
+    const next: TripItem = { ...item };
+    if (on) next[stop] = true;
+    else delete next[stop];
+    return next;
+  });
+  saveCart(cart);
+  return cart;
+}
+
+/**
+ * What the trip costs as the browser shows it: every route price plus the
+ * paid stops (src/lib/lunchStop.ts). Display only; the amount charged is
+ * worked out again on the server.
+ */
 export function getCartTotal(items: TripItem[]): number {
-  return items.reduce((sum, item) => sum + item.price, 0);
+  return bookingTotal(items);
 }
 
 export function generateConfirmationCode(): string {

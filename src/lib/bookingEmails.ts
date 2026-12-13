@@ -11,6 +11,7 @@ import {
 } from "@/lib/email";
 import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { BOOKING_EMAIL } from "@/i18n/emails";
+import { STOPS, receiptAmount, receiptLinesFor, tripStopLines, tripStopText } from "@/i18n/stops";
 import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
 import {
   DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS,
@@ -112,6 +113,20 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
   return trips
     .map((t_, i) => {
       const pax = t.pax(t_.adults, t_.children);
+      // Paid stops of this transfer (src/lib/lunchStop.ts): the card's price
+      // stays the route price and each stop is listed at its list price. A
+      // lunch stop that rode free (3 or more transfers in the booking) says
+      // so in green right under it; the receipt above the total takes it off.
+      const stops = tripStopLines(t_, trips, locale)
+        .map(
+          (line) =>
+            `${escapeHtml(tripStopText(line))}${
+              line.free
+                ? `<br><span style="color:#15803d;font-weight:700;">&#10003; ${escapeHtml(STOPS[locale].lunch.freeLine)}</span>`
+                : ""
+            }`,
+        )
+        .join("<br>");
       const detailRow = (label: string, value: string) =>
         `<tr>
            <td style="padding:5px 0;font-size:13px;color:#888;width:90px;vertical-align:top;">${label}</td>
@@ -148,12 +163,38 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
                 ${detailRow(t.labels.pickup, escapeHtml(t_.pickup))}
                 ${detailRow(t.labels.dropoff, escapeHtml(t_.dropoff))}
                 ${t_.notes ? detailRow(t.labels.notes, escapeHtml(t_.notes)) : ""}
+                ${stops ? detailRow(STOPS[locale].emailLabel, stops) : ""}
               </table>
             </td>
           </tr>
         </table>`;
     })
     .join("");
+}
+
+/**
+ * The receipt of a booking that carries stops, inside the total box: the
+ * transfers, each stop at its list price and, from 3 transfers, one green
+ * line taking the lunch stops off ("Free lunch stop (3+ transfers) −$135"),
+ * so the total under it is what was charged. Empty for a booking with no
+ * stop, or when the lines would not add up to the booking's total.
+ */
+function receiptHtml(b: BookingEmailInput, locale: Locale): string {
+  const lines = receiptLinesFor(b.trips, Number(b.total), locale);
+  if (lines.length === 0) return "";
+  const rows = lines
+    .map((line) => {
+      const discount = line.key === "discount";
+      return `
+                        <tr>
+                          <td style="padding:0 0 8px;font-size:13px;${discount ? "font-weight:700;color:#86efac;" : "color:rgba(255,255,255,.75);"}">${escapeHtml(line.label)}</td>
+                          <td style="padding:0 0 8px;font-size:13px;font-weight:700;text-align:right;white-space:nowrap;color:${discount ? "#86efac" : "#ffffff"};">${receiptAmount(line.amount)}</td>
+                        </tr>`;
+    })
+    .join("");
+  return `
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.14);">${rows}
+                      </table>`;
 }
 
 interface CustomerEmailOptions {
@@ -293,7 +334,7 @@ function customerEmailHtml(
               <td style="padding:18px 32px 0;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#1a1a1a;border-radius:14px;">
                   <tr>
-                    <td style="padding:18px 22px;">
+                    <td style="padding:18px 22px;">${receiptHtml(b, locale)}
                       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                         <tr>
                           <td style="vertical-align:middle;">
