@@ -162,6 +162,21 @@ Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
   con 2 días o menos de anticipación.
 - Si la tarjeta falla: aviso al cliente con el enlace para reintentar
   (`src/lib/paymentFailedEmails.ts`).
+- Después del último servicio: la solicitud de reseña en Google
+  (`src/lib/reviewEmail.ts`, regla del dueño, 13-12-2026). Sale en la misma
+  corrida diaria del recordatorio. Si el último servicio terminó en un
+  aeropuerto, al día siguiente; si terminó en otro lugar, 4 días después y
+  solo si no hay nada más reservado. Un correo por cliente, una sola vez.
+  No sale a reservas de agencia, a quien todavía tiene un servicio con
+  nosotros (se reconoce por correo, código de reserva o nombre, porque los
+  tramos metidos a mano a veces no llevan correo), a quien ya tiene una
+  reseña registrada como comisión del chofer (`driver_extras`, «Reseña en
+  Google …») ni a una reserva cuyas notas digan «sin reseña». El correo es
+  el mismo para todos, con un solo botón al perfil de Google: nunca se
+  escoge a quién pedirle según cómo salió el viaje. La regla vive en
+  `src/lib/reviewRequest.ts` (misma que
+  `cwt-web/reservas-app/src/lib/review-request.ts`: un cambio va en los
+  dos) y marca `admin_bookings.review_sent_at`.
 
 Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
 `cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana

@@ -3,6 +3,7 @@ import { getSupabaseAdmin, isSupabaseAdminConfigured } from "@/lib/supabaseAdmin
 import { addDays, costaRicaNow } from "@/lib/leadTime";
 import { eveReminderApplies } from "@/lib/followUps";
 import { sendReminderEmail, type ReminderLeg } from "@/lib/reminderEmail";
+import { sendDueReviewRequests, type ReviewRunResult } from "@/lib/reviewRequestRun";
 
 /**
  * Daily Vercel cron (vercel.json, 16:00 UTC = 10:00 a.m. in Costa Rica):
@@ -19,11 +20,16 @@ import { sendReminderEmail, type ReminderLeg } from "@/lib/reminderEmail";
  * fails is tried once more; if it fails again the rows are released, and a
  * later call on the same day can still send it.
  *
+ * The same run then sends the review requests that are due (the day after
+ * an airport drop-off, or a few days after a last service with nothing else
+ * booked: src/lib/reviewRequest.ts). They go after the reminders and inside
+ * what is left of the run's time, so they can never hold a reminder back.
+ *
  * When CRON_SECRET is configured, only Vercel's cron (Authorization:
  * Bearer) is accepted. Without it the route still runs, as this project's
- * other cron does: a call can only send, once, the reminders the scheduled
- * run would send anyway, and only inside the sending hours below; it then
- * answers without figures.
+ * other cron does: a call can only send, once, the reminders and review
+ * requests the scheduled run would send anyway, and only inside the sending
+ * hours below; it then answers without figures.
  */
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -35,6 +41,8 @@ const SEND_UNTIL_HOUR = 20;
 const PAUSE_MS = 600;
 /** Wait before the second and last attempt of a send that failed. */
 const RETRY_PAUSE_MS = 1500;
+/** The review requests stop this long after the run started (maxDuration is 60 s). */
+const REVIEW_BUDGET_MS = 45_000;
 
 const LOG = "[BookingReminder]";
 
@@ -71,6 +79,7 @@ function legOf(row: PanelRow): ReminderLeg {
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export async function GET(req: NextRequest) {
+  const startedAt = Date.now();
   const secret = process.env.CRON_SECRET?.trim();
   if (secret && req.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
@@ -161,7 +170,16 @@ export async function GET(req: NextRequest) {
   }
 
   console.log(`${LOG} ${tomorrow}: ${sent} sent, ${failed} failed, ${skipped} skipped (booked two days ahead or less)`);
+
+  // Review requests ride on the same daily run; a problem there never fails the reminders.
+  let reviews: ReviewRunResult = { sent: 0, failed: 0, waiting: 0 };
+  try {
+    reviews = await sendDueReviewRequests(db, today, startedAt + REVIEW_BUDGET_MS);
+  } catch (err) {
+    console.error(LOG, "review requests threw:", err);
+  }
+
   return NextResponse.json(
-    secret ? { ok: true, ran: true, date: tomorrow, sent, failed, skipped } : { ok: true, ran: true },
+    secret ? { ok: true, ran: true, date: tomorrow, sent, failed, skipped, reviews } : { ok: true, ran: true },
   );
 }

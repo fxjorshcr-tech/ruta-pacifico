@@ -13,6 +13,9 @@ import { costaRicaNow } from "@/lib/leadTime";
  *
  * Everything is counted in Costa Rica calendar days, so a booking made late
  * at night counts the way the customer sees it.
+ *
+ * After the last service comes the review request, on its own rule
+ * (src/lib/reviewRequest.ts).
  */
 
 /** A trip booked this many days ahead or less gets no day-before reminder. */
