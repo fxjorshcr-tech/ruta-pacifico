@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getSupabase } from "@/lib/supabase";
 import SiteNav from "@/components/SiteNav";
 import SiteFooter from "@/components/SiteFooter";
+import DayServicesTeaser from "@/components/DayServicesTeaser";
 import FaqAccordion, { type Faq } from "@/components/FaqAccordion";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
 import { stopFaqs } from "@/i18n/stops";
@@ -264,6 +265,9 @@ export default async function FaqPage({ params }: { params: Params }) {
             })}
           </div>
         )}
+
+        {/* ─── Full-day services, each with its own questions on its page ─── */}
+        <DayServicesTeaser locale={locale} className="mt-16" />
 
         {/* ─── CONTACT CTA ─── */}
         <div className="mt-16 rounded-3xl border border-sunset-orange/20 bg-gradient-to-br from-sunset-gold/5 via-sunset-orange/5 to-sunset-red/5 p-8 text-center shadow-sm">

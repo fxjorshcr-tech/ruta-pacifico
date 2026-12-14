@@ -21,6 +21,7 @@ import {
 } from "@/lib/pricing";
 import { VEHICLE_TIERS } from "@/lib/vehicles";
 import { routeSlug } from "@/lib/slug";
+import DayServicesTeaser from "@/components/DayServicesTeaser";
 import { WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/contact";
 import {
   IN_LANGUAGE,
@@ -423,6 +424,9 @@ export default async function PricesPage({ params }: { params: Params }) {
             </p>
           </section>
         )}
+
+        {/* ─── Full-day services: priced per day, not per route ─── */}
+        <DayServicesTeaser locale={locale} className="py-6" />
 
         {/* ─── Not listed ─── */}
         <section className="rounded-3xl bg-foreground p-8 text-white sm:p-10">
