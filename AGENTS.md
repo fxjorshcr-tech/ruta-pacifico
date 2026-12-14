@@ -39,6 +39,17 @@ Al cotizar, la tarifa base es de 1 a 5 pasajeros, nunca "de 1 a 6" ni "hasta
 Aplica a todo precio que se le diga a un cliente o al dueño. (Regla del
 dueño, 03-12-2026.)
 
+## Hoteles alejados de La Fortuna: US$30 extra
+
+Lost Iguana Resort & Spa, Arenal Observatory Lodge y Arenal Lodge llevan un
+cobro extra de US$30 por traslado, que se suma a la tarifa normal de la
+tabla `routes` para La Fortuna. Ejemplo: La Fortuna → San José centro vale
+US$245 de 1 a 5 pasajeros; desde Lost Iguana se cotiza en US$275. El sitio
+no lo suma solo: se aplica al cotizar por WhatsApp o correo y al crear el
+enlace de pago. (Regla del dueño, 13-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Cómo escribimos a los clientes
 
 Todo texto dirigido a un cliente (correos automáticos, cotizaciones,
