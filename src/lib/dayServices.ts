@@ -143,6 +143,21 @@ export function pickupZoneOf(place: unknown): PickupZone | null {
   return LAS_CATALINAS_DAY.pickupZones.find((z) => samePlace(z.zone, place)) ?? null;
 }
 
+/**
+ * The day services worth showing next to a transfer route, read from its two
+ * ends (`routes` names): the La Fortuna driver when the route starts or ends
+ * in La Fortuna, the Las Catalinas day when it starts or ends in one of the
+ * pickup zones. A route to Las Catalinas itself shows nothing for it: that
+ * customer is already going there.
+ */
+export function dayServicesForRoute(origen: unknown, destino: unknown): DayServiceId[] {
+  const out: DayServiceId[] = [];
+  if (samePlace(origen, LA_FORTUNA_ZONE) || samePlace(destino, LA_FORTUNA_ZONE)) out.push("la-fortuna-driver");
+  const toCatalinas = samePlace(origen, LAS_CATALINAS_PLACE) || samePlace(destino, LAS_CATALINAS_PLACE);
+  if (!toCatalinas && (pickupZoneOf(origen) || pickupZoneOf(destino))) out.push("las-catalinas-day");
+  return out;
+}
+
 /** "5:30 AM" / "5:30 a. m.", written out by hand so server and browser agree. */
 export function formatClock(hhmm: string, locale: Locale = "en"): string {
   const [h, m] = hhmm.split(":").map(Number);

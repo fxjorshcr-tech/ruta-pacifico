@@ -35,6 +35,7 @@ import {
   dayServicePrice,
   formatClock,
 } from "@/lib/dayServices";
+import { LA_FORTUNA_PAGE } from "@/i18n/dayServices";
 
 /**
  * llms.txt / llms-full.txt, generated at request time (cached hourly) so the
@@ -133,7 +134,7 @@ function dayServicesSummary(): string {
   const pax = `1 to ${DAY_SERVICE_VEHICLE.maxPax} passengers`;
   return (
     `**Full-day services (the van and its driver for a day)** — a private driver for a day in La Fortuna, ` +
-    `${usd(lf.price)} per vehicle for ${pax}, ${lf.hours.min} to ${lf.hours.max} hours, the customer chooses the stops ` +
+    `${usd(lf.price)} per vehicle for ${pax}, ${lf.hours.min} to ${lf.hours.max} hours, the customer chooses the stops and the driver waits at each one, fuel and parking included ` +
     `(${usd(dayServicePrice(lf.id, true))} with a naturalist guide); and a full day at Las Catalinas from the Guanacaste beaches near it, ` +
     `${usd(lc.price)} per vehicle for ${pax}, hotel pickup between ${formatClock(lc.times[0])} and ${formatClock(lc.times[lc.times.length - 1])}, ` +
     `the van leaves Las Catalinas at ${formatClock(lc.returnTime)} after the sunset. Entrance fees and meals are not included.`
@@ -146,6 +147,12 @@ function dayServicesSection(): string {
   const lc = LAS_CATALINAS_DAY;
   const max = DAY_SERVICE_VEHICLE.maxPax;
   const cutoff = LEAD_TIME_CUTOFF_HOUR === 12 ? "12:00 noon" : formatClock(`${String(LEAD_TIME_CUTOFF_HOUR).padStart(2, "0")}:00`);
+  // The sample day and the questions of the La Fortuna page, as written there.
+  const page = LA_FORTUNA_PAGE.en;
+  const sample = page.sample
+    ? `\n- **A sample La Fortuna day:** ${page.sample.steps.map((step) => `${step.when}: ${step.what.replace(/\.$/, "")}`).join("; ")}. ${page.sample.note}`
+    : "";
+  const questions = page.faq.items.map((f) => `- **${f.q}** ${f.a}`).join("\n");
   return `### 2.4 Full-day services (the van and its driver for a day)
 
 Two full days sold online at a fixed price per vehicle, for 1 to ${max} passengers. They are private: one group per van.
@@ -155,12 +162,16 @@ Two full days sold online at a fixed price per vehicle, for 1 to ${max} passenge
 | Private van and driver for a day in La Fortuna | ${usd(lf.price)}; ${usd(dayServicePrice(lf.id, true))} with a naturalist guide for the whole day (+${usd(lf.guideAddOn)}) | ${lf.hours.min} to ${lf.hours.max} hours | Any half hour from ${formatClock(lf.times[0])} to ${formatClock(lf.times[lf.times.length - 1])}, chosen by the customer | ${LA_FORTUNA_DAY_URL} |
 | Full day at Las Catalinas | ${usd(lc.price)} | From the pickup until the van leaves Las Catalinas at ${formatClock(lc.returnTime)}, after the sunset | ${lc.times.map((t) => formatClock(t)).join(", ")} | ${LAS_CATALINAS_DAY_URL} |
 
-- **La Fortuna day:** starts and ends at the customer's hotel or rental in the La Fortuna area. The customer chooses the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour, hot springs. Ruta Pacifico can book the activities, or the customer books their own.
+- **La Fortuna day:** starts and ends at the customer's hotel or rental in the La Fortuna area. The customer chooses the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour, hot springs. Ruta Pacifico can book the activities, or the customer books their own. The van and its driver stay with the group all day and wait at each stop.${sample}
 - **Las Catalinas day:** pickup at the customer's hotel or rental in one of these areas: ${lc.pickupZones.map((z) => z.short).join(", ")}. The group spends the day in Las Catalinas, stays for the sunset, and the van drives them back to the same hotel.
-- **Included:** the private van (${DAY_SERVICE_VEHICLE.name}), a bilingual driver for the whole day, hotel pickup and drop-off, fuel and 13% VAT.
+- **Included:** the private van (${DAY_SERVICE_VEHICLE.name}), a bilingual driver for the whole day, hotel pickup and drop-off, fuel and 13% VAT. The La Fortuna day also covers parking at the stops.
 - **Not included:** entrance fees, activity tickets, rentals and meals.
 - **Groups of ${max + 1} or more:** quoted on WhatsApp ${WHATSAPP_DISPLAY}.
-- **Booking:** online on each page, paid in full by card. Same lead time as the transfers: after ${cutoff} Costa Rica time, the next day can no longer be booked.`;
+- **Booking:** online on each page, paid in full by card. Same lead time as the transfers: after ${cutoff} Costa Rica time, the next day can no longer be booked.
+
+**Questions about the private driver for a day in La Fortuna**
+
+${questions}`;
 }
 
 function updatedStamp(): string {

@@ -12,15 +12,22 @@ import {
   dayServicePrice,
   type DayServiceId,
 } from "@/lib/dayServices";
-import { LA_FORTUNA_PAGE, LAS_CATALINAS_PAGE, type DayServicePageCopy } from "@/i18n/dayServices";
+import {
+  LA_FORTUNA_PAGE,
+  LAS_CATALINAS_PAGE,
+  dayServiceWhatsAppText,
+  type DayServicePageCopy,
+} from "@/i18n/dayServices";
 import { LEGAL_PATHS } from "@/i18n/legal";
+import { whatsappUrl } from "@/lib/contact";
 
 /**
  * The page of a full-day service (src/lib/dayServices.ts), shared by
  * /private-driver-la-fortuna and /las-catalinas-day-trip. Written for answer
  * engines: the question and its answer first (price, who it is for, hours,
- * what is and is not included), then how the day goes, a facts table, the
- * booking form and the FAQs, all server-rendered and mirrored in JSON-LD.
+ * what is and is not included), then how the day goes, a sample day (La
+ * Fortuna), a facts table, the booking form and the FAQs, all
+ * server-rendered and mirrored in JSON-LD.
  * Every figure comes from the config through src/i18n/dayServices.ts.
  */
 
@@ -230,6 +237,24 @@ export default function DayServicePage({ service, locale }: { service: DayServic
           </ol>
         </section>
 
+        {/* ─── A sample day (La Fortuna): an example, never a fixed programme ─── */}
+        {t.sample && (
+          <section aria-labelledby="day-sample">
+            <h2 id="day-sample" className="text-2xl font-bold text-foreground sm:text-3xl">
+              {t.sample.heading}
+            </h2>
+            <ol className="mt-6 divide-y divide-black/5 rounded-3xl border border-black/5 bg-white shadow-sm">
+              {t.sample.steps.map((step) => (
+                <li key={step.when} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:gap-6 sm:px-8">
+                  <span className="shrink-0 text-sm font-bold text-sunset-orange sm:w-36">{step.when}</span>
+                  <span className="text-sm leading-relaxed text-foreground/80">{step.what}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm leading-relaxed text-foreground/70">{t.sample.note}</p>
+          </section>
+        )}
+
         {/* ─── Facts table ─── */}
         <section aria-labelledby="day-facts">
           <h2 id="day-facts" className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -271,6 +296,16 @@ export default function DayServicePage({ service, locale }: { service: DayServic
           <div className="mt-6">
             <DayServiceForm service={service} />
           </div>
+          {/* What is quoted by conversation; the message names this page. */}
+          <p className="mt-4 text-sm text-foreground/70">
+            {t.whatsapp.line}{" "}
+            <a
+              href={whatsappUrl(dayServiceWhatsAppText(service, locale))}
+              className="font-semibold text-sunset-orange hover:text-sunset-red"
+            >
+              {t.whatsapp.cta}
+            </a>
+          </p>
         </section>
 
         {/* ─── FAQ (plain HTML, mirrors the FAQPage JSON-LD) ─── */}

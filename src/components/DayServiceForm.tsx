@@ -6,7 +6,7 @@ import PhoneInput from "@/components/PhoneInput";
 import { useLocale } from "@/components/LocaleProvider";
 import { localePath } from "@/lib/i18n";
 import { useSafeRouter } from "@/lib/safeNavigation";
-import { WHATSAPP_URL } from "@/lib/contact";
+import { whatsappUrl } from "@/lib/contact";
 import { earliestPickupDate } from "@/lib/leadTime";
 import {
   DAY_SERVICES,
@@ -18,7 +18,7 @@ import {
   type DayServiceId,
 } from "@/lib/dayServices";
 import { DAY_SERVICE_LIMITS, dayServiceDateMessage } from "@/lib/dayServiceBooking";
-import { DAY_SERVICE_FORM } from "@/i18n/dayServices";
+import { DAY_SERVICE_FORM, dayServiceWhatsAppText } from "@/i18n/dayServices";
 import { BOOKING } from "@/i18n/booking";
 import { CHECKOUT } from "@/i18n/checkout";
 
@@ -243,7 +243,7 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
         </div>
         <p className="mt-3 text-xs text-foreground/50">
           {t.paxLimit}{" "}
-          <a href={WHATSAPP_URL} className="font-semibold text-sunset-orange hover:text-sunset-red">
+          <a href={whatsappUrl(dayServiceWhatsAppText(service, locale))} className="font-semibold text-sunset-orange hover:text-sunset-red">
             {t.paxLimitCta}
           </a>
         </p>

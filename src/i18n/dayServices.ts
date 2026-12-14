@@ -255,8 +255,12 @@ export interface DayServicePageCopy {
   notIncluded: { heading: string; items: string[] };
   bookCta: string;
   how: { heading: string; steps: string[] };
+  /** La Fortuna only: one way to fill the day, shown as an example. */
+  sample?: { heading: string; steps: { when: string; what: string }[]; note: string };
   facts: { heading: string; caption: string; detail: string; value: string; rows: { label: string; value: string }[] };
   book: { heading: string; intro: string };
+  /** Under the form: what is quoted by conversation, with the WhatsApp link (dayServiceWhatsAppText). */
+  whatsapp: { line: string; cta: string };
   faq: { heading: string; items: { q: string; a: string }[] };
   /** Links to the other day service and to the transfers. */
   more: { heading: string; other: string; otherCta: string; shuttles: string; shuttlesCta: string; refund: string };
@@ -271,6 +275,108 @@ export interface DayServicePageCopy {
     breadcrumb: string;
   };
 }
+
+/**
+ * The message a customer's WhatsApp opens with from each page. It names the
+ * page, so the chat says where the customer came from.
+ */
+const WHATSAPP_TEXT = {
+  en: {
+    "la-fortuna-driver": "Hi! I saw the private driver for a day in La Fortuna page. I'd like a quote for:",
+    "las-catalinas-day": "Hi! I saw the Las Catalinas day trip page. I'd like a quote for:",
+  },
+  es: {
+    "la-fortuna-driver": "¡Hola! Vi la página del chofer privado por un día en La Fortuna. Quiero una cotización para:",
+    "las-catalinas-day": "¡Hola! Vi la página del día completo en Las Catalinas. Quiero una cotización para:",
+  },
+} as const;
+
+export function dayServiceWhatsAppText(service: keyof (typeof WHATSAPP_TEXT)["en"], locale: Locale): string {
+  return WHATSAPP_TEXT[locale][service];
+}
+
+/**
+ * What travellers ask before hiring the van for the day (parking, waiting,
+ * distance, a longer day, several days). No overtime rate and no multi-day
+ * discount is stated: those are quoted by conversation.
+ */
+const LF_DAY_FAQ_EN = [
+  {
+    q: "Are fuel and parking included?",
+    a: "Yes. The price covers the van, the driver, fuel, parking and taxes. You only pay the entrance fees, the activities and the meals, at each place.",
+  },
+  {
+    q: "Does the driver wait for us at each stop?",
+    a: "Yes. The van and its driver stay with your group the whole day: the driver waits at each place while you do the activity and takes you to the next one.",
+  },
+  {
+    q: "Is there a mileage limit?",
+    a: `No, we do not count kilometres. The day is spent in the La Fortuna and Arenal area: the hanging bridges, La Fortuna Waterfall, Arenal Volcano, the zip lines, the chocolate and coffee tours and the hot springs. A trip outside the area is quoted separately on WhatsApp ${WHATSAPP_DISPLAY}.`,
+  },
+  {
+    q: `What if we need more than ${LF.hours.max} hours?`,
+    a: `The day is planned for ${HOURS_EN} from the pickup. If you think you will need longer, write to us on WhatsApp ${WHATSAPP_DISPLAY} before booking and we confirm whether it is possible and the price.`,
+  },
+  {
+    q: "Can we book two days or more?",
+    a: `Yes. Each day is booked on its own date, at the same price. For two days or more, write to us on WhatsApp ${WHATSAPP_DISPLAY}: we check the days together and, when the schedule allows it, the same driver goes with you.`,
+  },
+];
+const LF_DAY_FAQ_ES = [
+  {
+    q: "¿Incluye el combustible y el parqueo?",
+    a: "Sí. El precio cubre la van, el chofer, el combustible, el parqueo y los impuestos. Tú solo pagas las entradas, las actividades y las comidas, en cada lugar.",
+  },
+  {
+    q: "¿El chofer nos espera en cada parada?",
+    a: "Sí. La van y su chofer se quedan con tu grupo todo el día: el chofer espera en cada lugar mientras haces la actividad y te lleva al siguiente.",
+  },
+  {
+    q: "¿Hay límite de kilómetros?",
+    a: `No, no contamos kilómetros. El día se hace dentro de la zona de La Fortuna y Arenal: los puentes colgantes, la catarata de La Fortuna, el Volcán Arenal, los canopy, los tours de chocolate y café y las aguas termales. Un viaje fuera de la zona se cotiza aparte por WhatsApp al ${WHATSAPP_DISPLAY}.`,
+  },
+  {
+    q: `¿Y si necesitamos más de ${LF.hours.max} horas?`,
+    a: `El día está pensado para ${LF.hours.min} a ${LF.hours.max} horas desde la recogida. Si crees que vas a necesitar más, escríbenos por WhatsApp al ${WHATSAPP_DISPLAY} antes de reservar y te confirmamos si es posible y el precio.`,
+  },
+  {
+    q: "¿Podemos reservar dos días o más?",
+    a: `Sí. Cada día se reserva en su fecha, al mismo precio. Para dos días o más, escríbenos por WhatsApp al ${WHATSAPP_DISPLAY}: revisamos los días juntos y, cuando la agenda lo permite, te acompaña el mismo chofer.`,
+  },
+];
+
+/**
+ * The pickup of the sample day: 6:00 AM while the config offers it, its
+ * first pickup time otherwise, so the example never shows a time the form
+ * does not have.
+ */
+const LF_SAMPLE_PICKUP = (LF.times as readonly string[]).includes("06:00") ? "06:00" : LF.times[0];
+
+/** One way to fill the day. An example only: no opening hours and no durations are stated. */
+const LF_SAMPLE_EN = {
+  heading: "A sample day",
+  steps: [
+    { when: formatClock(LF_SAMPLE_PICKUP, "en"), what: "Pickup at your hotel." },
+    { when: "Early morning", what: "The hanging bridges, when there is more wildlife to see." },
+    { when: "Mid-morning", what: "The Arenal 1968 trail and the Lake Arenal lookout." },
+    { when: "Midday", what: "Lunch in La Fortuna town." },
+    { when: "Afternoon", what: "La Fortuna Waterfall or a chocolate tour." },
+    { when: "End of the day", what: `Back at your hotel, within the ${LF.hours.max} hours.` },
+  ],
+  note: "This is an example: you set the order and the pace. Entrance fees are paid at each place.",
+};
+const LF_SAMPLE_ES = {
+  heading: "Un día de ejemplo",
+  steps: [
+    { when: formatClock(LF_SAMPLE_PICKUP, "es"), what: "Recogida en tu hotel." },
+    { when: "Temprano", what: "Los puentes colgantes, cuando hay más vida silvestre." },
+    { when: "Media mañana", what: "El sendero Arenal 1968 y el mirador del lago Arenal." },
+    { when: "Mediodía", what: "Almuerzo en el centro de La Fortuna." },
+    { when: "Tarde", what: "La catarata de La Fortuna o un tour de chocolate." },
+    { when: "Fin del día", what: `De vuelta en tu hotel, dentro de las ${LF.hours.max} horas.` },
+  ],
+  note: "Es un ejemplo: el orden y el ritmo los pones tú. Las entradas se pagan en cada lugar.",
+};
 
 const CANCEL_FAQ_EN = {
   q: "Can we change or cancel the day?",
@@ -317,7 +423,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         "A bilingual driver who stays with you the whole day.",
         "Pickup and drop-off at your hotel or rental in the La Fortuna area.",
         `The whole day: ${HOURS_EN} from the pickup.`,
-        "Fuel and 13% VAT.",
+        "Fuel, parking and 13% VAT.",
       ],
     },
     notIncluded: {
@@ -339,6 +445,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         `After ${HOURS_EN} the driver takes you back to your hotel.`,
       ],
     },
+    sample: LF_SAMPLE_EN,
     facts: {
       heading: "The facts at a glance",
       caption: "Private van and driver for a day in La Fortuna: price, hours and what is included",
@@ -351,7 +458,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         { label: "Hotel pickup", value: `Any half hour between ${LF_FIRST_EN} and ${LF_LAST_EN}` },
         { label: "Start and end", value: "Your hotel or rental in the La Fortuna area" },
         { label: "Vehicle", value: `${VEHICLE_NAME}, private, 1 to ${MAX} passengers` },
-        { label: "Included", value: "Van, driver, fuel and 13% VAT" },
+        { label: "Included", value: "Van, driver, fuel, parking and 13% VAT" },
         { label: "Not included", value: "Entrance fees, tickets, rentals and meals" },
         { label: "Booking deadline", value: `${CUTOFF_EN === "noon" ? "Noon" : CUTOFF_EN} (Costa Rica time) the day before` },
         { label: `${GROUP} or more passengers`, value: `Price on WhatsApp ${WHATSAPP_DISPLAY}` },
@@ -361,16 +468,17 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       heading: "Book your day in La Fortuna",
       intro: `Choose the day and the pickup time. You pay ${LF_PRICE} by card on the next page (${LF_WITH_GUIDE} with the guide), and the day is confirmed once the payment is approved.`,
     },
+    whatsapp: { line: `Two days or more, or ${GROUP} or more passengers?`, cta: "Write to us on WhatsApp" },
     faq: {
       heading: "Frequently asked questions",
       items: [
         {
           q: "How much does a private driver cost in La Fortuna for a day?",
-          a: `${LF_PRICE} for the van and its driver for ${HOURS_EN}, for 1 to ${MAX} passengers. It is a price per vehicle, not per person, with fuel and 13% VAT included. With a naturalist guide for the whole day the total is ${LF_WITH_GUIDE}. For ${GROUP} or more passengers we quote a larger vehicle on WhatsApp ${WHATSAPP_DISPLAY}.`,
+          a: `${LF_PRICE} for the van and its driver for ${HOURS_EN}, for 1 to ${MAX} passengers. It is a price per vehicle, not per person, with fuel, parking and 13% VAT included. With a naturalist guide for the whole day the total is ${LF_WITH_GUIDE}. For ${GROUP} or more passengers we quote a larger vehicle on WhatsApp ${WHATSAPP_DISPLAY}.`,
         },
         {
           q: "What is included, and what is not?",
-          a: "Included: the private van, the driver, fuel and taxes, with pickup and drop-off at your hotel in the La Fortuna area. Not included: entrance fees, activity tickets, rentals and meals, which you pay at each place.",
+          a: "Included: the private van, the driver, fuel, parking and taxes, with pickup and drop-off at your hotel in the La Fortuna area. Not included: entrance fees, activity tickets, rentals and meals, which you pay at each place.",
         },
         {
           q: "Which places can we visit in one day?",
@@ -380,6 +488,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
           q: "Do you book the activities, or do we?",
           a: "Either one. We can book them for you, or you book your own and we drive you between them. In both cases the entrance fees are paid at each place.",
         },
+        ...LF_DAY_FAQ_EN,
         DEADLINE_FAQ_EN,
         CANCEL_FAQ_EN,
       ],
@@ -429,7 +538,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         "Un chofer bilingüe que te acompaña todo el día.",
         "Recogida y regreso en tu hotel o casa de alquiler en la zona de La Fortuna.",
         `El día completo: ${HOURS_ES} desde la recogida.`,
-        "Combustible y 13% de IVA.",
+        "Combustible, parqueo y 13% de IVA.",
       ],
     },
     notIncluded: {
@@ -451,6 +560,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         `Después ${HOURS_ES}, el chofer te lleva de regreso a tu hotel.`,
       ],
     },
+    sample: LF_SAMPLE_ES,
     facts: {
       heading: "Los datos, de un vistazo",
       caption: "Van privada con chofer por un día en La Fortuna: precio, horas y qué incluye",
@@ -463,7 +573,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         { label: "Recogida en el hotel", value: `Cualquier media hora entre las ${LF_FIRST_ES} y las ${LF_LAST_ES}` },
         { label: "Salida y regreso", value: "Tu hotel o casa de alquiler en la zona de La Fortuna" },
         { label: "Vehículo", value: `${VEHICLE_NAME}, privada, de 1 a ${MAX} pasajeros` },
-        { label: "Incluye", value: "Van, chofer, combustible y 13% de IVA" },
+        { label: "Incluye", value: "Van, chofer, combustible, parqueo y 13% de IVA" },
         { label: "No incluye", value: "Entradas, tiquetes, alquileres y comidas" },
         { label: "Límite para reservar", value: `Antes ${CUTOFF_ES} (hora de Costa Rica) del día anterior` },
         { label: `${GROUP} pasajeros o más`, value: `Precio por WhatsApp ${WHATSAPP_DISPLAY}` },
@@ -473,16 +583,17 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       heading: "Reserva tu día en La Fortuna",
       intro: `Elige el día y la hora de recogida. Pagas ${LF_PRICE} con tarjeta en la página siguiente (${LF_WITH_GUIDE} con el guía), y el día queda confirmado cuando se aprueba el pago.`,
     },
+    whatsapp: { line: `¿Dos días o más, o ${GROUP} pasajeros o más?`, cta: "Escríbenos por WhatsApp" },
     faq: {
       heading: "Preguntas frecuentes",
       items: [
         {
           q: "¿Cuánto cuesta un chofer privado en La Fortuna por un día?",
-          a: `${LF_PRICE} por la van con su chofer durante ${LF.hours.min} a ${LF.hours.max} horas, de 1 a ${MAX} pasajeros. Es un precio por vehículo, no por persona, con combustible y 13% de IVA incluidos. Con guía naturalista todo el día el total es ${LF_WITH_GUIDE}. Si son ${GROUP} pasajeros o más, te cotizamos un vehículo más grande por WhatsApp al ${WHATSAPP_DISPLAY}.`,
+          a: `${LF_PRICE} por la van con su chofer durante ${LF.hours.min} a ${LF.hours.max} horas, de 1 a ${MAX} pasajeros. Es un precio por vehículo, no por persona, con combustible, parqueo y 13% de IVA incluidos. Con guía naturalista todo el día el total es ${LF_WITH_GUIDE}. Si son ${GROUP} pasajeros o más, te cotizamos un vehículo más grande por WhatsApp al ${WHATSAPP_DISPLAY}.`,
         },
         {
           q: "¿Qué incluye y qué no?",
-          a: "Incluye: la van privada, el chofer, el combustible y los impuestos, con recogida y regreso en tu hotel en la zona de La Fortuna. No incluye: entradas, tiquetes de actividades, alquileres ni comidas, que pagas en cada lugar.",
+          a: "Incluye: la van privada, el chofer, el combustible, el parqueo y los impuestos, con recogida y regreso en tu hotel en la zona de La Fortuna. No incluye: entradas, tiquetes de actividades, alquileres ni comidas, que pagas en cada lugar.",
         },
         {
           q: "¿Qué lugares podemos visitar en un día?",
@@ -492,6 +603,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
           q: "¿Las actividades las reservan ustedes o nosotros?",
           a: "Como prefieras. Te las reservamos nosotros, o las reservas tú y te llevamos de una a otra. En los dos casos las entradas se pagan en cada lugar.",
         },
+        ...LF_DAY_FAQ_ES,
         DEADLINE_FAQ_ES,
         CANCEL_FAQ_ES,
       ],
@@ -582,6 +694,7 @@ export const LAS_CATALINAS_PAGE = defineCopy<DayServicePageCopy>({
       heading: "Book your day at Las Catalinas",
       intro: `Choose the day, your area and the pickup time. You pay ${LC_PRICE} by card on the next page, and the day is confirmed once the payment is approved.`,
     },
+    whatsapp: { line: `${GROUP} or more passengers, or a question about the day?`, cta: "Write to us on WhatsApp" },
     faq: {
       heading: "Frequently asked questions",
       items: [
@@ -687,6 +800,7 @@ export const LAS_CATALINAS_PAGE = defineCopy<DayServicePageCopy>({
       heading: "Reserva tu día en Las Catalinas",
       intro: `Elige el día, tu zona y la hora de recogida. Pagas ${LC_PRICE} con tarjeta en la página siguiente, y el día queda confirmado cuando se aprueba el pago.`,
     },
+    whatsapp: { line: `¿${GROUP} pasajeros o más, o una duda sobre el día?`, cta: "Escríbenos por WhatsApp" },
     faq: {
       heading: "Preguntas frecuentes",
       items: [
@@ -725,6 +839,53 @@ export const LAS_CATALINAS_PAGE = defineCopy<DayServicePageCopy>({
       offer: `Van con chofer por el día, de 1 a ${MAX} pasajeros`,
       breadcrumbHome: "Inicio",
       breadcrumb: "Día en Las Catalinas",
+    },
+  },
+});
+
+// ── The block that links to the two days from the rest of the site ─────────
+
+/**
+ * "Need the van for the whole day?": the two day services as linked cards,
+ * shown on the home page, the price list, the FAQ page and the transfer
+ * routes that start or end where a day is sold
+ * (src/components/DayServicesTeaser.tsx).
+ */
+export const DAY_SERVICES_TEASER = defineCopy({
+  en: {
+    heading: "Need the van for the whole day?",
+    intro: "Besides the transfers, you can book the van and its driver for a full day, at a fixed price per vehicle.",
+    cards: {
+      "la-fortuna-driver": {
+        title: "Private driver for a day in La Fortuna",
+        price: `${LF_PRICE} per van · 1 to ${MAX} passengers · ${HOURS_EN}`,
+        body: `You choose the stops and the driver waits at each one. With a naturalist guide for the whole day: ${LF_WITH_GUIDE}.`,
+        cta: "See the day in La Fortuna",
+      },
+      "las-catalinas-day": {
+        title: "Full day at Las Catalinas",
+        price: `${LC_PRICE} per van · 1 to ${MAX} passengers`,
+        body: `Pickup at your hotel ${LC_BETWEEN_EN}. The van leaves Las Catalinas at ${LC_RETURN_EN}, after the sunset, and takes you back.`,
+        cta: "See the day at Las Catalinas",
+      },
+    },
+  },
+  es: {
+    heading: "¿Necesitas la van todo el día?",
+    intro: "Además de los traslados, puedes reservar la van con su chofer por un día completo, a precio fijo por vehículo.",
+    cards: {
+      "la-fortuna-driver": {
+        title: "Chofer privado por un día en La Fortuna",
+        price: `${LF_PRICE} por van · de 1 a ${MAX} pasajeros · ${HOURS_ES}`,
+        body: `Tú eliges las paradas y el chofer te espera en cada una. Con guía naturalista todo el día: ${LF_WITH_GUIDE}.`,
+        cta: "Ver el día en La Fortuna",
+      },
+      "las-catalinas-day": {
+        title: "Día completo en Las Catalinas",
+        price: `${LC_PRICE} por van · de 1 a ${MAX} pasajeros`,
+        body: `Recogida en tu hotel ${LC_BETWEEN_ES}; la van sale de Las Catalinas a las ${LC_RETURN_ES}, después del atardecer, y te lleva de regreso.`,
+        cta: "Ver el día en Las Catalinas",
+      },
     },
   },
 });

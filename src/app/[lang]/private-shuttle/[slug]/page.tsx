@@ -8,6 +8,8 @@ import DestinationGuide from "@/components/DestinationGuide";
 import { buildDestinationHubs, hubForPlace } from "@/lib/destinationHubs";
 import RouteFaqSection from "@/components/RouteFaq";
 import RouteCompare from "@/components/RouteCompare";
+import DayServicesTeaser from "@/components/DayServicesTeaser";
+import { dayServicesForRoute } from "@/lib/dayServices";
 import { buildRouteFaqs, type RouteFaq } from "@/lib/routeFaqs";
 import {
   buildCompareTable,
@@ -312,6 +314,7 @@ export default async function RoutePage({
   if (!route) notFound();
 
   const airportPickup = isAirportOrigin(route.origen);
+  const dayServices = dayServicesForRoute(route.origen, route.destino);
 
   // Destination guide + internal links, only on index-able pages. Guide copy
   // is picked in the page language (English wherever the Spanish column is
@@ -592,6 +595,14 @@ export default async function RoutePage({
       {/* ─── Private vs. shared vs. taxi vs. rental: visible table, after the
           booking form so it informs without delaying the booking. ─── */}
       <RouteCompare table={compare} />
+
+      {/* ─── The van for the whole day, where one is sold at an end of this
+          route (La Fortuna, or a beach the Las Catalinas day picks up from). ─── */}
+      {dayServices.length > 0 && (
+        <div className="mx-auto max-w-5xl px-6 pb-16">
+          <DayServicesTeaser locale={locale} services={dayServices} />
+        </div>
+      )}
 
       {/* ─── Destination guide — after the booking form, collapsed by default
           so it never interrupts the booking flow; the copy stays in the HTML

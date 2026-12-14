@@ -96,6 +96,17 @@ WhatsApp. Los mismos productos existen en Can't Wait Travel
 (`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
 los dos.
 
+El bloque «¿Necesitas la van todo el día?» (`DayServicesTeaser`) enlaza los
+dos días desde la portada, la lista de precios, las preguntas frecuentes y
+las páginas de ruta que salen o llegan a La Fortuna o a una playa de
+recogida de Las Catalinas (`dayServicesForRoute`). Las preguntas del chofer
+por un día (parqueo incluido, el chofer espera en cada parada, sin límite
+de kilómetros dentro de la zona, más de 10 horas y dos días o más se
+cotizan por WhatsApp), el «día de ejemplo» y el texto con que abre el
+WhatsApp de cada página viven en `src/i18n/dayServices.ts`, y llms-full.txt
+los copia de ahí. No se publica tarifa de hora extra ni descuento por
+varios días: se cotizan conversando. (Regla del dueño, 14-12-2026.)
+
 # Paradas del traslado: almuerzo y supermercado
 
 Dos paradas de pago que el cliente agrega por traslado al reservar (regla del

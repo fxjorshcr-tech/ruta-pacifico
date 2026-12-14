@@ -11,6 +11,7 @@ import { LOGO_URL } from "@/lib/brand";
 import FaqAccordion from "@/components/FaqAccordion";
 import PeakCapacityNotice from "@/components/PeakCapacityNotice";
 import ClosedDayNotice from "@/components/ClosedDayNotice";
+import DayServicesTeaser from "@/components/DayServicesTeaser";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
 import { packagePriceFaq } from "@/i18n/stops";
 import { faqPageJsonLd, getFeaturedFaqs } from "@/lib/faqs";
@@ -366,6 +367,13 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
         </div>
       </section>
+
+      {/* ─── FULL-DAY SERVICES: the van and its driver for a day (src/lib/dayServices.ts) ─── */}
+      <div className="border-t border-black/5 bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <DayServicesTeaser locale={locale} centered />
+        </div>
+      </div>
 
       {/* ─── LIBERIA AIRPORT ─── */}
       <section id="airport" className="relative overflow-hidden bg-white border-t border-black/5 py-16 sm:py-24">

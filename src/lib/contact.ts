@@ -2,6 +2,15 @@
 export const WHATSAPP_RAW = "50670805578";
 export const WHATSAPP_DISPLAY = "+506 7080-5578";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_RAW}`;
+/**
+ * The WhatsApp link with a message already typed. A page that sells
+ * something by conversation passes a text that names it ("I saw the private
+ * driver for a day in La Fortuna page"), so the chat says where the
+ * customer came from.
+ */
+export function whatsappUrl(text?: string): string {
+  return text ? `${WHATSAPP_URL}?text=${encodeURIComponent(text)}` : WHATSAPP_URL;
+}
 export const RESERVATIONS_EMAIL = "reservations@rutapacifico.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/rutapacificocr/";
 export const FACEBOOK_URL = "https://www.facebook.com/rutapacifico";
