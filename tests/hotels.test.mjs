@@ -12,7 +12,7 @@ import {
   resolveHotelMatches,
 } from "../src/lib/hotels.ts";
 
-// The route points of the shared `routes` table (13-12-2026).
+// The route points of the shared `routes` table (15-12-2026).
 const POINTS = [
   "Alajuela City",
   "Bajos del Toro (Cloud Forest)",
@@ -50,6 +50,7 @@ const POINTS = [
   "Playa Cocles",
   "Playa Grande (Guanacaste)",
   "Playa Hermosa (Guanacaste)",
+  "Playa Hermosa (near Jaco)",
   "Playa Junquillal (Guanacaste)",
   "Playa Negra (Guanacaste)",
   "Playa Panama (Guanacaste)",
@@ -155,4 +156,28 @@ test("the names travelers use for the Caribbean are found", () => {
   assert.ok(locations("talamanca").includes("Puerto Viejo (Caribbean Coast)"));
   assert.ok(locations("limon").includes("Puerto Viejo (Caribbean Coast)"));
   assert.ok(locations("gandoca").includes("Manzanillo"));
+});
+
+test("Playa Hermosa de Jacó is its own point, apart from Jacó and from the Guanacaste beach", () => {
+  const HERMOSA = "Playa Hermosa (near Jaco)";
+  const groupOf = (kw) => CURATED_HOTELS.find((g) => g.match.includes(kw));
+
+  // Jacó hotels stay on Jaco / Herradura: the new point is priced higher.
+  for (const hotel of groupOf("jaco").hotels) {
+    assert.ok(!pointsFor(hotel.name).includes(HERMOSA), hotel.name);
+  }
+  assert.deepEqual(pointsFor("Selina Jaco"), ["Jaco"]);
+
+  // The Guanacaste Playa Hermosa hotels stay in Guanacaste.
+  for (const hotel of groupOf("playas del coco").hotels) {
+    assert.ok(!pointsFor(hotel.name).includes(HERMOSA), hotel.name);
+  }
+  assert.deepEqual(pointsFor("Villas Sol Beach Resort"), ["Playa Hermosa (Guanacaste)"]);
+
+  // Its own hotels land on it and nowhere else.
+  const own = groupOf("playa hermosa (near jaco)");
+  assert.ok(own, "the Playa Hermosa de Jacó group exists");
+  for (const hotel of own.hotels) {
+    assert.deepEqual(pointsFor(hotel.name), [HERMOSA], hotel.name);
+  }
 });
