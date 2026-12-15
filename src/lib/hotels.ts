@@ -17,11 +17,19 @@
  * route points), extended with landmark aliases (airport nicknames, volcano,
  * national parks). To add a hotel, drop it in the right group. To add a new
  * zone, add a group whose `match` keywords appear in that zone's route point.
+ * When the new point's name also contains another group's keyword, list a
+ * word of it in that group's `exclude`, or its hotels are offered there too.
  */
 
 export interface CuratedGroup {
   /** Lower-cased keywords matched against the route-point name. */
   match: string[];
+  /**
+   * Keywords of route points that contain a `match` keyword and are another
+   * zone: "Playa Hermosa (near Jaco)" names both Playa Hermosa and Jaco, and
+   * is neither the Guanacaste beach nor Jacó.
+   */
+  exclude?: string[];
   hotels: { name: string; area?: string }[];
 }
 
@@ -186,6 +194,7 @@ export const CURATED_HOTELS: CuratedGroup[] = [
   // ===========================================================================
   {
     match: ["playas del coco", "playa hermosa", "ocotal"],
+    exclude: ["near jaco"], // Playa Hermosa de Jacó has its own group below
     hotels: [
       { name: "Coco Beach Hotel & Casino" },
       { name: "Hotel La Puerta del Sol" },
@@ -425,6 +434,7 @@ export const CURATED_HOTELS: CuratedGroup[] = [
   // ===========================================================================
   {
     match: ["jaco", "herradura"],
+    exclude: ["playa hermosa"], // "Playa Hermosa (near Jaco)" is the next group
     hotels: [
       { name: "Los Sueños Marriott Ocean & Golf Resort", area: "Playa Herradura" },
       { name: "Hotel Villa Caletas", area: "Between Jacó & Herradura" },
@@ -443,6 +453,20 @@ export const CURATED_HOTELS: CuratedGroup[] = [
       { name: "Hotel Pochote Grande" },
       { name: "Copacabana Hotel & Suites" },
       { name: "Hotel Tangerí" },
+    ],
+  },
+  {
+    // Playa Hermosa de Jacó, 10 minutes south of Jacó: its own route point,
+    // priced apart from Jaco. Not the Guanacaste Playa Hermosa.
+    match: ["playa hermosa (near jaco)"],
+    hotels: [
+      { name: "Hermosa Palms", area: "Playa Hermosa de Jacó" },
+      { name: "The Backyard Hotel", area: "Playa Hermosa de Jacó" },
+      { name: "Hotel Terraza del Pacífico", area: "Playa Hermosa de Jacó" },
+      { name: "Hotel Fuego del Sol", area: "Playa Hermosa de Jacó" },
+      { name: "Marea Brava", area: "Playa Hermosa de Jacó" },
+      { name: "Surf Inn Hermosa", area: "Playa Hermosa de Jacó" },
+      { name: "Hotel Tortuga del Mar", area: "Playa Hermosa de Jacó" },
     ],
   },
   {
@@ -800,6 +824,8 @@ interface Alias {
   area: string | null;
   /** Route-point keywords of the group this alias belongs to. */
   keywords: string[];
+  /** Route points that carry a keyword and belong to another zone. */
+  exclude: string[];
   kind: "landmark" | "hotel";
 }
 
@@ -809,6 +835,7 @@ const ALIASES: Alias[] = [
     name: l.name,
     area: null,
     keywords: l.match,
+    exclude: [],
     kind: "landmark" as const,
   })),
   ...CURATED_HOTELS.flatMap((g) =>
@@ -816,6 +843,7 @@ const ALIASES: Alias[] = [
       name: h.name,
       area: h.area ?? null,
       keywords: g.match,
+      exclude: g.exclude ?? [],
       kind: "hotel" as const,
     }))
   ),
@@ -907,8 +935,13 @@ export function resolveHotelMatches(
     const normHay = normalizeText(hay);
     const all = alias.keywords.map(normalizeText);
     const specific = all.filter((kw) => normHay.includes(kw));
+    const exclude = alias.exclude.map(normalizeText);
     const matchWith = (kws: string[]) =>
-      normLocations.filter((loc) => kws.some((kw) => loc.norm.includes(kw)));
+      normLocations.filter(
+        (loc) =>
+          kws.some((kw) => loc.norm.includes(kw)) &&
+          !exclude.some((kw) => loc.norm.includes(kw))
+      );
 
     let matched = specific.length > 0 ? matchWith(specific) : [];
     if (matched.length === 0) matched = matchWith(all);
