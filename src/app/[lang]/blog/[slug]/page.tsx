@@ -74,6 +74,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       images: [ogImage] } };
 }
 
+/** A cover kept in /public is stored as a path; structured data needs the full URL. */
+function absoluteImage(src: string): string {
+  return src.startsWith("/") ? `${BASE_URL}${src}` : src;
+}
+
 function ArticleJsonLd({ post, locale }: { post: BlogPost; locale: Locale }) {
   const t = BLOG[locale];
   const url = localeUrl(locale, `/blog/${post.slug}`);
@@ -85,7 +90,7 @@ function ArticleJsonLd({ post, locale }: { post: BlogPost; locale: Locale }) {
       description: post.excerpt,
       url,
       inLanguage: IN_LANGUAGE[locale],
-      image: post.cover_image_url ?? HERO_URL,
+      image: absoluteImage(post.cover_image_url ?? HERO_URL),
       datePublished: post.published_at ?? undefined,
       dateModified: post.updated_at,
       author: {
