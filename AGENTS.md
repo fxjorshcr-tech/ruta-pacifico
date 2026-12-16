@@ -217,6 +217,22 @@ Cuándo sale cada uno vive en `src/lib/followUps.ts` (misma tabla que
 `cwt-web/reservas-app/src/lib/email-followups.ts`). El resumen de la mañana
 para el dueño lo envía Can't Wait Travel e incluye los cobros de Ruta.
 
+## Enlaces para pedir la reseña por WhatsApp
+
+Cuando el dueño pide un mensaje para que un cliente deje su reseña, va el
+enlace de la marca que le dio el servicio, solo en su propia línea (regla
+del dueño, 16-12-2026):
+
+- Ruta Pacífico: https://g.page/r/CV2kZh_WDs-BEBM/review
+- Can't Wait Travel CR: https://g.page/r/CRBWUCYiOodJEBM/review
+
+El mensaje es corto y pide la reseña sin condicionarla a cómo salió el
+viaje. Antes de escribirlo se mira en el panel cuál marca atendió al
+cliente (`admin_bookings.company`).
+
+La misma lista está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Reseñas de Google en vivo
 
 La portada y la página del aeropuerto de Liberia muestran «Lo que dicen los
