@@ -63,6 +63,30 @@ las otras dos con `exclude` en `src/lib/hotels.ts`. (Regla del dueño, 15-12-202
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Guanacaste: US$45 más entre zonas de playa
+
+Todo traslado entre playas de Guanacaste que cruza de una zona a otra lleva
+US$45 más, en los tres tamaños de grupo. La tabla `routes` ya lo trae sumado
+y el sitio lo cobra solo. Las zonas:
+
+- Coco: Playas del Coco, Playa Hermosa (Guanacaste), Ocotal, Playa Panamá,
+  Papagayo y RIU Guanacaste / RIU Palace.
+- Tamarindo: del JW Marriott (Guanacaste) y Hacienda Pinilla a Playa
+  Potrero, con Tamarindo, Playa Grande, Conchal, Brasilito y Flamingo; van
+  con ella Avellanas, Playa Negra y Junquillal.
+- Las Catalinas: zona propia.
+- Nosara, Sámara / Playa Carrillo y Punta Islita: sus rutas hacia las tres
+  zonas anteriores.
+
+Ejemplo: Tamarindo → Las Catalinas vale US$190 de 1 a 5 pasajeros;
+Tamarindo → Playas del Coco, US$190; Tamarindo → Nosara, US$295. Dentro de
+una misma zona, hacia los aeropuertos y hacia el resto del país no hay
+recargo. Una ruta nueva entre dos zonas nace con el mismo criterio. Los
+precios anteriores quedaron en la tabla `routes_backup_20261216_entre_zonas`.
+(Regla del dueño, 16-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Cómo escribimos a los clientes
 
 Todo texto dirigido a un cliente (correos automáticos, cotizaciones,
