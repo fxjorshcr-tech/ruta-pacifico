@@ -294,3 +294,7 @@ servicios de un día, va un mensaje por proveedor (regla del dueño,
 Al dar las ventas del día se suman también las reservas de agencias (por
 ejemplo, Private Travel CR), el día en que se registran, aunque la
 transferencia llegue después (regla del dueño, 12-12-2026).
+
+También cuentan las ventas que el cliente paga en efectivo, por SINPE o por
+transferencia, el día en que se cobran: toda venta cobrada es venta del día,
+no solo la de tarjeta (regla del dueño, 17-12-2026).
