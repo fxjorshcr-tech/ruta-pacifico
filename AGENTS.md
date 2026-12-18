@@ -54,6 +54,17 @@ precios anteriores quedaron en la tabla `routes_backup_20261218_terminan_en_9`.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Un cambio de precio se publica solo
+
+Al cambiar la tabla `routes`, los dos sitios se actualizan solos entre 6 y
+11 minutos después (`publish_route_changes()`, pg_cron cada 5 minutos). La
+espera de 6 minutos es a propósito: Ruta Pacífico guarda la tabla 5 minutos
+en memoria (`src/lib/routes.ts`), y una publicación forzada antes de ese
+plazo regenera las páginas de ruta con el precio viejo, que queda hasta un
+mes. No se fuerza la publicación: se espera y se comprueba en el sitio
+real. Los artículos del blog de Ruta no entran en esa publicación; cada uno
+se refresca con `/api/revalidate?path=/blog/<slug>`. (18-12-2026.)
+
 ## Hoteles alejados de La Fortuna: US$30 extra
 
 Lost Iguana Resort & Spa, Arenal Observatory Lodge y Arenal Lodge llevan un
