@@ -81,7 +81,7 @@ un cambio va en los dos.
 «Playa Hermosa (near Jaco)» es un punto propio de la tabla `routes`, aparte
 de «Jaco» y de «Playa Hermosa (Guanacaste)». Cada ruta suya vale lo que la
 misma ruta de Jacó más US$30, en los tres tamaños de grupo. Ejemplo: SJO →
-Jacó vale US$189 de 1 a 5 pasajeros; SJO → Playa Hermosa de Jacó, US$219.
+Jacó vale US$179 de 1 a 5 pasajeros; SJO → Playa Hermosa de Jacó, US$209.
 La tabla ya lo trae sumado y el sitio lo cobra solo. Si cambia un precio de
 Jacó, se cambia también el de Playa Hermosa. No hay ruta directa entre Jacó
 y Playa Hermosa: se cotiza conversando. El buscador de hoteles la separa de
