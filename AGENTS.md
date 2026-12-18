@@ -39,12 +39,38 @@ Al cotizar, la tarifa base es de 1 a 5 pasajeros, nunca "de 1 a 6" ni "hasta
 Aplica a todo precio que se le diga a un cliente o al dueño. (Regla del
 dueño, 03-12-2026.)
 
+## Toda tarifa termina en 9
+
+Toda tarifa de la tabla `routes` termina en 9, en los tres tamaños de grupo.
+Un precio que no termina en 9 baja al número terminado en 9 que queda justo
+debajo (145 → 139, 220 → 219, 325 → 319); nunca sube por esta regla. Aplica
+también a una ruta nueva y al resultado de cualquier recargo de esta lista,
+que por eso puede quedar unos dólares por debajo de la suma exacta. Tres
+excepciones, que quedaron como estaban: LIR ↔ JW Marriott Costa Elena
+(US$175), LIR ↔ Sámara (US$210) y LIR ↔ Nosara (US$235). El sitio y los
+textos del blog leen el precio de la tabla o se corrigieron ese día. Los
+precios anteriores quedaron en la tabla `routes_backup_20261218_terminan_en_9`.
+(Regla del dueño, 18-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## Un cambio de precio se publica solo
+
+Al cambiar la tabla `routes`, los dos sitios se actualizan solos entre 6 y
+11 minutos después (`publish_route_changes()`, pg_cron cada 5 minutos). La
+espera de 6 minutos es a propósito: Ruta Pacífico guarda la tabla 5 minutos
+en memoria (`src/lib/routes.ts`), y una publicación forzada antes de ese
+plazo regenera las páginas de ruta con el precio viejo, que queda hasta un
+mes. No se fuerza la publicación: se espera y se comprueba en el sitio
+real. Los artículos del blog de Ruta no entran en esa publicación; cada uno
+se refresca con `/api/revalidate?path=/blog/<slug>`. (18-12-2026.)
+
 ## Hoteles alejados de La Fortuna: US$30 extra
 
 Lost Iguana Resort & Spa, Arenal Observatory Lodge y Arenal Lodge llevan un
 cobro extra de US$30 por traslado, que se suma a la tarifa normal de la
 tabla `routes` para La Fortuna. Ejemplo: La Fortuna → San José centro vale
-US$245 de 1 a 5 pasajeros; desde Lost Iguana se cotiza en US$275. El sitio
+US$239 de 1 a 5 pasajeros; desde Lost Iguana se cotiza en US$269. El sitio
 no lo suma solo: se aplica al cotizar por WhatsApp o correo y al crear el
 enlace de pago. (Regla del dueño, 13-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
@@ -55,7 +81,7 @@ un cambio va en los dos.
 «Playa Hermosa (near Jaco)» es un punto propio de la tabla `routes`, aparte
 de «Jaco» y de «Playa Hermosa (Guanacaste)». Cada ruta suya vale lo que la
 misma ruta de Jacó más US$30, en los tres tamaños de grupo. Ejemplo: SJO →
-Jacó vale US$195 de 1 a 5 pasajeros; SJO → Playa Hermosa de Jacó, US$225.
+Jacó vale US$179 de 1 a 5 pasajeros; SJO → Playa Hermosa de Jacó, US$209.
 La tabla ya lo trae sumado y el sitio lo cobra solo. Si cambia un precio de
 Jacó, se cambia también el de Playa Hermosa. No hay ruta directa entre Jacó
 y Playa Hermosa: se cotiza conversando. El buscador de hoteles la separa de
@@ -78,8 +104,8 @@ y el sitio lo cobra solo. Las zonas:
 - Nosara, Sámara / Playa Carrillo y Punta Islita: sus rutas hacia las tres
   zonas anteriores.
 
-Ejemplo: Tamarindo → Las Catalinas vale US$190 de 1 a 5 pasajeros;
-Tamarindo → Playas del Coco, US$190; Tamarindo → Nosara, US$295. Dentro de
+Ejemplo: Tamarindo → Las Catalinas vale US$189 de 1 a 5 pasajeros;
+Tamarindo → Playas del Coco, US$189; Tamarindo → Nosara, US$289. Dentro de
 una misma zona, hacia los aeropuertos y hacia el resto del país no hay
 recargo. Una ruta nueva entre dos zonas nace con el mismo criterio. Los
 precios anteriores quedaron en la tabla `routes_backup_20261216_entre_zonas`.
