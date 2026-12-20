@@ -97,9 +97,9 @@ y el sitio lo cobra solo. Las zonas:
 
 - Coco: Playas del Coco, Playa Hermosa (Guanacaste), Ocotal, Playa Panamá,
   Papagayo y RIU Guanacaste / RIU Palace.
-- Tamarindo: del JW Marriott (Guanacaste) y Hacienda Pinilla a Playa
-  Potrero, con Tamarindo, Playa Grande, Conchal, Brasilito y Flamingo; van
-  con ella Avellanas, Playa Negra y Junquillal.
+- Tamarindo: del JW Marriott Guanacaste (Hacienda Pinilla) y Hacienda
+  Pinilla a Playa Potrero, con Tamarindo, Playa Grande, Conchal, Brasilito y
+  Flamingo; van con ella Avellanas, Playa Negra y Junquillal.
 - Las Catalinas: zona propia.
 - Nosara, Sámara / Playa Carrillo y Punta Islita: sus rutas hacia las tres
   zonas anteriores.
@@ -110,6 +110,20 @@ una misma zona, hacia los aeropuertos y hacia el resto del país no hay
 recargo. Una ruta nueva entre dos zonas nace con el mismo criterio. Los
 precios anteriores quedaron en la tabla `routes_backup_20261216_entre_zonas`.
 (Regla del dueño, 16-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## JW Marriott Guanacaste (Hacienda Pinilla)
+
+El punto que en la tabla `routes` se llamaba «JW Marriott (Guanacaste)» se
+llama «JW Marriott Guanacaste (Hacienda Pinilla)», para que nadie lo
+confunda con el «JW Marriott Costa Elena (La Cruz)», que queda a dos horas
+al norte. Así se nombra también al cotizar y en el panel. Las tarifas no
+cambiaron. Las direcciones de sus páginas tampoco (`KEPT_SLUGS` en
+`src/lib/slug.ts`), y un carrito o una reserva guardados con el nombre
+anterior siguen valiendo lo mismo (`src/lib/placeNames.ts`). Para renombrar
+otro punto se sigue el mismo orden: primero el código en producción, después
+la tabla. (Regla del dueño, 20-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 

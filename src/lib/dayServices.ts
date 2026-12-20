@@ -19,6 +19,7 @@ import type { Locale } from "@/lib/i18n";
 import { isClosedDay } from "@/lib/closedDay";
 import { addDays, costaRicaNow, isPickupDateAllowed } from "@/lib/leadTime";
 import { isPeakCapacityBlocked } from "@/lib/peakCapacity";
+import { currentPlaceName } from "@/lib/placeNames";
 import { getTier } from "@/lib/vehicles";
 
 export type DayServiceId = NonNullable<TripItem["dayService"]>;
@@ -81,7 +82,7 @@ export const LAS_CATALINAS_DAY = {
   /** The van leaves Las Catalinas at this time, after the sunset. */
   returnTime: "18:30",
   pickupZones: [
-    { zone: "JW Marriott (Guanacaste)", short: "JW Marriott Guanacaste", isHotel: true },
+    { zone: "JW Marriott Guanacaste (Hacienda Pinilla)", short: "JW Marriott Guanacaste", isHotel: true },
     { zone: "Hacienda Pinilla (Guanacaste)", short: "Hacienda Pinilla" },
     { zone: "Tamarindo (Guanacaste)", short: "Tamarindo" },
     { zone: "Playa Grande (Guanacaste)", short: "Playa Grande" },
@@ -140,7 +141,9 @@ function samePlace(a: unknown, b: string): boolean {
 /** The Las Catalinas pickup zone a `routes` name stands for, or null. */
 export function pickupZoneOf(place: unknown): PickupZone | null {
   if (typeof place !== "string") return null;
-  return LAS_CATALINAS_DAY.pickupZones.find((z) => samePlace(z.zone, place)) ?? null;
+  // A renamed route point still stands for its zone (src/lib/placeNames.ts).
+  const name = currentPlaceName(place);
+  return LAS_CATALINAS_DAY.pickupZones.find((z) => samePlace(z.zone, name)) ?? null;
 }
 
 /**

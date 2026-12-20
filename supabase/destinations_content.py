@@ -20,7 +20,15 @@ Tiers (see src/lib/destinations.ts):
 import re
 import unicodedata
 
+# A renamed route point keeps the slug of its first name (src/lib/slug.ts).
+KEPT_SLUGS = {
+    "JW Marriott Guanacaste (Hacienda Pinilla)": "jw-marriott-guanacaste",
+}
+
+
 def to_slug(text: str) -> str:
+    if text.strip() in KEPT_SLUGS:
+        return KEPT_SLUGS[text.strip()]
     t = unicodedata.normalize("NFD", text.lower())
     t = "".join(c for c in t if unicodedata.category(c) != "Mn")
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
@@ -254,7 +262,7 @@ It appeals to golfers, families renting villas and guests who want a secure, sel
 - Stock groceries in Tamarindo or Villarreal on the way in; there is no supermarket inside.""",
     ),
     dict(
-        name="JW Marriott (Guanacaste)", short_name="JW Marriott Guanacaste", region="Guanacaste", tier=3,
+        name="JW Marriott Guanacaste (Hacienda Pinilla)", short_name="JW Marriott Guanacaste", region="Guanacaste", tier=3,
         best_for=["Resort stay", "Families", "Beachfront"],
         intro_md="""The JW Marriott Guanacaste Resort & Spa sits on Playa Mansita inside Hacienda Pinilla, with one of the largest pools in Central America, a beachfront spa, several restaurants and direct access to the hacienda's golf course, trails and beaches. It is the best-known luxury resort south of Tamarindo.
 

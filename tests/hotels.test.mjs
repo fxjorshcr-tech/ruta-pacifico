@@ -12,7 +12,7 @@ import {
   resolveHotelMatches,
 } from "../src/lib/hotels.ts";
 
-// The route points of the shared `routes` table (15-12-2026).
+// The route points of the shared `routes` table (20-12-2026).
 const POINTS = [
   "Alajuela City",
   "Bajos del Toro (Cloud Forest)",
@@ -27,7 +27,7 @@ const POINTS = [
   "Hacienda Pinilla (Guanacaste)",
   "Herradura (Los Sueños)",
   "Jaco",
-  "JW Marriott (Guanacaste)",
+  "JW Marriott Guanacaste (Hacienda Pinilla)",
   "JW Marriott Costa Elena (La Cruz)",
   "La Fortuna (Arenal)",
   "La Pavona (Tortuguero)",
@@ -106,14 +106,15 @@ test("every Caribbean hotel lands on one beach, the one it sits on", () => {
 
 test("every landmark resolves to exactly one route point", () => {
   for (const landmark of LANDMARK_ALIASES) {
-    const hits = POINTS.filter((p) =>
-      landmark.match.some((kw) =>
-        p
-          .toLowerCase()
-          .normalize("NFD")
-          .replace(/[̀-ͯ]/g, "")
-          .includes(kw)
-      )
+    const plain = (p) =>
+      p
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "");
+    const hits = POINTS.filter(
+      (p) =>
+        landmark.match.some((kw) => plain(p).includes(kw)) &&
+        !(landmark.exclude ?? []).some((kw) => plain(p).includes(kw))
     );
     assert.equal(hits.length, 1, `${landmark.name} → ${hits.join(" | ")}`);
   }
@@ -141,6 +142,15 @@ test("Guanacaste beaches inside a priced point are found by name", () => {
   assert.equal(first("mansita").location, "Hacienda Pinilla (Guanacaste)");
   assert.equal(first("jobo").location, "JW Marriott Costa Elena (La Cruz)");
   assert.equal(first("sardinal").location, "Playas del Coco (Guanacaste)");
+});
+
+test("the JW Marriott in Hacienda Pinilla and Hacienda Pinilla itself stay apart", () => {
+  const JW = "JW Marriott Guanacaste (Hacienda Pinilla)";
+  assert.deepEqual(pointsFor("JW Marriott Guanacaste Resort & Spa"), [JW]);
+  assert.deepEqual(pointsFor("Hacienda Pinilla Beach Club"), ["Hacienda Pinilla (Guanacaste)"]);
+  assert.deepEqual(pointsFor("Playa Mansita"), ["Hacienda Pinilla (Guanacaste)"]);
+  // The Costa Elena resort is another place, 2 hours north.
+  assert.ok(!pointsFor("JW Marriott Guanacaste Resort & Spa").includes("JW Marriott Costa Elena (La Cruz)"));
 });
 
 test("Playa Negra and Junquillal are their own points, apart from the Caribbean Playa Negra", () => {

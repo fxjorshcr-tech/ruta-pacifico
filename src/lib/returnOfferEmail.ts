@@ -9,6 +9,7 @@ import { routeUrl, travelTime } from "@/lib/pricing";
 import { getTier, isVehicleKey, tierForPax } from "@/lib/vehicles";
 import { zoneLabel } from "@/lib/panelRegistry";
 import { returnOfferApplies } from "@/lib/followUps";
+import { isSamePlace } from "@/lib/placeNames";
 import { RETURN_OFFER_EMAIL } from "@/i18n/returnOfferEmail";
 
 /**
@@ -42,10 +43,6 @@ export interface ReturnOffer {
   pax: number;
 }
 
-function norm(s: string): string {
-  return s.trim().toLowerCase();
-}
-
 /** The offer that fits a booking, or null when none does. */
 export function returnOfferFor(
   trips: TripItem[],
@@ -60,7 +57,7 @@ export function returnOfferFor(
   if (!returnOfferApplies(trip.date, now)) return null;
 
   const reverse = routes.find(
-    (r) => norm(r.origen) === norm(trip.to) && norm(r.destino) === norm(trip.from),
+    (r) => isSamePlace(r.origen, trip.to) && isSamePlace(r.destino, trip.from),
   );
   if (!reverse) return null;
 

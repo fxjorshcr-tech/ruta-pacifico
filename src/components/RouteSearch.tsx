@@ -64,7 +64,8 @@ const GUANACASTE_PRIORITY = [
   "Conchal (Guanacaste)",
   "Flamingo (Guanacaste)",
   "Hacienda Pinilla (Guanacaste)",
-  "JW Marriott (Guanacaste)",
+  "JW Marriott Guanacaste (Hacienda Pinilla)",
+  "JW Marriott (Guanacaste)", // its name until 20-12-2026
   "JW Marriott Costa Elena (La Cruz)",
   "Las Catalinas, Guanacaste",
   "Nosara (Playa Guiones Area)",

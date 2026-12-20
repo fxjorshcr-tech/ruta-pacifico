@@ -299,7 +299,7 @@ export function routeStopsAnswer(from: string, to: string, locale: Locale = "en"
 
 /** A `routes` name as it reads in a sentence: "Tamarindo", "Las Catalinas". */
 function plain(place: string): string {
-  // Without its region this one would read as any JW Marriott.
+  // Its name until 20-12-2026; without its region it would read as any JW Marriott.
   if (place === "JW Marriott (Guanacaste)") return "JW Marriott Guanacaste";
   return place
     .replace(/\s*\([^)]*\)\s*$/, "")

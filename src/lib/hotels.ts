@@ -325,7 +325,8 @@ export const CURATED_HOTELS: CuratedGroup[] = [
     ],
   },
   {
-    // JW Marriott has its own dedicated route point.
+    // JW Marriott has its own dedicated route point: "JW Marriott Guanacaste
+    // (Hacienda Pinilla)", which until 20-12-2026 was "JW Marriott (Guanacaste)".
     match: ["jw marriott guanacaste"], // not the Costa Elena JW Marriott (own group below)
     hotels: [
       { name: "JW Marriott Guanacaste Resort & Spa", area: "Hacienda Pinilla" },
@@ -333,6 +334,7 @@ export const CURATED_HOTELS: CuratedGroup[] = [
   },
   {
     match: ["hacienda pinilla", "pinilla"],
+    exclude: ["jw marriott"], // the JW Marriott point names Hacienda Pinilla too
     hotels: [
       { name: "Hacienda Pinilla Beach Club", area: "Hacienda Pinilla" },
     ],
@@ -770,7 +772,7 @@ export const CURATED_HOTELS: CuratedGroup[] = [
  * "Guanacaste airport", "Daniel Oduber", "Arenal volcano", "Coco beach".
  * Resolved exactly like hotels, so they show as "Liberia Airport → LIR…".
  */
-export const LANDMARK_ALIASES: { name: string; match: string[] }[] = [
+export const LANDMARK_ALIASES: { name: string; match: string[]; exclude?: string[] }[] = [
   { name: "Liberia Airport (Daniel Oduber, Guanacaste)", match: ["lir"] },
   { name: "Guanacaste Airport", match: ["lir"] },
   { name: "San José Airport (Juan Santamaría)", match: ["sjo"] },
@@ -807,7 +809,7 @@ export const LANDMARK_ALIASES: { name: string; match: string[] }[] = [
   { name: "Playa Matapalo (Guanacaste)", match: ["riu"] },
   { name: "Playa Ventanas (Playa Grande)", match: ["playa grande"] },
   { name: "Playa Ventanas (Ojochal)", match: ["ojochal"] },
-  { name: "Playa Mansita", match: ["hacienda pinilla"] },
+  { name: "Playa Mansita", match: ["hacienda pinilla"], exclude: ["jw marriott"] },
   { name: "Los Pargos", match: ["playa negra"] },
   { name: "Playa Pelada", match: ["nosara"] },
   { name: "Playa Garza", match: ["nosara"] },
@@ -835,7 +837,7 @@ const ALIASES: Alias[] = [
     name: l.name,
     area: null,
     keywords: l.match,
-    exclude: [],
+    exclude: l.exclude ?? [],
     kind: "landmark" as const,
   })),
   ...CURATED_HOTELS.flatMap((g) =>

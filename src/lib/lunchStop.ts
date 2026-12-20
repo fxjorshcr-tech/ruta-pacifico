@@ -64,6 +64,8 @@ export const LIR_SHORT_BEACHES: readonly string[] = [
   "Playa Negra (Guanacaste)",
   "Playa Junquillal (Guanacaste)",
   "Hacienda Pinilla (Guanacaste)",
+  "JW Marriott Guanacaste (Hacienda Pinilla)",
+  // Its name until 20-12-2026: carts and bookings saved before still carry it.
   "JW Marriott (Guanacaste)",
 ];
 

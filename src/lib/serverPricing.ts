@@ -1,5 +1,6 @@
 import type { TripItem } from "@/lib/booking";
 import { bookingTotal, withOfferedStops } from "@/lib/lunchStop";
+import { isSamePlace } from "@/lib/placeNames";
 import { getRoutes, type Route } from "@/lib/routes";
 import { getTier, isVehicleKey } from "@/lib/vehicles";
 
@@ -21,14 +22,9 @@ export type RepriceResult =
   | { ok: true; trips: TripItem[]; total: number; adjusted: boolean }
   | { ok: false; error: string };
 
-function norm(s: string): string {
-  return s.trim().toLowerCase();
-}
-
+/** A cart saved before a route point was renamed still finds its route. */
 function findRoute(routes: Route[], from: string, to: string): Route | undefined {
-  const f = norm(from);
-  const t = norm(to);
-  return routes.find((r) => norm(r.origen) === f && norm(r.destino) === t);
+  return routes.find((r) => isSamePlace(r.origen, from) && isSamePlace(r.destino, to));
 }
 
 export async function repriceTrips(trips: TripItem[]): Promise<RepriceResult> {
@@ -55,7 +51,14 @@ export async function repriceTrips(trips: TripItem[]): Promise<RepriceResult> {
     }
     if (Math.round(price * 100) !== Math.round(Number(trip.price) * 100)) adjusted = true;
     repriced.push(
-      withOfferedStops({ ...trip, price, duracion: trip.duracion ?? route.duracion ?? null }),
+      withOfferedStops({
+        ...trip,
+        // The names the table uses today, even when the cart carried an older one.
+        from: route.origen,
+        to: route.destino,
+        price,
+        duracion: trip.duracion ?? route.duracion ?? null,
+      }),
     );
   }
 
