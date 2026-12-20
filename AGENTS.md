@@ -324,3 +324,11 @@ transferencia llegue después (regla del dueño, 12-12-2026).
 También cuentan las ventas que el cliente paga en efectivo, por SINPE o por
 transferencia, el día en que se cobran: toda venta cobrada es venta del día,
 no solo la de tarjeta (regla del dueño, 17-12-2026).
+
+Los pagos por Compra Click (los enlaces de pago del BAC, fuera de la web)
+también son venta del día. Al recibirlos se suman al total del mes en el
+panel («Compra Click del mes»), la reserva queda pagada con el recibo y la
+autorización, su enlace de la web se marca pagado para que no se cobre dos
+veces y el correo de confirmación se deja listo en el panel para que el
+dueño lo envíe. El detalle está en `cwt-web/reservas-app/CLAUDE.md`; un
+cambio va en los dos. (Regla del dueño, 18-12-2026.)
