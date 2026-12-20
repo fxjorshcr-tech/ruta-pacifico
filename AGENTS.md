@@ -170,10 +170,10 @@ WhatsApp de cada página viven en `src/i18n/dayServices.ts`, y llms-full.txt
 los copia de ahí. No se publica tarifa de hora extra ni descuento por
 varios días: se cotizan conversando. (Regla del dueño, 14-12-2026.)
 
-# Paradas del traslado: almuerzo y supermercado
+# Paradas del traslado: almuerzo y parada rápida
 
-Dos paradas de pago que el cliente agrega por traslado al reservar (regla del
-dueño, 12-12-2026):
+Una parada de pago que el cliente agrega por traslado al reservar, y una
+parada rápida que va incluida (regla del dueño, 12-12-2026):
 
 - Parada para almorzar: cerca de hora y media en un restaurante local sobre
   la ruta, US$45 por traslado; la comida la paga el cliente en el
@@ -186,15 +186,13 @@ dueño, 12-12-2026):
   península de Nicoya, y en todas las demás rutas.
 - Parada rápida: unos 15 minutos en un supermercado, un cajero o un baño. Va
   incluida en todo traslado, sin costo.
-- Parada larga en supermercado (en prueba): para quien necesita más tiempo,
-  hasta 1 hora por US$20, solo en llegadas de LIR a una playa de Guanacaste
-  o de la península de Nicoya. Nunca sale gratis: la regla de los 3
-  traslados es solo para el almuerzo.
-- Todo texto (el formulario, el pago, los correos, el blog) lo dice así, para
-  que el cliente decida: la parada rápida en el supermercado va incluida; si
-  necesita más tiempo, paga US$20 y puede quedarse hasta 1 hora.
+- La parada larga en supermercado (US$20, hasta 1 hora, llegadas de LIR a
+  la playa) ya no se vende: el dueño la quitó del sistema el 20-12-2026.
+  Ningún texto la ofrece y el servidor descarta la marca si un carrito viejo
+  todavía la trae. Si un cliente necesita más tiempo en el supermercado, se
+  conversa por WhatsApp.
 
-Precios, duración, las dos listas de destinos y la aritmética viven solo en
+Precios, duración, las listas de destinos y la aritmética viven solo en
 `src/lib/lunchStop.ts`; los textos, en `src/i18n/stops.ts`. El navegador solo
 dice qué traslados llevan parada: el servidor (`repriceTrips`) descarta la
 que la ruta no ofrece y suma el cargo al total. En el panel, la parada va en
@@ -209,8 +207,7 @@ confirmación después del pago y el correo «paso a paso» dicen en verde,
 en cada tramo, «✓ Sin costo: tu reserva tiene 3 traslados o más». En el
 total, la parada conserva su precio de lista (US$45 por tramo) y una sola
 línea la descuenta («Parada para almorzar gratis (3 traslados o más)
-−$135»), de modo que el total es lo cobrado. La parada en supermercado
-siempre aparece como extra pagado.
+−$135»), de modo que el total es lo cobrado.
 
 Lo que leen las IA y los clientes va escrito como consejo, no solo como
 regla (regla del dueño, 12-12-2026): quien tenga varios traslados gana la

@@ -408,7 +408,7 @@ Route changes may increase or decrease the price; the difference is either charg
 1. Traveller visits ${BOOK_URL} (or picks a route straight from ${PRICES_URL}).
 2. Selects origin and destination from searchable combo-boxes (grouped: Airports, Guanacaste, Other destinations).
 3. Chooses the vehicle class (${VEHICLE_TIERS.map((t) => `${t.minPax}-${t.maxPax}`).join(", ")} pax).
-4. Fills in trip details: date, pickup time, passenger count, accommodation address, flight number (for LIR pickups), and, where the route offers them, the optional lunch stop or supermarket stop (section 3.1). Name, email and phone are asked at checkout.
+4. Fills in trip details: date, pickup time, passenger count, accommodation address, flight number (for LIR pickups), and, where the route offers them, the optional lunch stop (section 3.1). Name, email and phone are asked at checkout.
 5. Reviews the cart and proceeds to checkout at ${BASE_URL}/private-shuttle/checkout.
 6. Pays securely online or requests WhatsApp confirmation.
 7. Receives email + WhatsApp confirmation with driver details 24 hours before pickup.

@@ -10,15 +10,12 @@ import {
   LIR_FAR_BEACHES,
   LIR_SHORT_BEACHES,
   LUNCH_STOP,
-  SUPERMARKET_STOP,
   bookingTotal,
   countTransfers,
   freeLunchStops,
   hasLunchStop,
-  hasSupermarketStop,
   isLunchStopFree,
   isLunchStopOffered,
-  isSupermarketStopOffered,
   lunchStopSavings,
   panelStopNotes,
   stopsBreakdown,
@@ -42,7 +39,6 @@ function trip(from, to, price, extra = {}) {
 test("the figures the owner set", () => {
   assert.equal(LUNCH_STOP.price, 45);
   assert.equal(LUNCH_STOP.freeFrom, 3);
-  assert.equal(SUPERMARKET_STOP.price, 20);
 });
 
 test("lunch stop: not on the short drives between LIR and the nearby beaches, either way", () => {
@@ -60,14 +56,12 @@ test("lunch stop: not on the short drives between LIR and the nearby beaches, ei
   assert.equal(isLunchStopOffered(TAMARINDO, MONTEVERDE), true);
 });
 
-test("supermarket stop: only on arrivals from LIR to a beach", () => {
+test("the retired supermarket stop is never charged, wherever an old cart carries it", () => {
   for (const beach of [...LIR_SHORT_BEACHES, ...LIR_FAR_BEACHES]) {
-    assert.equal(isSupermarketStopOffered(LIR, beach), true, `LIR → ${beach}`);
-    assert.equal(isSupermarketStopOffered(beach, LIR), false, `${beach} → LIR`);
+    const t = trip(LIR, beach, 139, { supermarketStop: true });
+    assert.equal(bookingTotal([t]), 139, `LIR → ${beach}`);
+    assert.deepEqual(panelStopNotes(t, [t]), [], `LIR → ${beach}`);
   }
-  assert.equal(isSupermarketStopOffered(LIR, FORTUNA), false);
-  assert.equal(isSupermarketStopOffered(FORTUNA, TAMARINDO), false);
-  assert.equal(isSupermarketStopOffered("SJO - Juan Santamaria Int. Airport", TAMARINDO), false);
 });
 
 test("one transfer with a lunch stop pays the route plus US$45", () => {
@@ -107,8 +101,6 @@ test("three transfers: every lunch stop is free and the receipt says how much", 
     routes: 694,
     lunchStops: 3,
     lunchList: 135,
-    supermarketStops: 0,
-    supermarketList: 0,
     lunchDiscount: 135,
     total: 694,
   });
@@ -145,43 +137,36 @@ test("a short LIR ↔ beach transfer has no lunch stop but counts toward the 3",
   assert.equal(bookingTotal([short]), 110);
 });
 
-test("the supermarket stop is US$20 and never free, even with 3 transfers", () => {
+test("an old supermarket flag next to a lunch stop leaves only the lunch stop", () => {
   const arrival = trip(LIR, NOSARA, 190, { lunchStop: true, supermarketStop: true });
-  const one = [arrival];
-  assert.equal(bookingTotal(one), 190 + 45 + 20);
+  assert.equal(bookingTotal([arrival]), 190 + 45);
   const three = [arrival, trip(NOSARA, FORTUNA, 330), trip(FORTUNA, LIR, 220)];
   assert.equal(isLunchStopFree(three), true);
-  assert.equal(bookingTotal(three), 190 + 330 + 220 + 20);
+  assert.equal(bookingTotal(three), 190 + 330 + 220);
   assert.deepEqual(stopsBreakdown(three), {
     routes: 740,
     lunchStops: 1,
     lunchList: 45,
-    supermarketStops: 1,
-    supermarketList: 20,
     lunchDiscount: 45,
-    total: 760,
+    total: 740,
   });
-  // Not on a departure, and not on an inland arrival.
-  assert.equal(hasSupermarketStop(trip(NOSARA, LIR, 190, { supermarketStop: true })), false);
-  assert.equal(hasSupermarketStop(trip(LIR, FORTUNA, 220, { supermarketStop: true })), false);
 });
 
 test("a flag only counts when it is exactly true", () => {
   for (const value of ["true", 1, "yes", {}, null, undefined]) {
-    const t = trip(LIR, NOSARA, 190, { lunchStop: value, supermarketStop: value });
+    const t = trip(LIR, NOSARA, 190, { lunchStop: value });
     assert.equal(hasLunchStop(t), false);
-    assert.equal(hasSupermarketStop(t), false);
     assert.equal(bookingTotal([t]), 190);
   }
 });
 
 test("the server keeps only the stops the route sells", () => {
-  // Short arrival: the lunch stop is dropped, the supermarket stop stays.
+  // Short arrival: the lunch stop is dropped, and so is the retired supermarket stop.
   const short = withOfferedStops(trip(LIR, TAMARINDO, 110, { lunchStop: true, supermarketStop: true, notes: "x" }));
   assert.equal("lunchStop" in short, false);
-  assert.equal(short.supermarketStop, true);
+  assert.equal("supermarketStop" in short, false);
   assert.equal(short.notes, "x");
-  // Inland arrival: the other way round.
+  // Inland arrival: the lunch stop stays.
   const inland = withOfferedStops(trip(LIR, FORTUNA, 220, { lunchStop: true, supermarketStop: true }));
   assert.equal(inland.lunchStop, true);
   assert.equal("supermarketStop" in inland, false);
@@ -213,7 +198,7 @@ test("the per-trip amounts always add up to the booking total and to the receipt
     assert.equal(Math.round(perTrip * 100), Math.round(bookingTotal(trips) * 100));
     assert.equal(b.total, bookingTotal(trips));
     assert.equal(
-      Math.round((b.routes + b.lunchList + b.supermarketList - b.lunchDiscount) * 100),
+      Math.round((b.routes + b.lunchList - b.lunchDiscount) * 100),
       Math.round(b.total * 100),
     );
   }
@@ -224,8 +209,6 @@ test("the panel gets the instruction for the driver and, apart, what was charged
   assert.deepEqual(panelStopNotes(paid[0], paid), [
     "Parada para almorzar (aprox. 1.5 h)",
     "Interno: parada para almorzar cobrada, US$45",
-    "Parada larga en supermercado, hasta 1 h",
-    "Interno: parada en supermercado cobrada, US$20",
   ]);
   const free = [paid[0], trip(NOSARA, FORTUNA, 330), trip(FORTUNA, LIR, 220)];
   assert.deepEqual(panelStopNotes(free[0], free).slice(0, 2), [

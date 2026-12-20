@@ -14,7 +14,7 @@ import { getTier, isVehicleKey } from "@/lib/vehicles";
  * Paid stops (src/lib/lunchStop.ts) follow the same rule: the browser only
  * says which transfers carry one. A stop asked for on a route that does not
  * offer it is dropped here, and what the stops cost (US$45 per lunch stop,
- * free with 3 or more transfers; US$20 per supermarket stop) is added to the
+ * free with 3 or more transfers) is added to the
  * total from that file, never from the request.
  */
 export type RepriceResult =

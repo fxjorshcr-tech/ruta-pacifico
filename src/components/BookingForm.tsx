@@ -41,10 +41,8 @@ import { STOPS } from "@/i18n/stops";
 import { StopOption } from "@/components/TripStops";
 import {
   LUNCH_STOP,
-  SUPERMARKET_STOP,
   isLunchStopFree,
   isLunchStopOffered,
-  isSupermarketStopOffered,
   transfersUntilLunchStopFree,
   tripStopsCharge,
   type StopTrip,
@@ -118,18 +116,15 @@ export default function BookingForm({
   const [pickupAddr, setPickupAddr] = useState("");
   const [dropoffAddr, setDropoffAddr] = useState("");
   const [notes, setNotes] = useState("");
-  // Paid stops (src/lib/lunchStop.ts): each is offered only where the route
-  // sells it. The prices shown here are for display; the server works out
-  // what is charged.
+  // Paid stop (src/lib/lunchStop.ts): offered only where the route sells
+  // it. The price shown here is for display; the server works out what is
+  // charged.
   const [lunchStop, setLunchStop] = useState(false);
-  const [supermarketStop, setSupermarketStop] = useState(false);
   const lunchOffered = isLunchStopOffered(route.origen, route.destino);
-  const supermarketOffered = isSupermarketStopOffered(route.origen, route.destino);
   const stopPreview: StopTrip = {
     from: route.origen,
     to: route.destino,
     lunchStop: lunchOffered && lunchStop,
-    supermarketStop: supermarketOffered && supermarketStop,
   };
   // The trip as it would be with this transfer in it.
   const tripWithThis: StopTrip[] = [...(cartItems ?? []), stopPreview];
@@ -256,7 +251,6 @@ export default function BookingForm({
       isAirportPickup,
     };
     if (lunchOffered && lunchStop) tripItem.lunchStop = true;
-    if (supermarketOffered && supermarketStop) tripItem.supermarketStop = true;
 
     const updatedCart = addToCart(tripItem);
     onCartUpdate?.(updatedCart);
@@ -616,9 +610,9 @@ export default function BookingForm({
           <p className="mt-1 text-xs text-foreground/40">{t.notesHint}</p>
         </div>
 
-        {/* Paid stops, where this route sells them. Once the shuttle is in the
-            trip the same boxes live in the cart below, where they still work. */}
-        {!added && (lunchOffered || supermarketOffered) && (
+        {/* Paid stop, where this route sells it. Once the shuttle is in the
+            trip the same box lives in the cart below, where it still works. */}
+        {!added && lunchOffered && (
           <div className="mt-6">
             <div className="text-sm font-medium text-foreground/70">
               {s.title} <span className="text-foreground/40">{s.optional}</span>
@@ -633,15 +627,6 @@ export default function BookingForm({
                   checked={lunchStop}
                   onChange={setLunchStop}
                   note={lunchNote}
-                />
-              )}
-              {supermarketOffered && (
-                <StopOption
-                  name={s.supermarket.name}
-                  detail={s.supermarket.detail}
-                  price={SUPERMARKET_STOP.price}
-                  checked={supermarketStop}
-                  onChange={setSupermarketStop}
                 />
               )}
             </div>

@@ -27,17 +27,16 @@ export interface TripItem {
    */
   dayService?: "la-fortuna-driver" | "las-catalinas-day";
   /**
-   * Paid stops the customer added to this transfer (src/lib/lunchStop.ts).
+   * Paid stop the customer added to this transfer (src/lib/lunchStop.ts).
    * Only the choice lives here: `price` stays the route price, and what each
    * stop costs is worked out for the whole booking, on the server, from that
    * file. A flag on a route that does not offer the stop counts as not there.
    */
   lunchStop?: boolean;
-  supermarketStop?: boolean;
 }
 
-/** The paid stops a transfer can carry: the keys of the two flags above. */
-export type TripStop = "lunchStop" | "supermarketStop";
+/** The paid stops a transfer can carry: the key of the flag above. */
+export type TripStop = "lunchStop";
 
 /**
  * The duration as shown next to a trip: "~3 H" for a transfer (a drive time,

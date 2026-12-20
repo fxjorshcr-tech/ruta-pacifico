@@ -215,23 +215,19 @@ function section(title: string, body: string): string {
 /**
  * The paid stops of a leg (src/lib/lunchStop.ts), under how the pickup works:
  * what the stop is and, for a lunch stop that rode free because the booking
- * has 3 or more transfers, a green line saying so. The supermarket stop is
- * always a paid extra.
+ * has 3 or more transfers, a green line saying so.
  */
 function legStops(trip: TripItem, trips: TripItem[], locale: Locale): string {
   const s = STOPS[locale];
   return tripStopLines(trip, trips, locale)
-    .map((line) =>
-      line.stop === "lunchStop"
-        ? `
+    .map(
+      (line) => `
       <p style="margin:12px 0 0;font-size:13px;color:#444;">🍽️ ${s.legLunch}</p>${
         line.free
           ? `
       <p style="margin:4px 0 0;font-size:13px;font-weight:700;color:#15803d;">&#10003; ${s.lunch.freeLine}</p>`
           : ""
-      }`
-        : `
-      <p style="margin:12px 0 0;font-size:13px;color:#444;">🛒 ${s.legSupermarket}</p>`,
+      }`,
     )
     .join("");
 }

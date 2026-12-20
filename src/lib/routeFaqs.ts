@@ -164,8 +164,8 @@ export function buildRouteFaqs(
   // 4. Stops
   faqs.push({
     q: `Can we stop along the way from ${O} to ${D}?`,
-    // The quick stop always; the lunch and supermarket stops only where
-    // this route sells them (src/lib/lunchStop.ts).
+    // The quick stop always; the lunch stop only where this route sells it
+    // (src/lib/lunchStop.ts).
     a: routeStopsAnswer(route.origen, route.destino, "en"),
   });
 

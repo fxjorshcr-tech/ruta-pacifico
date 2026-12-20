@@ -1,5 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
-import { COURTESY_STOP_MINUTES, LUNCH_STOP, SUPERMARKET_STOP } from "@/lib/lunchStop";
+import { COURTESY_STOP_MINUTES, LUNCH_STOP } from "@/lib/lunchStop";
 
 /**
  * Copy for the Liberia Airport (LIR) hub page (/liberia-airport-shuttle):
@@ -15,7 +15,6 @@ import { COURTESY_STOP_MINUTES, LUNCH_STOP, SUPERMARKET_STOP } from "@/lib/lunch
 /** Stops on the way, every figure from src/lib/lunchStop.ts. */
 const QUICK_STOP = COURTESY_STOP_MINUTES;
 const LUNCH_PRICE = `US$${LUNCH_STOP.price}`;
-const MARKET_PRICE = `US$${SUPERMARKET_STOP.price}`;
 const FREE_FROM = LUNCH_STOP.freeFrom;
 
 export const LIBERIA_AIRPORT = defineCopy({
@@ -162,11 +161,11 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "Can we stop at a supermarket or an ATM on the way?",
-        a: `Yes. A quick stop of about ${QUICK_STOP} minutes at a supermarket, an ATM or a bathroom is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. If you need more time for a full grocery run, add the supermarket stop when you book: up to 1 hour for ${MARKET_PRICE}. On the longer drives (La Fortuna, Monteverde, Sámara, Nosara and beyond) you can also add a lunch stop for ${LUNCH_PRICE}, free when your booking has ${FREE_FROM} or more transfers.`,
+        a: `Yes. A quick stop of about ${QUICK_STOP} minutes at a supermarket, an ATM or a bathroom is part of the trip, and there is a supermarket a few minutes from the airport on the road to every beach. On the longer drives (La Fortuna, Monteverde, Sámara, Nosara and beyond) you can also add a lunch stop for ${LUNCH_PRICE}, free when your booking has ${FREE_FROM} or more transfers.`,
       },
       {
         q: "When should I leave for my flight home from LIR?",
-        a: "We set the pickup so you reach the terminal about three hours before an international flight. From Tamarindo that means leaving roughly four hours before departure. You can change the time with us on WhatsApp up to the day before.",
+        a: "We set the pickup so you reach the terminal about three hours before an international flight. From Tamarindo that means leaving roughly four hours before departure. You can change the time with us on WhatsApp at no charge up to 48 hours before the pickup.",
       },
       {
         q: "Do you also go from Liberia Airport to La Fortuna, Monteverde or San José?",
@@ -333,11 +332,11 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "¿Podemos parar en un supermercado o un cajero en el camino?",
-        a: `Sí. Una parada rápida de unos ${QUICK_STOP} minutos en un supermercado, un cajero o un baño es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. Si necesitas más tiempo para hacer la compra completa, agrega la parada en supermercado al reservar: hasta 1 hora por ${MARKET_PRICE}. En los trayectos largos (La Fortuna, Monteverde, Sámara, Nosara y más allá) también puedes agregar una parada para almorzar por ${LUNCH_PRICE}, gratis si tu reserva tiene ${FREE_FROM} traslados o más.`,
+        a: `Sí. Una parada rápida de unos ${QUICK_STOP} minutos en un supermercado, un cajero o un baño es parte del viaje, y hay un supermercado a pocos minutos del aeropuerto en la ruta a todas las playas. En los trayectos largos (La Fortuna, Monteverde, Sámara, Nosara y más allá) también puedes agregar una parada para almorzar por ${LUNCH_PRICE}, gratis si tu reserva tiene ${FREE_FROM} traslados o más.`,
       },
       {
         q: "¿A qué hora debo salir para mi vuelo de regreso desde LIR?",
-        a: "Programamos la recogida para que llegues a la terminal unas tres horas antes de un vuelo internacional. Desde Tamarindo eso significa salir más o menos cuatro horas antes de la salida del vuelo. Puedes cambiar la hora con nosotros por WhatsApp hasta el día anterior.",
+        a: "Programamos la recogida para que llegues a la terminal unas tres horas antes de un vuelo internacional. Desde Tamarindo eso significa salir más o menos cuatro horas antes de la salida del vuelo. Puedes cambiar la hora con nosotros por WhatsApp, sin costo, hasta 48 horas antes de la recogida.",
       },
       {
         q: "¿También van del Aeropuerto de Liberia a La Fortuna, Monteverde o San José?",

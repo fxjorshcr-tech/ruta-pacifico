@@ -10,13 +10,11 @@
  *    free on every transfer that has it. The meal is paid at the restaurant.
  *    Not offered on the short drives between Liberia Airport and the nearby
  *    Guanacaste beaches (LIR_SHORT_BEACHES), in either direction.
- *  - Supermarket stop: for whoever needs more time than the quick stop, up
- *    to 1 hour for a full grocery run, US$20,
- *    only on arrivals from Liberia Airport to a beach (LIR_SHORT_BEACHES and
- *    LIR_FAR_BEACHES). Never free: the 3-transfer rule is about lunch only.
  *
  * The quick stop of about 15 minutes (supermarket, ATM or restroom) is part
- * of every transfer and stays free.
+ * of every transfer and stays free. The longer paid supermarket stop (US$20,
+ * up to 1 hour, LIR to a beach) was taken off the site on 20-12-2026
+ * (owner's rule): a flag left in an old cart is dropped by withOfferedStops.
  *
  * Owner's rule, 12-12-2026. Cant Wait Travel applies the same one in
  * cwt-web/reservas-app/src/lib/lunch-stop-perk.ts: a change goes in both.
@@ -36,13 +34,6 @@ export const LUNCH_STOP = {
   minutes: 90,
 } as const;
 
-export const SUPERMARKET_STOP = {
-  /** USD per transfer, always: no rule makes it free. */
-  price: 20,
-  minMinutes: 45,
-  maxMinutes: 60,
-} as const;
-
 /** Minutes of the quick stop that is part of every transfer, at no charge. */
 export const COURTESY_STOP_MINUTES = 15;
 
@@ -53,7 +44,6 @@ export const COURTESY_STOP_MINUTES = 15;
  *
  * Between LIR and any of them, in either direction, the lunch stop is NOT
  * offered: the drive is too short for a 1.5-hour meal to make sense.
- * On the way from LIR to any of them, the supermarket stop IS offered.
  */
 export const LIR_SHORT_BEACHES: readonly string[] = [
   "JW Marriott Costa Elena (La Cruz)",
@@ -80,7 +70,7 @@ export const LIR_SHORT_BEACHES: readonly string[] = [
 /**
  * Beaches farther from Liberia Airport (Sámara, Nosara and the Nicoya
  * Peninsula), by their exact `routes` name. The lunch stop stays on these
- * drives, and the supermarket stop is offered on the way from LIR as well.
+ * drives.
  */
 export const LIR_FAR_BEACHES: readonly string[] = [
   "Samara / Playa Carrillo (Guanacaste)",
@@ -98,7 +88,6 @@ function norm(place: string): string {
 }
 
 const SHORT_BEACHES = new Set(LIR_SHORT_BEACHES.map(norm));
-const SUPERMARKET_BEACHES = new Set([...LIR_SHORT_BEACHES, ...LIR_FAR_BEACHES].map(norm));
 
 function isLir(place: string): boolean {
   return LIR.test(place || "");
@@ -111,14 +100,9 @@ export function isLunchStopOffered(from: string, to: string): boolean {
   return true;
 }
 
-/** Is the supermarket stop sold on the route `from` → `to`? Only LIR → a beach. */
-export function isSupermarketStopOffered(from: string, to: string): boolean {
-  return isLir(from) && SUPERMARKET_BEACHES.has(norm(to));
-}
-
 /** The part of a cart item the stops depend on. */
 export type StopTrip = Pick<TripItem, "from" | "to"> &
-  Partial<Pick<TripItem, "dayService" | "lunchStop" | "supermarketStop">>;
+  Partial<Pick<TripItem, "dayService" | "lunchStop">>;
 
 /** A private transfer, as opposed to a full-day service. */
 export function isTransfer(trip: Partial<Pick<TripItem, "dayService">>): boolean {
@@ -138,13 +122,6 @@ export function countTransfers(trips: readonly Partial<Pick<TripItem, "dayServic
  */
 export function hasLunchStop(trip: StopTrip): boolean {
   return trip.lunchStop === true && isTransfer(trip) && isLunchStopOffered(trip.from, trip.to);
-}
-
-/** Same for the supermarket stop. */
-export function hasSupermarketStop(trip: StopTrip): boolean {
-  return (
-    trip.supermarketStop === true && isTransfer(trip) && isSupermarketStopOffered(trip.from, trip.to)
-  );
 }
 
 /**
@@ -171,14 +148,9 @@ export function lunchStopChargeFor(trip: StopTrip, trips: readonly StopTrip[]): 
   return hasLunchStop(trip) && !isLunchStopFree(trips) ? LUNCH_STOP.price : 0;
 }
 
-/** USD this trip's supermarket stop adds to the booking. */
-export function supermarketStopChargeFor(trip: StopTrip): number {
-  return hasSupermarketStop(trip) ? SUPERMARKET_STOP.price : 0;
-}
-
-/** USD both stops of this trip add to the booking. */
+/** USD the stops of this trip add to the booking. */
 export function tripStopsCharge(trip: StopTrip, trips: readonly StopTrip[]): number {
-  return lunchStopChargeFor(trip, trips) + supermarketStopChargeFor(trip);
+  return lunchStopChargeFor(trip, trips);
 }
 
 /** USD every stop in the booking adds to it. */
@@ -206,11 +178,6 @@ export function bookingTotal(trips: readonly (StopTrip & Pick<TripItem, "price">
   return money(trips.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0) + stopsCharge(trips));
 }
 
-/** Supermarket stops selected in the booking, on the arrivals that offer them. */
-export function countSupermarketStops(trips: readonly StopTrip[]): number {
-  return trips.filter(hasSupermarketStop).length;
-}
-
 /** Lunch stops the booking gets at no charge: all of them from 3 transfers, none before. */
 export function freeLunchStops(trips: readonly StopTrip[]): number {
   return isLunchStopFree(trips) ? countLunchStops(trips) : 0;
@@ -224,7 +191,7 @@ export function lunchStopSavings(trips: readonly StopTrip[]): number {
 /**
  * The booking total, line by line, as the receipt prints it: every stop at
  * its list price, then one line for what the 3-transfer rule takes off.
- * `routes + lunchList + supermarketList - lunchDiscount` is always `total`,
+ * `routes + lunchList - lunchDiscount` is always `total`,
  * and `total` is always `bookingTotal(trips)`.
  */
 export interface StopsBreakdown {
@@ -233,9 +200,6 @@ export interface StopsBreakdown {
   /** Lunch stops in the booking, and what they cost at list price. */
   lunchStops: number;
   lunchList: number;
-  /** Supermarket stops in the booking, and what they cost. */
-  supermarketStops: number;
-  supermarketList: number;
   /** What the 3-transfer rule takes off: `lunchList` or 0. */
   lunchDiscount: number;
   /** What is charged. */
@@ -247,32 +211,28 @@ export function stopsBreakdown(
 ): StopsBreakdown {
   const routes = money(trips.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0));
   const lunchStops = countLunchStops(trips);
-  const supermarketStops = countSupermarketStops(trips);
   const lunchList = lunchStops * LUNCH_STOP.price;
-  const supermarketList = supermarketStops * SUPERMARKET_STOP.price;
   const lunchDiscount = lunchStopSavings(trips);
   return {
     routes,
     lunchStops,
     lunchList,
-    supermarketStops,
-    supermarketList,
     lunchDiscount,
-    total: money(routes + lunchList + supermarketList - lunchDiscount),
+    total: money(routes + lunchList - lunchDiscount),
   };
 }
 
 /**
  * The trip with only the stops we sell on it: a flag for a stop the route
- * does not offer is dropped. The server runs every booking through this
+ * does not offer is dropped, and so is the retired supermarket stop that an
+ * old cart may still carry. The server runs every booking through this
  * before pricing or saving it, whatever the browser sent.
  */
 export function withOfferedStops<T extends StopTrip>(trip: T): T {
-  const clean: StopTrip = { ...trip };
+  const clean: StopTrip & { supermarketStop?: unknown } = { ...trip };
   delete clean.lunchStop;
   delete clean.supermarketStop;
   if (hasLunchStop(trip)) clean.lunchStop = true;
-  if (hasSupermarketStop(trip)) clean.supermarketStop = true;
   return clean as T;
 }
 
@@ -293,10 +253,6 @@ export function panelStopNotes(trip: StopTrip, trips: readonly StopTrip[]): stri
         ? `Interno: parada para almorzar de cortesía por ${LUNCH_STOP.freeFrom} traslados o más en la reserva`
         : `Interno: parada para almorzar cobrada, US$${LUNCH_STOP.price}`,
     );
-  }
-  if (hasSupermarketStop(trip)) {
-    notes.push("Parada larga en supermercado, hasta 1 h");
-    notes.push(`Interno: parada en supermercado cobrada, US$${SUPERMARKET_STOP.price}`);
   }
   return notes;
 }

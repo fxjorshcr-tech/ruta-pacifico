@@ -5,12 +5,9 @@ import { STOPS, receiptAmount, receiptLinesFor, tripStopLines } from "@/i18n/sto
 import type { TripItem, TripStop } from "@/lib/booking";
 import {
   LUNCH_STOP,
-  SUPERMARKET_STOP,
   hasLunchStop,
-  hasSupermarketStop,
   isLunchStopFree,
   isLunchStopOffered,
-  isSupermarketStopOffered,
   isTransfer,
   transfersUntilLunchStopFree,
 } from "@/lib/lunchStop";
@@ -113,8 +110,7 @@ export default function TripStops({ trip, trips, onToggle, className = "" }: Pro
   }
 
   const lunchOffered = isLunchStopOffered(trip.from, trip.to);
-  const marketOffered = isSupermarketStopOffered(trip.from, trip.to);
-  if (!lunchOffered && !marketOffered) return null;
+  if (!lunchOffered) return null;
   // LunchStopNotice says the 3-transfer rule once for the whole booking, so
   // the options here carry no note of their own.
   const lunchFree = isLunchStopFree(trips);
@@ -129,15 +125,6 @@ export default function TripStops({ trip, trips, onToggle, className = "" }: Pro
           free={lunchFree}
           checked={hasLunchStop(trip)}
           onChange={(on) => onToggle("lunchStop", on)}
-        />
-      )}
-      {marketOffered && (
-        <StopOption
-          name={t.supermarket.name}
-          detail={t.supermarket.detail}
-          price={SUPERMARKET_STOP.price}
-          checked={hasSupermarketStop(trip)}
-          onChange={(on) => onToggle("supermarketStop", on)}
         />
       )}
     </div>
