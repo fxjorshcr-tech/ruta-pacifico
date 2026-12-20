@@ -303,10 +303,13 @@ export default function PowertranzHostedPayment({ bookingId, amount, onSuccess, 
         </div>
       )}
 
-      <div className="flex flex-col justify-between gap-3 border-t border-black/5 pt-3 text-[11px] text-foreground/50 sm:flex-row sm:items-center">
-        <span>🔒 {t.hostedNote}</span>
-        <PaymentBadges locale={locale} variant="checkout" className="shrink-0" />
-      </div>
+      {/* Not while the card step is unavailable: nobody is paying on this page then. */}
+      {stage.kind !== "unavailable" && (
+        <div className="flex flex-col justify-between gap-3 border-t border-black/5 pt-3 text-[11px] text-foreground/50 sm:flex-row sm:items-center">
+          <span>🔒 {t.hostedNote}</span>
+          <PaymentBadges locale={locale} variant="checkout" className="shrink-0" />
+        </div>
+      )}
     </div>
   );
 }
