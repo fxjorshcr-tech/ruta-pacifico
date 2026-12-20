@@ -27,6 +27,31 @@ documented in `.env.local.example`; the service-role key is required. The
 hosted page set carries the `PTZ/` prefix (`PTZ/RUTA`), or the gateway
 answers 757 "Hosted page not found".
 
+## En pausa desde el 20-12-2026
+
+El sitio no cobra tarjetas (regla del dueño, 20-12-2026). El BAC empezó a
+rechazar con el código 12 todos los cobros de Can't Wait Travel cuando su mes
+llegó a unos US$15,000 aprobados; Ruta no tuvo ese rechazo, pero pasó la
+misma cifra ese día y el dueño prefirió pausarla también. Mientras dure:
+
+- El interruptor es `CARD_PAYMENTS_PAUSED` en `src/lib/paymentMode.ts`. Para
+  volver a cobrar en la web se pone en `false` y se publica; nada más cambia.
+- El checkout usa el flujo de antes: «Confirm Booking», la reserva queda
+  pendiente en el panel, al cliente le llega «booking received» y al dueño
+  el correo «🌴☀️ New booking · RP-… — nombre», para que envíe el enlace de
+  Compra Click.
+- `/api/powertranz/start` no abre ningún cobro. Un enlace `?pay=` (los del
+  panel, los de un correo de tarjeta rechazada y el paso de pago de los días
+  completos) muestra «el pago con tarjeta no está disponible» y un botón que
+  pide el enlace por correo: `/api/powertranz/pay-later` avisa al dueño, una
+  vez por reserva.
+- Los enlaces de pago del panel para Ruta ya no cobran. Al cliente se le
+  envía el enlace de Compra Click y el pago se registra como dice «Compra
+  Click» en `cwt-web/reservas-app/CLAUDE.md`.
+
+La misma pausa está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`,
+«Pago con tarjeta en la web: en pausa»): reanudar una no reanuda la otra.
+
 # Tarifas: la base es de 1 a 5 pasajeros
 
 Al cotizar, la tarifa base es de 1 a 5 pasajeros, nunca "de 1 a 6" ni "hasta

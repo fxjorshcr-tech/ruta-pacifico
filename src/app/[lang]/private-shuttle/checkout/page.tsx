@@ -31,8 +31,11 @@ const HERO_URL =
   "https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/hero-ruta-pacifico.webp";
 
 // Card payments at checkout (BAC Credomatic via Powertranz). Off → the site
-// keeps the "confirm now, we email the payment link" flow untouched.
-const CARD_PAYMENTS_ENABLED = process.env.NEXT_PUBLIC_PAYMENT_PROVIDER === "powertranz";
+// keeps the "confirm now, we email the payment link" flow untouched. The
+// switch lives in src/lib/paymentMode.ts. A pay-by-link visit (?pay=) still
+// opens the card step: while payments are paused /api/powertranz/start
+// answers "not available" and the step offers the payment link by email.
+import { CARD_PAYMENTS_ENABLED } from "@/lib/paymentMode";
 
 interface CardStep {
   bookingId: string;

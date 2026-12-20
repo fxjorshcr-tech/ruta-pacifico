@@ -10,6 +10,7 @@ import {
 } from "@/lib/powertranz";
 import { loadRpBooking, isRpBookingPaid } from "@/lib/rpBookings";
 import { unpayableDayService } from "@/lib/dayServiceBooking";
+import { CARD_PAYMENTS_PAUSED } from "@/lib/paymentMode";
 
 /**
  * Step 1 of the Powertranz SPI + Hosted Payment Page flow: open a 3-D Secure
@@ -42,7 +43,11 @@ export async function POST(request: NextRequest) {
   if (!checkRateLimit(`ptz_start:${ip}`, 20, 60).success) {
     return NextResponse.json({ error: "Too many payment attempts. Try again in a minute." }, { status: 429 });
   }
-  if (!isPowertranzConfigured() || !isSupabaseAdminConfigured()) {
+  // Paused (src/lib/paymentMode.ts): no charge is attempted, whoever asks. A
+  // pay-by-link visit, a tab opened before the pause or an old retry link gets
+  // the same answer as a site without the gateway, and the card step offers
+  // the payment link by email (/api/powertranz/pay-later alerts the team).
+  if (CARD_PAYMENTS_PAUSED || !isPowertranzConfigured() || !isSupabaseAdminConfigured()) {
     return NextResponse.json({ error: "Card payments are not available right now.", code: "not_configured" }, { status: 503 });
   }
 
