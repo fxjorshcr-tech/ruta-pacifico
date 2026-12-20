@@ -23,6 +23,8 @@ import { costaRicaNow } from "@/lib/leadTime";
 export const CLOSED_DAY = {
   /** Travel dates closed for new bookings, in order. */
   DATES: [
+    "2026-12-22",
+    "2026-12-23",
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
@@ -36,9 +38,10 @@ export const CLOSED_DAY = {
    * The days of DATES that are closed on every route, Liberia Airport
    * included (owner, 08-12-2026: December 29 takes no more sales at all;
    * owner, 11-12-2026: December 26 neither; owner, 13-12-2026: December 24
-   * neither).
+   * neither; owner, 19-12-2026: December 22 to 26 take no more sales at
+   * all).
    */
-  FULL_DATES: ["2026-12-24", "2026-12-26", "2026-12-29"] as readonly string[],
+  FULL_DATES: ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-29"] as readonly string[],
 } as const;
 
 type Lang = Locale;
