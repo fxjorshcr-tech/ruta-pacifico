@@ -161,6 +161,26 @@ guía completa vive en el repositorio de Cant Wait Travel:
 `cwt-web/reservas-app/docs/ESTILO_MENSAJES_CIALDINI.md`; aplica igual aquí,
 con la voz de Ruta Pacífico.
 
+## El enlace de pago se menciona una sola vez
+
+Mientras el cliente negocia o pregunta, el enlace de pago y los datos para
+reservar se piden una sola vez, en la cotización. Las respuestas siguientes
+contestan solo lo que preguntó: no cierran con «envíeme sus datos y le
+preparo el enlace» ni empujan el pago en cada mensaje, porque nos hace ver
+intensos. Se vuelve a hablar del enlace cuando el cliente dice que quiere
+reservar. (Regla del dueño, 21-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## La víspera solo se reconfirma
+
+El mensaje o correo del día anterior, y el que lleva el nombre del
+conductor, reconfirma lo que está en el panel: fecha, hora, lugar y
+conductor. A esas alturas no pregunta por sillas de niño ni ofrece cambiar
+la recogida. (Regla del dueño, 21-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Blog quincenal y kit de redes
 
 Cada 15 días sale un artículo por marca (Ruta Pacífico y Can't Wait Travel
