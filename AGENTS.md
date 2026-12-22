@@ -397,9 +397,10 @@ las dos empresas. Cuando una cifra se supera, se actualiza aquí y se le dice.
 - Mes con más trabajo, por fecha de servicio: diciembre de 2026, con 216
   servicios y US$48,136 en el panel al 21-12-2026 (noviembre: 127 servicios,
   US$26,614). La cifra de diciembre sube hasta que cierre el mes.
-- Mes con más ventas, por fecha de cobro: noviembre de 2026, más de
-  US$54,000 (dato del dueño; unos US$1,811 por día). Diciembre llevaba
-  US$40,207 al 21-12-2026.
+- Mes con más ventas, por fecha de cobro: noviembre de 2026, US$52,629.75,
+  que es el «Facturado en el mes» del panel (Compra Click US$36,701.25, web
+  US$13,690.00 y agencias US$2,238.50). Diciembre llevaba US$40,207 al
+  21-12-2026.
 - Día con más ventas: lunes 21-12-2026, US$6,548 en 9 reservas.
 
 Las ventas se cuentan como las ventas del día: tarjeta en la web, Compra
