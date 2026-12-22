@@ -388,3 +388,21 @@ autorización, su enlace de la web se marca pagado para que no se cobre dos
 veces y el correo de confirmación se deja listo en el panel para que el
 dueño lo envíe. El detalle está en `cwt-web/reservas-app/CLAUDE.md`; un
 cambio va en los dos. (Regla del dueño, 18-12-2026.)
+
+# Récords para superar
+
+El dueño quiere tenerlos presentes para irlos superando (21-12-2026). Suman
+las dos empresas. Cuando una cifra se supera, se actualiza aquí y se le dice.
+
+- Mes con más trabajo, por fecha de servicio: diciembre de 2026, con 216
+  servicios y US$48,136 en el panel al 21-12-2026 (noviembre: 127 servicios,
+  US$26,614). La cifra de diciembre sube hasta que cierre el mes.
+- Mes con más ventas, por fecha de cobro: noviembre de 2026, más de
+  US$54,000 (dato del dueño; unos US$1,811 por día). Diciembre llevaba
+  US$40,207 al 21-12-2026.
+- Día con más ventas: lunes 21-12-2026, US$6,548 en 9 reservas.
+
+Las ventas se cuentan como las ventas del día: tarjeta en la web, Compra
+Click, efectivo, SINPE, transferencia y agencias.
+La misma lista está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
