@@ -172,6 +172,15 @@ reservar. (Regla del dueño, 21-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## El correo sigue el mismo hilo
+
+Un seguimiento, o cualquier correo para un cliente que ya nos escribió, va
+en su mismo hilo: en el panel se prepara sobre la fila de su último correo
+recibido y nunca como correo nuevo, que abre otro hilo y confunde al
+cliente. El correo nuevo queda solo para quien nunca nos ha escrito por
+correo. El detalle está en `cwt-web/reservas-app/CLAUDE.md` («Correo: modo
+manual»). (Regla del dueño, 22-12-2026.)
+
 ## La víspera solo se reconfirma
 
 El mensaje o correo del día anterior, y el que lleva el nombre del
