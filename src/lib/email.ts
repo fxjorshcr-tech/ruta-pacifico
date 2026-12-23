@@ -77,6 +77,8 @@ export interface SendEmailInput {
   attachments?: EmailAttachment[];
   /** Resend delayed delivery: natural language ("in 20 min") or an ISO timestamp. */
   scheduledAt?: string;
+  /** Extra mail headers, e.g. the `References` of a booking (src/lib/bookingThread.ts). */
+  headers?: Record<string, string>;
 }
 
 export interface SendEmailResult {
@@ -149,6 +151,7 @@ export async function sendEmail(input: SendEmailInput): Promise<SendEmailResult>
   if (input.bcc) payload.bcc = Array.isArray(input.bcc) ? input.bcc : [input.bcc];
   if (input.attachments?.length) payload.attachments = input.attachments;
   if (input.scheduledAt) payload.scheduled_at = input.scheduledAt;
+  if (input.headers && Object.keys(input.headers).length) payload.headers = input.headers;
 
   const replyTo = input.replyTo ?? process.env.EMAIL_REPLY_TO;
   if (replyTo) payload.reply_to = replyTo;

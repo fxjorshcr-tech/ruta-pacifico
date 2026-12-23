@@ -184,6 +184,17 @@ no tiene ningún hilo con nosotros. El detalle está en
 `cwt-web/reservas-app/CLAUDE.md` («Correo: modo manual»). (Regla del dueño,
 22-12-2026.)
 
+El enlace de pago de una reserva hecha en la web sale del correo de la
+reserva, nunca como correo nuevo. Los dos correos de la reserva (el del
+cliente y la copia interna) llevan en `References` la referencia de
+`src/lib/bookingThread.ts`, `<booking.CÓDIGO@rutapacifico.com>`. El correo
+con el enlace se prepara en el panel con `in_reply_to` igual a esa
+referencia y el asunto «Re: » más el del correo de la reserva («Booking
+CÓDIGO received — payment pending (link on its way)» o «Reserva CÓDIGO
+recibida: pago pendiente (el enlace va en camino)»). Si el cliente ya
+respondió ese correo, se responde sobre su fila. (Regla del dueño,
+22-12-2026.)
+
 ## La víspera solo se reconfirma
 
 El mensaje o correo del día anterior, y el que lleva el nombre del

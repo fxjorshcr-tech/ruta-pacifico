@@ -11,6 +11,7 @@ import {
 } from "@/lib/email";
 import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { BOOKING_EMAIL } from "@/i18n/emails";
+import { bookingThreadHeaders } from "@/lib/bookingThread";
 import { STOPS, receiptAmount, receiptLinesFor, tripStopLines, tripStopText } from "@/i18n/stops";
 import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
 import {
@@ -536,6 +537,9 @@ export async function sendBookingEmails(
   const logo = logoSrc(inlineLogo);
   const attachments = inlineLogo ? [inlineLogo] : undefined;
   const t = BOOKING_EMAIL[locale];
+  // Both copies carry the booking's reference, so the payment link sent later
+  // from the panel lands in this same conversation (src/lib/bookingThread.ts).
+  const headers = bookingThreadHeaders(b.confirmationCode);
 
   const [customer, admin] = await Promise.all([
     hasCustomerEmail
@@ -545,6 +549,7 @@ export async function sendBookingEmails(
           html: customerEmailHtml(b, { logo, locale }),
           replyTo: adminRecipients[0],
           attachments,
+          headers,
         })
       : Promise.resolve({ ok: false, error: "No customer email on the booking" }),
     opts.skipAdmin
@@ -563,6 +568,7 @@ export async function sendBookingEmails(
           html: adminEmailHtml(b, logo, locale),
           replyTo: b.email,
           attachments,
+          headers,
         })
       : Promise.resolve({ ok: false, error: "EMAIL_NOTIFICATIONS_TO not configured" }),
   ]);
