@@ -101,6 +101,22 @@ enlace de pago. (Regla del dueño, 13-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Tramos cortos: no se cotizan
+
+No se cotiza ni se vende un traslado corto dentro de una misma zona: de un
+hotel a otro en La Fortuna, del hotel a unas aguas termales o a un
+restaurante. No sacamos una buseta para un tramo corto. Si viene dentro de
+un itinerario, se cotizan los demás traslados y al cliente se le dice que
+ese tramo no lo operamos (lo usual es un taxi desde el hotel). Si quiere la
+van ese día, se ofrece el día completo (`src/lib/dayServices.ts`).
+
+Un tramo que no está en la tabla `routes` nunca se cotiza con un precio
+propuesto por el asistente: se le pregunta al dueño antes de escribirle al
+cliente y antes de dejar el correo en el panel. (Regla del dueño,
+23-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Playa Hermosa de Jacó: la tarifa de Jacó más US$30
 
 «Playa Hermosa (near Jaco)» es un punto propio de la tabla `routes`, aparte
