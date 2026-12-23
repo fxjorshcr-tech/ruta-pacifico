@@ -220,6 +220,17 @@ la recogida. (Regla del dueño, 21-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## No se ofrecen documentos
+
+Al cotizar o responder no se ofrece enviar copia de la licencia del ICT, del
+seguro ni de ningún otro documento, aunque el cliente pida «prueba»: al
+cliente no le importa y alarga el correo. (Regla del dueño, 23-12-2026, tras
+una cotización que ofrecía enviar copia de la licencia y del seguro.)
+Interpretación del asistente, no dicha por el dueño: sí se puede decir en una
+línea que tenemos licencia del ICT y seguro.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Blog quincenal y kit de redes
 
 Cada 15 días sale un artículo por marca (Ruta Pacífico y Can't Wait Travel
