@@ -70,6 +70,9 @@ export const DAY_OFFER_EMAIL = defineCopy({
     },
     terms:
       "Days are booked by noon (Costa Rica time) of the day before. Final price per vehicle, taxes included; meals and entrance fees are not.",
+    /** Shown while the site is not charging cards (src/lib/paymentMode.ts): the booking comes in and the payment link is sent by hand. */
+    payByLink:
+      "Choose your day on our site and we email you the secure payment link. If you prefer, message me on WhatsApp and I book it for you.",
     whatsapp: `Questions, or a group of ${GROUP} or more? Write me on WhatsApp:`,
     whatsappText: (code: string) => `Hi Jorge! I have a question about a day with the van. My booking is ${code}.`,
     signOff: "Jorge, Ruta Pacifico",
@@ -122,6 +125,8 @@ export const DAY_OFFER_EMAIL = defineCopy({
     },
     terms:
       "Los días se reservan antes del mediodía (hora de Costa Rica) del día anterior. Precio final por vehículo, con impuestos incluidos; comidas y entradas aparte.",
+    payByLink:
+      "Elige tu día en nuestro sitio y te enviamos por correo el enlace de pago seguro. Si prefieres, escríbeme por WhatsApp y lo reservo por ti.",
     whatsapp: `¿Dudas, o son ${GROUP} personas o más? Escríbeme por WhatsApp:`,
     whatsappText: (code: string) => `¡Hola, Jorge! Tengo una consulta sobre un día con la van. Mi reserva es ${code}.`,
     signOff: "Jorge, Ruta Pacifico",

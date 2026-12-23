@@ -2,6 +2,7 @@ import { sendEmail, escapeHtml, EMAIL_FONT_STACK, EMAIL_FONT_LINK } from "@/lib/
 import { HTML_LANG, localeUrl, type Locale } from "@/lib/i18n";
 import { RESERVATIONS_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_RAW } from "@/lib/contact";
 import type { BookingEmailInput } from "@/lib/bookingEmails";
+import { CARD_PAYMENTS_ENABLED } from "@/lib/paymentMode";
 import { customerLocale } from "@/lib/bookingEmails";
 import { DAY_SERVICES, DAY_SERVICE_PHOTOS, dayOffersFor, type DayOffer } from "@/lib/dayServices";
 import { DAY_OFFER_EMAIL } from "@/i18n/dayOfferEmail";
@@ -86,6 +87,7 @@ function cardHtml(card: Card): string {
 export function renderDayOfferEmail(
   b: BookingEmailInput,
   offers: DayOffer[],
+  cardPayments: boolean = CARD_PAYMENTS_ENABLED,
 ): { subject: string; html: string; text: string; locale: Locale } {
   const locale = customerLocale(b);
   const t: Copy = DAY_OFFER_EMAIL[locale];
@@ -111,6 +113,7 @@ export function renderDayOfferEmail(
       <p style="margin:0;color:#444;">${escapeHtml(t.intro[kind])}</p>
     </td></tr>
     ${cards.map(cardHtml).join("")}
+    ${cardPayments ? "" : `<tr><td style="padding:0 28px 12px;font-size:14px;color:#1a1a1a;line-height:1.6;">${escapeHtml(t.payByLink)}</td></tr>`}
     <tr><td style="padding:0 28px 18px;font-size:13px;color:#777;line-height:1.6;">${escapeHtml(t.terms)}</td></tr>
     <tr><td style="padding:0 28px 28px;font-size:15px;color:#444;line-height:1.6;">
       <p style="margin:0;">${escapeHtml(t.whatsapp)} <a href="${wa}" style="color:${ORANGE};font-weight:700;text-decoration:none;white-space:nowrap;">${WHATSAPP_DISPLAY}</a></p>
@@ -128,6 +131,7 @@ export function renderDayOfferEmail(
     t.intro[kind],
     "",
     ...cards.flatMap((c) => [c.title, c.line, ...c.bullets.map((x) => `- ${x}`), `${c.button}: ${c.url}`, ""]),
+    ...(cardPayments ? [] : [t.payByLink, ""]),
     t.terms,
     "",
     `${t.whatsapp} ${WHATSAPP_DISPLAY} (${wa})`,

@@ -45,6 +45,9 @@ export const RETURN_OFFER_EMAIL = defineCopy({
       "Flight tracking on airport pickups.",
     ],
     terms: "Final price per vehicle, 13% VAT included. You choose the date and time when you book.",
+    /** Shown while the site is not charging cards (src/lib/paymentMode.ts): the booking comes in and the payment link is sent by hand. */
+    payByLink:
+      "Book it on our site and we email you the secure payment link. If you prefer, message me on WhatsApp and I book it for you.",
     other: "Going somewhere else next? Tell me where and I send you the price:",
     whatsappText: (code: string) => `Hi Jorge! I have booking ${code} and I need another shuttle.`,
     signOff: "Jorge, Ruta Pacifico",
@@ -86,6 +89,8 @@ export const RETURN_OFFER_EMAIL = defineCopy({
       "Seguimiento de vuelo en las recogidas de aeropuerto.",
     ],
     terms: "Precio final por vehículo, con el 13% de IVA incluido. La fecha y la hora las eliges al reservar.",
+    payByLink:
+      "Resérvalo en nuestro sitio y te enviamos por correo el enlace de pago seguro. Si prefieres, escríbeme por WhatsApp y lo reservo por ti.",
     other: "¿Después vas a otro lugar? Dime a dónde y te envío el precio:",
     whatsappText: (code: string) => `¡Hola, Jorge! Tengo la reserva ${code} y necesito otro shuttle.`,
     signOff: "Jorge, Ruta Pacifico",

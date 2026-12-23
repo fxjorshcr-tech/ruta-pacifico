@@ -6,6 +6,7 @@ import type { BookingEmailInput } from "@/lib/bookingEmails";
 import { customerLocale } from "@/lib/bookingEmails";
 import { getRoutes, type Route } from "@/lib/routes";
 import { routeUrl, travelTime } from "@/lib/pricing";
+import { CARD_PAYMENTS_ENABLED } from "@/lib/paymentMode";
 import { getTier, isVehicleKey, tierForPax } from "@/lib/vehicles";
 import { zoneLabel } from "@/lib/panelRegistry";
 import { returnOfferApplies } from "@/lib/followUps";
@@ -86,6 +87,7 @@ function shortDate(iso: string, locale: Locale): string {
 export function renderReturnOfferEmail(
   b: BookingEmailInput,
   offer: ReturnOffer,
+  cardPayments: boolean = CARD_PAYMENTS_ENABLED,
 ): { subject: string; html: string; text: string; url: string; locale: Locale } {
   const locale = customerLocale(b);
   const t: Copy = RETURN_OFFER_EMAIL[locale];
@@ -128,6 +130,7 @@ export function renderReturnOfferEmail(
             ${t.perks.map((p) => `<li style="margin:0 0 6px;">${escapeHtml(p)}</li>`).join("")}
           </ul>
           <a href="${escapeHtml(url)}" style="display:inline-block;margin-top:10px;background:${ORANGE};color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:999px;">${escapeHtml(t.button[kind])}</a>
+          ${cardPayments ? "" : `<div style="margin-top:10px;font-size:13px;color:#444;line-height:1.5;">${escapeHtml(t.payByLink)}</div>`}
         </td></tr>
       </table>
     </td></tr>
@@ -152,6 +155,7 @@ export function renderReturnOfferEmail(
     ...(driveLine ? [driveLine] : []),
     ...t.perks.map((p) => `- ${p}`),
     `${t.button[kind]}: ${url}`,
+    ...(cardPayments ? [] : [t.payByLink]),
     "",
     t.terms,
     "",
