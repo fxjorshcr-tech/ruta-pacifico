@@ -174,12 +174,15 @@ un cambio va en los dos.
 
 ## El correo sigue el mismo hilo
 
-Un seguimiento, o cualquier correo para un cliente que ya nos escribió, va
-en su mismo hilo: en el panel se prepara sobre la fila de su último correo
-recibido y nunca como correo nuevo, que abre otro hilo y confunde al
-cliente. El correo nuevo queda solo para quien nunca nos ha escrito por
-correo. El detalle está en `cwt-web/reservas-app/CLAUDE.md` («Correo: modo
-manual»). (Regla del dueño, 22-12-2026.)
+Un seguimiento, o cualquier correo para un cliente que ya nos escribió o al
+que ya le escribimos, va en su mismo hilo y nunca como correo nuevo, que
+abre otra conversación y confunde al cliente. En el panel: si el último
+correo del hilo fue del cliente, se responde sobre su fila; si fue nuestro,
+el seguimiento se enlaza a ese correo (`in_reply_to`) y el panel lo envía
+dentro del hilo, con el mismo asunto. El correo nuevo queda solo para quien
+no tiene ningún hilo con nosotros. El detalle está en
+`cwt-web/reservas-app/CLAUDE.md` («Correo: modo manual»). (Regla del dueño,
+22-12-2026.)
 
 ## La víspera solo se reconfirma
 
