@@ -439,6 +439,38 @@ veces y el correo de confirmación se deja listo en el panel para que el
 dueño lo envíe. El detalle está en `cwt-web/reservas-app/CLAUDE.md`; un
 cambio va en los dos. (Regla del dueño, 18-12-2026.)
 
+# Reembolsos: siempre se registran
+
+Todo reembolso a un cliente, total o parcial, se anota en la tabla
+`booking_refunds` el mismo día en que se hace o se pide (regla del dueño,
+23-12-2026, después de casi reclamarle al banco rebajas que eran reembolsos
+nuestros):
+
+- Qué se anota: marca, código de reserva, cliente, fecha, lo devuelto
+  (`amount_usd`), lo retenido (`retained_usd`), el canal (`channel`:
+  powertranz, compra_click, wetravel, sinpe, transferencia, efectivo u otro),
+  el afiliado del BAC y el pago original (autorización o recibo). La reserva
+  lleva además su nota de una línea en el panel.
+- Cómo lo rebaja el banco: un reembolso de la pasarela web sale de una
+  liquidación del mismo afiliado, unos dos días después y menos el 2,5 % de
+  comisión (US$156.60 devueltos se ven como US$152.67 menos). Uno de Compra
+  Click puede llegar como débito aparte, «PC07 COBRO DEVOL ****» y los
+  últimos cuatro dígitos de la tarjeta.
+- Al revisar un estado de cuenta se llenan `bank_date`, `bank_amount_usd` y
+  `bank_reference` (el número de liquidación o la referencia del débito) del
+  reembolso que corresponde.
+- Antes de decir que al banco le falta dinero, se cruza cada diferencia con
+  esta tabla. Solo lo que no calza con ningún reembolso se le pregunta al
+  dueño, y él decide si se reclama.
+
+Afiliados del BAC: 70611848 es la web de Can't Wait Travel, 70614359 la web
+de Ruta Pacífico y 70569434 Compra Click. Las liquidaciones de la web llegan
+a los dos días y las de Compra Click al día siguiente; lo cobrado después de
+las 9 p. m. pasa a la liquidación siguiente. La mensualidad de comercio
+electrónico es de US$56.50 por afiliado web.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Récords para superar
 
 El dueño quiere tenerlos presentes para irlos superando (21-12-2026). Suman
