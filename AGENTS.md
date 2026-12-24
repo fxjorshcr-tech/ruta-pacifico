@@ -154,6 +154,27 @@ precios anteriores quedaron en la tabla `routes_backup_20261216_entre_zonas`.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Guanacaste ↔ Pacífico central y sur: tarifas del 24-12-2026
+
+Las rutas entre Guanacaste (LIR, la zona Coco, la zona Tamarindo, Nosara,
+Sámara, Punta Islita, Rincón de la Vieja y Río Celeste) y Manuel Antonio,
+Jacó, Herradura, Punta Leona, Playa Hermosa de Jacó, Esterillos, Dominical,
+Uvita y Ojochal subieron el 24-12-2026, el mismo monto en los tres tamaños
+de grupo: US$40 en Manuel Antonio y el bloque de Jacó (US$20 desde LIR),
+US$30 en Dominical, Uvita y Ojochal, US$20 en Esterillos y US$30 hacia Río
+Celeste. LIR ↔ Dominical subió US$90 y LIR ↔ Esterillos US$60, porque valían
+menos que rutas más cortas. Ejemplo: Tamarindo ↔ Manuel Antonio vale US$449
+de 1 a 5 pasajeros; LIR ↔ Jacó, US$349; Tamarindo ↔ Uvita, US$499.
+
+Ese día Bijagua (Origins Lodge) quedó conectada con Manuel Antonio, Jacó,
+Playa Hermosa de Jacó, Monteverde, San José centro, Alajuela, Playa Panamá
+y Rincón de la Vieja, y JW Marriott Costa Elena ↔ SJO, San José centro y
+Alajuela pasó a US$399 / 449 / 499. Los precios anteriores quedaron en la
+tabla `routes_backup_20261224_guanacaste_pacifico`. (Regla del dueño,
+24-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## JW Marriott Guanacaste (Hacienda Pinilla)
 
 El punto que en la tabla `routes` se llamaba «JW Marriott (Guanacaste)» se
