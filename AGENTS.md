@@ -232,6 +232,17 @@ recibida: pago pendiente (el enlace va en camino)»). Si el cliente ya
 respondió ese correo, se responde sobre su fila. (Regla del dueño,
 22-12-2026.)
 
+El panel cita debajo el correo de la reserva (la copia interna que llegó al
+buzón, sin la franja de arriba) y la tarjeta lo muestra antes de enviar. Si
+esa copia todavía no está en el panel, la tarjeta dice «Falta el correo de
+la reserva» y no deja enviar: se toca «Revisar correo». Sin el correo
+citado, el dueño lo ve como un correo nuevo. Antes de decirle que un correo
+sale en el hilo, se revisa el buzón y se comprueba que esa copia está; si no
+se pudo comprobar, se le dice. Las reservas anteriores al 23-12-2026 no
+llevan la referencia: para esas se le da el texto y él responde sobre el
+correo de la reserva. El detalle está en `cwt-web/reservas-app/CLAUDE.md`
+(«Correo: modo manual»). (25-12-2026.)
+
 ## La víspera solo se reconfirma
 
 El mensaje o correo del día anterior, y el que lleva el nombre del
