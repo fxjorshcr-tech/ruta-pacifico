@@ -284,7 +284,7 @@ test("the panel gets the seats for the driver and, apart, what was charged", () 
   assert.equal(panelChildSeatList({ infant: 2, seat: 2, booster: 1 }), "2 nidos, 2 sillas, 1 booster");
   assert.deepEqual(panelChildSeatNotes(withSeats), [
     "Sillas: 1 nido, 1 silla, 2 boosters",
-    "Interno: sillas cobradas, US$34 (pagar al proveedor)",
+    "Interno: sillas cobradas, US$34 · al proveedor US$20",
   ]);
   // The instruction carries no money, so it reaches the provider's sheet.
   for (const note of panelChildSeatNotes(withSeats).filter((n) => !n.startsWith("Interno:"))) {
@@ -300,7 +300,7 @@ test("the panel gets the seats for the driver and, apart, what was charged", () 
   const both = trip(LIR, FORTUNA, 219, { lunchStop: true, children: 1, childSeats: { booster: 1 } });
   assert.equal(
     ["Vuelo UA 1234", ...panelStopNotes(both, [both]), ...panelChildSeatNotes(both)].join(" · "),
-    "Vuelo UA 1234 · Parada para almorzar (aprox. 1.5 h) · Interno: parada para almorzar cobrada, US$45 · Sillas: 1 booster · Interno: sillas cobradas, US$7 (pagar al proveedor)",
+    "Vuelo UA 1234 · Parada para almorzar (aprox. 1.5 h) · Interno: parada para almorzar cobrada, US$45 · Sillas: 1 booster · Interno: sillas cobradas, US$7 · al proveedor US$5",
   );
 });
 
@@ -309,17 +309,20 @@ test("the panel columns carry the request and what was charged on the leg", () =
   assert.deepEqual(panelChildSeatColumns(withSeats), {
     child_seats: { infant: 0, seat: 1, booster: 2 },
     child_seats_usd: 24,
+    // The provider is paid US$5 per seat, whatever the kind: 3 seats.
+    child_seats_cost_usd: 15,
   });
   // `price_usd` of the row (tripAmount) already includes it.
   assert.equal(tripAmount(withSeats, [withSeats]) - 219, panelChildSeatColumns(withSeats).child_seats_usd);
   // No seats requested, or no children: null and 0.
   for (const t of [trip(LIR, FORTUNA, 219, { children: 2 }), trip(LIR, FORTUNA, 219), trip(LIR, FORTUNA, 219, { childSeats: { seat: 1 } })]) {
-    assert.deepEqual(panelChildSeatColumns(t), { child_seats: null, child_seats_usd: 0 });
+    assert.deepEqual(panelChildSeatColumns(t), { child_seats: null, child_seats_usd: 0, child_seats_cost_usd: 0 });
   }
   // A day service writes them too, and a forged request is cleaned first.
   assert.deepEqual(panelChildSeatColumns(day(250, { children: 1, childSeats: { infant: 4 } })), {
     child_seats: { infant: 1, seat: 0, booster: 0 },
     child_seats_usd: 10,
+    child_seats_cost_usd: 5,
   });
 });
 
@@ -330,7 +333,7 @@ test("the owner reads the charged seats on every notice, per leg", () => {
       leg: 1,
       charged: true,
       amount: 24,
-      text: "🪑 Sillas cobradas: 1 silla, 2 boosters · US$24. Hay que pagárselas al proveedor.",
+      text: "🪑 Sillas cobradas: 1 silla, 2 boosters · US$24. Al proveedor se le pagan US$15 (US$5 por silla).",
     },
   ]);
   // Children and no seats requested.
@@ -346,7 +349,7 @@ test("the owner reads the charged seats on every notice, per leg", () => {
     trip(TAMARINDO, LIR, 109, { children: 2 }),
   ];
   assert.deepEqual(ownerChildSeatLines(legs).map((l) => l.text), [
-    "Tramo 1: 🪑 Sillas cobradas: 1 nido, 1 silla · US$20. Hay que pagárselas al proveedor.",
+    "Tramo 1: 🪑 Sillas cobradas: 1 nido, 1 silla · US$20. Al proveedor se le pagan US$10 (US$5 por silla).",
     "Tramo 3: Niños sin sillas pedidas: traen las suyas.",
   ]);
   assert.equal(
@@ -355,7 +358,7 @@ test("the owner reads the charged seats on every notice, per leg", () => {
   );
   // A payment that did not go through: requested, not charged.
   assert.deepEqual(ownerChildSeatLines(one, { unpaid: true }).map((l) => l.text), [
-    "🪑 Sillas pedidas: 1 silla, 2 boosters · US$24, dentro del total. Al cobrar, hay que pagárselas al proveedor.",
+    "🪑 Sillas pedidas: 1 silla, 2 boosters · US$24, dentro del total. Al cobrar, al proveedor se le pagan US$15 (US$5 por silla).",
   ]);
 });
 

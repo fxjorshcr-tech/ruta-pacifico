@@ -113,9 +113,10 @@ export async function registerBookingInPanel(
       // of a booking add up to the amount charged.
       price_usd: tripAmount(trip, b.trips),
       // The child seats on their own: `child_seats` is the request
-      // ({ infant, seat, booster }, null when none) and `child_seats_usd`
-      // what the customer was charged for it on this leg (0 when none), which
-      // is what is owed to the provider. Already inside `price_usd`.
+      // ({ infant, seat, booster }, null when none), `child_seats_usd` what
+      // the customer was charged for it on this leg (already inside
+      // `price_usd`) and `child_seats_cost_usd` what the provider is paid for
+      // it (US$5 per seat), on top of the net rate. Both 0 when none.
       ...panelChildSeatColumns(trip),
       payment_method: "link",
       apply_bank_fee: true,
@@ -130,7 +131,7 @@ export async function registerBookingInPanel(
       .from("admin_bookings")
       .upsert(rows, { onConflict: "external_ref", ignoreDuplicates: true });
     if (!error) return;
-    // The two seat columns are newer than the rest of the table. If this
+    // The three seat columns are newer than the rest of the table. If this
     // code ever runs against a table that does not have them yet, the
     // booking still has to reach the panel: it is registered without them
     // (the notes and `price_usd` carry the seats all the same) and the log
@@ -144,6 +145,7 @@ export async function registerBookingInPanel(
       const rest: Partial<typeof row> = { ...row };
       delete rest.child_seats;
       delete rest.child_seats_usd;
+      delete rest.child_seats_cost_usd;
       return rest;
     });
     const retry = await client

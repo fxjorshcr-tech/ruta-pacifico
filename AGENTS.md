@@ -379,25 +379,30 @@ extra opcional que el cliente escoge al reservar:
 - Ningún texto del sitio, del blog, de las preguntas frecuentes ni de un
   mensaje dice que las sillas son gratis o que van incluidas. Al cotizar por
   WhatsApp o correo a una familia con niños, se ofrecen con su precio.
-- Las sillas son del proveedor que opera el tramo: lo cobrado por ellas se
-  le paga a él, aparte de su neto.
+- Las sillas son del proveedor que opera el tramo: se le pagan US$5 por
+  silla y por traslado, sea nido, silla o booster, aparte de su neto. Ese
+  monto es interno: ningún texto para el cliente lo menciona.
+  Interpretación del asistente, no dicha por el dueño: si el tramo lo opera
+  nuestro chofer, no se le paga a nadie por las sillas.
+- Las reservas hechas antes del 25-12-2026 conservan sus sillas sin costo.
+- Edades de guía: nido hasta unos 12 meses, silla de 1 a 4 años, booster de
+  4 a 11. No obligan: el cliente escoge la silla.
 
 Precios y aritmética viven solo en `src/lib/childSeats.ts`; los textos, en
 `src/i18n/childSeats.ts`. El navegador solo dice cuántas de cada tipo: el
 servidor (`repriceTrips` y `/api/bookings`) limpia el pedido y suma el
 cargo. En el panel, cada tramo lleva en las notas «Sillas: 1 silla, 2
-boosters» y «Interno: sillas cobradas, US$24 (pagar al proveedor)», y en las
-columnas `child_seats` y `child_seats_usd` de `admin_bookings`; `price_usd`
-ya incluye el cargo. Un tramo con niños y sin sillas dice «Niños sin sillas
-pedidas: traen las suyas». La copia interna de cada reserva lo avisa arriba,
-en español: «🪑 Sillas pedidas…» mientras no se haya cobrado y «🪑 Sillas
-cobradas… Hay que pagárselas al proveedor» cuando ya se pagó.
+boosters» y «Interno: sillas cobradas, US$24 · al proveedor US$15», y tres
+columnas de `admin_bookings`: `child_seats` (el pedido), `child_seats_usd`
+(lo cobrado al cliente, que ya va dentro de `price_usd`) y
+`child_seats_cost_usd` (lo que se le paga al proveedor, que se suma a su
+neto). Un tramo con niños y sin sillas dice «Niños sin sillas pedidas: traen
+las suyas». La copia interna de cada reserva lo avisa arriba, en español:
+«🪑 Sillas pedidas…» mientras no se haya cobrado y «🪑 Sillas cobradas… Al
+proveedor se le pagan US$15 (US$5 por silla)» cuando ya se pagó.
 
-Interpretación del asistente, no dicha por el dueño: al proveedor se le
-paga lo mismo que se le cobró al cliente; las reservas hechas antes del
-25-12-2026 conservan sus sillas sin costo; y las edades de guía (nido hasta
-unos 12 meses, silla de 1 a 4 años, booster de 4 a 11), que no obligan: el
-cliente escoge la silla.
+Al sacar el pago a proveedores de un día, a cada servicio se le suma
+`child_seats_cost_usd`.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 

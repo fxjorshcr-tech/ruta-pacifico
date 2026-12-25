@@ -14,12 +14,15 @@
  *  - The customer decides: our seats, or their own. Nothing is preselected,
  *    and a trip that carries no seat data is charged nothing for seats.
  *  - A booking never carries more seats than it has children.
- *  - The seats belong to the provider that operates the leg: what the
- *    customer paid for them is owed to that provider. The panel row says so
- *    (notes and the `child_seats` / `child_seats_usd` columns) and so does
- *    every notice the owner gets about the booking.
+ *  - The seats belong to the provider that operates the leg, who is paid
+ *    US$5 per seat and per transfer for them, whatever the kind of seat
+ *    (CHILD_SEAT_PROVIDER_COST): less than what the customer is charged.
+ *    The panel row says so (notes and the `child_seats`, `child_seats_usd`
+ *    and `child_seats_cost_usd` columns) and so does every notice the owner
+ *    gets about the booking. No customer text mentions that amount.
  *
- * Owner's rule, 25-12-2026: until that day the seats were included.
+ * Owner's rule, 25-12-2026: until that day the seats were included, and a
+ * booking made before it keeps its seats at no charge.
  *
  * No customer copy lives here (see src/i18n/childSeats.ts), and nothing is
  * imported at runtime, so the arithmetic can be exercised on its own.
@@ -38,6 +41,12 @@ export const CHILD_SEAT_PRICES = {
 } as const;
 
 export type ChildSeatKind = keyof typeof CHILD_SEAT_PRICES;
+
+/**
+ * USD the provider that operates the leg is paid per seat and per transfer,
+ * the same for the three kinds. Internal: it is never shown to a customer.
+ */
+export const CHILD_SEAT_PROVIDER_COST = 5;
 
 /** The kinds of seat, in the order they are shown and listed everywhere. */
 export const CHILD_SEAT_KINDS: readonly ChildSeatKind[] = ["infant", "seat", "booster"];
@@ -96,6 +105,11 @@ export function sanitizeChildSeats(input: unknown, children: unknown): ChildSeat
 export function childSeatsPrice(seats: ChildSeats | null | undefined): number {
   if (!seats) return 0;
   return CHILD_SEAT_KINDS.reduce((sum, kind) => sum + whole(seats[kind]) * CHILD_SEAT_PRICES[kind], 0);
+}
+
+/** USD the provider is paid for a set of seats on one transfer: US$5 per seat, whatever the kind. */
+export function childSeatsProviderCost(seats: ChildSeats | null | undefined): number {
+  return countChildSeats(seats) * CHILD_SEAT_PROVIDER_COST;
 }
 
 /** Children travelling on the trip. */
@@ -168,9 +182,8 @@ const NO_SEATS_REQUESTED = "Niños sin sillas pedidas: traen las suyas";
  * stops of src/lib/lunchStop.ts:
  *  - what the driver has to bring, with no money in it, so it reaches the
  *    provider's service sheet;
- *  - an "Interno:" line saying what was charged, which the sheet leaves out.
- *    The seats are the provider's: what the customer paid for them is owed
- *    to whoever operates the leg, and the line says so.
+ *  - an "Interno:" line saying what was charged and what the provider is
+ *    paid for them (US$5 per seat), which the sheet leaves out.
  * A trip with children and no seat says so, so nobody wonders on the day:
  * the family brings its own.
  */
@@ -179,29 +192,36 @@ export function panelChildSeatNotes(trip: SeatTrip): string[] {
   if (seats) {
     return [
       `Sillas: ${panelChildSeatList(seats)}`,
-      `Interno: sillas cobradas, US$${childSeatsPrice(seats)} (pagar al proveedor)`,
+      `Interno: sillas cobradas, US$${childSeatsPrice(seats)} · al proveedor US$${childSeatsProviderCost(seats)}`,
     ];
   }
   return childrenOn(trip) > 0 ? [NO_SEATS_REQUESTED] : [];
 }
 
-/** The two `admin_bookings` columns that carry the seats of a leg. */
+/** The three `admin_bookings` columns that carry the seats of a leg. */
 export interface PanelChildSeatColumns {
   /** The seats requested on the leg, or null when none were. */
   child_seats: ChildSeats | null;
   /** USD the customer was charged for them on that leg; 0 when none. */
   child_seats_usd: number;
+  /** USD the provider that operates the leg is paid for them; 0 when none. */
+  child_seats_cost_usd: number;
 }
 
 /**
  * The seats of a leg as columns of the panel row, next to the notes: the
- * request itself and what was charged for it, so the panel can add up what
- * is owed to each provider without reading the notes. `price_usd` of the
- * row already includes `child_seats_usd`.
+ * request itself, what was charged for it and what the provider is paid for
+ * it, so the panel can add up what is owed to each provider without reading
+ * the notes. `price_usd` of the row already includes `child_seats_usd`;
+ * `child_seats_cost_usd` is owed on top of the provider's net rate.
  */
 export function panelChildSeatColumns(trip: SeatTrip): PanelChildSeatColumns {
   const seats = tripChildSeats(trip);
-  return { child_seats: seats ?? null, child_seats_usd: childSeatsPrice(seats) };
+  return {
+    child_seats: seats ?? null,
+    child_seats_usd: childSeatsPrice(seats),
+    child_seats_cost_usd: childSeatsProviderCost(seats),
+  };
 }
 
 /** One line about the child seats of a leg, for the owner. */
@@ -220,8 +240,9 @@ export interface OwnerChildSeatLine {
  * What the owner reads about child seats on every notice of a booking (the
  * internal copy of the booking emails, the payment-failed notice): one line
  * per leg that has children, in Spanish like the panel. A leg with seats
- * says which ones, what was charged and that the money goes to the
- * provider; a leg with children and no seat says the family brings its own.
+ * says which ones, what was charged and what the provider is paid for them
+ * (US$5 per seat); a leg with children and no seat says the family brings
+ * its own.
  * Legs without children are left out, so a booking without children gives
  * no line at all.
  *
@@ -240,11 +261,12 @@ export function ownerChildSeatLines(
     const seats = tripChildSeats(trip);
     if (!seats && childrenOn(trip) === 0) return;
     const amount = childSeatsPrice(seats);
+    const owed = `US$${childSeatsProviderCost(seats)} (US$${CHILD_SEAT_PROVIDER_COST} por silla)`;
     const body = !seats
       ? `${NO_SEATS_REQUESTED}.`
       : opts.unpaid
-        ? `🪑 Sillas pedidas: ${panelChildSeatList(seats)} · US$${amount}, dentro del total. Al cobrar, hay que pagárselas al proveedor.`
-        : `🪑 Sillas cobradas: ${panelChildSeatList(seats)} · US$${amount}. Hay que pagárselas al proveedor.`;
+        ? `🪑 Sillas pedidas: ${panelChildSeatList(seats)} · US$${amount}, dentro del total. Al cobrar, al proveedor se le pagan ${owed}.`
+        : `🪑 Sillas cobradas: ${panelChildSeatList(seats)} · US$${amount}. Al proveedor se le pagan ${owed}.`;
     lines.push({
       leg: i + 1,
       charged: Boolean(seats),

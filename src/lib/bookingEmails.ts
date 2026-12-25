@@ -474,7 +474,7 @@ function customerEmailHtml(
  *
  * The strip also tells the owner about child seats, in Spanish like the
  * panel (owner's rule, 25-12-2026): one line per leg with children, saying
- * which seats were charged and that the money is owed to the provider, or
+ * which seats were charged and what the provider is paid for them, or
  * that the family brings its own. The pending copy says "pedidas" (nothing
  * was charged yet; the seats are inside the total of the payment link) and
  * the paid copy says "cobradas".
