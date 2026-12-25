@@ -284,7 +284,7 @@ test("the panel gets the seats for the driver and, apart, what was charged", () 
   assert.equal(panelChildSeatList({ infant: 2, seat: 2, booster: 1 }), "2 nidos, 2 sillas, 1 booster");
   assert.deepEqual(panelChildSeatNotes(withSeats), [
     "Sillas: 1 nido, 1 silla, 2 boosters",
-    "Interno: sillas cobradas, US$34 · al proveedor US$20",
+    "Interno: sillas cobradas, US$34; al proveedor US$20",
   ]);
   // The instruction carries no money, so it reaches the provider's sheet.
   for (const note of panelChildSeatNotes(withSeats).filter((n) => !n.startsWith("Interno:"))) {
@@ -300,7 +300,7 @@ test("the panel gets the seats for the driver and, apart, what was charged", () 
   const both = trip(LIR, FORTUNA, 219, { lunchStop: true, children: 1, childSeats: { booster: 1 } });
   assert.equal(
     ["Vuelo UA 1234", ...panelStopNotes(both, [both]), ...panelChildSeatNotes(both)].join(" · "),
-    "Vuelo UA 1234 · Parada para almorzar (aprox. 1.5 h) · Interno: parada para almorzar cobrada, US$45 · Sillas: 1 booster · Interno: sillas cobradas, US$7 · al proveedor US$5",
+    "Vuelo UA 1234 · Parada para almorzar (aprox. 1.5 h) · Interno: parada para almorzar cobrada, US$45 · Sillas: 1 booster · Interno: sillas cobradas, US$7; al proveedor US$5",
   );
 });
 

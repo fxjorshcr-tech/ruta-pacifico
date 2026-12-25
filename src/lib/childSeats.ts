@@ -192,7 +192,7 @@ export function panelChildSeatNotes(trip: SeatTrip): string[] {
   if (seats) {
     return [
       `Sillas: ${panelChildSeatList(seats)}`,
-      `Interno: sillas cobradas, US$${childSeatsPrice(seats)} · al proveedor US$${childSeatsProviderCost(seats)}`,
+      `Interno: sillas cobradas, US$${childSeatsPrice(seats)}; al proveedor US$${childSeatsProviderCost(seats)}`,
     ];
   }
   return childrenOn(trip) > 0 ? [NO_SEATS_REQUESTED] : [];

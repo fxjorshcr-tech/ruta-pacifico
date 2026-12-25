@@ -392,7 +392,7 @@ Precios y aritmética viven solo en `src/lib/childSeats.ts`; los textos, en
 `src/i18n/childSeats.ts`. El navegador solo dice cuántas de cada tipo: el
 servidor (`repriceTrips` y `/api/bookings`) limpia el pedido y suma el
 cargo. En el panel, cada tramo lleva en las notas «Sillas: 1 silla, 2
-boosters» y «Interno: sillas cobradas, US$24 · al proveedor US$15», y tres
+boosters» y «Interno: sillas cobradas, US$24; al proveedor US$15», y tres
 columnas de `admin_bookings`: `child_seats` (el pedido), `child_seats_usd`
 (lo cobrado al cliente, que ya va dentro de `price_usd`) y
 `child_seats_cost_usd` (lo que se le paga al proveedor, que se suma a su
