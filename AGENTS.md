@@ -512,6 +512,20 @@ veces y el correo de confirmación se deja listo en el panel para que el
 dueño lo envíe. El detalle está en `cwt-web/reservas-app/CLAUDE.md`; un
 cambio va en los dos. (Regla del dueño, 18-12-2026.)
 
+# Notas del panel: lo interno empieza con «Interno:»
+
+La nota de una reserva sale en la hoja de traslado que se le envía al
+proveedor. Ahí solo va lo que el proveedor tiene que hacer: sillas, paradas,
+equipaje, dónde esperar, el pin del lugar. Todo lo demás va en su propio
+tramo de la nota, separado con « · » y empezando con «Interno:»: lo que
+falta confirmar con el cliente, una hora sugerida, el historial de un cambio
+(«Interno: hora cambió de 9:00 a 10:00, pedido por WhatsApp»), de dónde
+salió un dato y lo cobrado. La hoja deja fuera esos tramos (`providerNote`
+en `cwt-web/reservas-app/src/lib/admin/sheet-image.tsx`); sin el prefijo, el
+proveedor los lee y se confunde. (Regla del dueño, 25-12-2026, tras una hoja
+que decía «Hora sugerida 10:00 AM, por confirmar con el cliente».)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`): un cambio va en los dos.
+
 # Reembolsos: siempre se registran
 
 Todo reembolso a un cliente, total o parcial, se anota en la tabla
