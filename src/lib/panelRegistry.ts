@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { customerLocale, type BookingEmailInput } from "@/lib/bookingEmails";
+import { panelChildSeatColumns, panelChildSeatNotes } from "@/lib/childSeats";
 import { panelStopNotes, tripAmount } from "@/lib/lunchStop";
 import { getSupabaseAdmin, isSupabaseAdminConfigured } from "@/lib/supabaseAdmin";
 
@@ -100,13 +101,22 @@ export async function registerBookingInPanel(
       children: trip.children || 0,
       flight_info: trip.flight?.trim() || null,
       // What the customer wrote, then the paid stops of this leg
-      // (src/lib/lunchStop.ts): the instruction for the driver, and an
-      // "Interno:" line with what was charged, which the provider's service
-      // sheet leaves out.
-      notes: [trip.notes?.trim(), ...panelStopNotes(trip, b.trips)].filter(Boolean).join(" · ") || null,
-      // The route price plus this leg's stops, so the legs of a booking add
-      // up to the amount charged.
+      // (src/lib/lunchStop.ts) and its child seats (src/lib/childSeats.ts):
+      // the instruction for the driver, and an "Interno:" line with what was
+      // charged, which the provider's service sheet leaves out. A leg with
+      // children and no seat requested says so.
+      notes:
+        [trip.notes?.trim(), ...panelStopNotes(trip, b.trips), ...panelChildSeatNotes(trip)]
+          .filter(Boolean)
+          .join(" · ") || null,
+      // The route price plus this leg's stops and child seats, so the legs
+      // of a booking add up to the amount charged.
       price_usd: tripAmount(trip, b.trips),
+      // The child seats on their own: `child_seats` is the request
+      // ({ infant, seat, booster }, null when none) and `child_seats_usd`
+      // what the customer was charged for it on this leg (0 when none), which
+      // is what is owed to the provider. Already inside `price_usd`.
+      ...panelChildSeatColumns(trip),
       payment_method: "link",
       apply_bank_fee: true,
       bank_fee_pct: 2.5,
@@ -119,7 +129,27 @@ export async function registerBookingInPanel(
     const { error } = await client
       .from("admin_bookings")
       .upsert(rows, { onConflict: "external_ref", ignoreDuplicates: true });
-    if (error) console.error(LOG, "register failed:", error.message);
+    if (!error) return;
+    // The two seat columns are newer than the rest of the table. If this
+    // code ever runs against a table that does not have them yet, the
+    // booking still has to reach the panel: it is registered without them
+    // (the notes and `price_usd` carry the seats all the same) and the log
+    // says so.
+    if (!/child_seats/.test(error.message)) {
+      console.error(LOG, "register failed:", error.message);
+      return;
+    }
+    console.error(LOG, "child seat columns missing, registering without them:", error.message);
+    const plain = rows.map((row) => {
+      const rest: Partial<typeof row> = { ...row };
+      delete rest.child_seats;
+      delete rest.child_seats_usd;
+      return rest;
+    });
+    const retry = await client
+      .from("admin_bookings")
+      .upsert(plain, { onConflict: "external_ref", ignoreDuplicates: true });
+    if (retry.error) console.error(LOG, "register failed:", retry.error.message);
   } catch (err) {
     console.error(LOG, "register threw:", err);
   }

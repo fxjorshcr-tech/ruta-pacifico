@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 import { COURTESY_STOP_MINUTES, LUNCH_STOP } from "@/lib/lunchStop";
 
 /**
@@ -153,11 +154,12 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "Is the price per person or per vehicle?",
-        a: "Per vehicle. The price covers everyone in your group within its size (1–5, 6–9 or 10–12 passengers) and includes the 13% VAT, fuel, tolls, the driver, WiFi, bottled water and child seats. For 13 or more people, write to us on WhatsApp and we will quote it.",
+        a: "Per vehicle. The price covers everyone in your group within its size (1–5, 6–9 or 10–12 passengers) and includes the 13% VAT, fuel, tolls, the driver, WiFi and bottled water. For 13 or more people, write to us on WhatsApp and we will quote it.",
       },
       {
         q: "Do you have car seats for children?",
-        a: "Yes, included. Tell us the children's ages when you book and the seats are installed before the driver leaves for the airport.",
+        // An optional paid extra (src/lib/childSeats.ts).
+        a: CHILD_SEATS.en.shortAnswer,
       },
       {
         q: "Can we stop at a supermarket or an ATM on the way?",
@@ -324,11 +326,11 @@ export const LIBERIA_AIRPORT = defineCopy({
       },
       {
         q: "¿El precio es por persona o por vehículo?",
-        a: "Por vehículo. El precio cubre a todos los de tu grupo dentro de su tamaño (1–5, 6–9 o 10–12 pasajeros) e incluye el 13% de IVA, combustible, peajes, chofer, WiFi, agua embotellada y sillas para niños. Para 13 personas o más, escríbenos por WhatsApp y te lo cotizamos.",
+        a: "Por vehículo. El precio cubre a todos los de tu grupo dentro de su tamaño (1–5, 6–9 o 10–12 pasajeros) e incluye el 13% de IVA, combustible, peajes, chofer, WiFi y agua embotellada. Para 13 personas o más, escríbenos por WhatsApp y te lo cotizamos.",
       },
       {
         q: "¿Tienen sillas para niños?",
-        a: "Sí, incluidas. Dinos las edades de los niños al reservar y las sillas van instaladas antes de que el chofer salga para el aeropuerto.",
+        a: CHILD_SEATS.es.shortAnswer,
       },
       {
         q: "¿Podemos parar en un supermercado o un cajero en el camino?",

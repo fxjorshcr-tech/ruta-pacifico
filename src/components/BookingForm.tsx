@@ -39,6 +39,8 @@ import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
 import { STOPS } from "@/i18n/stops";
 import { StopOption } from "@/components/TripStops";
+import { ChildSeatPicker } from "@/components/ChildSeats";
+import { childSeatsPrice, sanitizeChildSeats, type ChildSeats } from "@/lib/childSeats";
 import {
   LUNCH_STOP,
   isLunchStopFree,
@@ -112,6 +114,12 @@ export default function BookingForm({
   const [time, setTime] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  // Child seats (src/lib/childSeats.ts): optional and paid, chosen by the
+  // customer once the group has children. Nothing is preselected, and the
+  // price shown here is for display; the server works out what is charged.
+  const [childSeats, setChildSeats] = useState<ChildSeats | undefined>(undefined);
+  const seats = sanitizeChildSeats(childSeats, children);
+  const seatsExtra = childSeatsPrice(seats);
   const [flight, setFlight] = useState("");
   const [pickupAddr, setPickupAddr] = useState("");
   const [dropoffAddr, setDropoffAddr] = useState("");
@@ -215,6 +223,13 @@ export default function BookingForm({
     });
   }, [vehicleTooSmall]);
 
+  // One child fewer takes a seat with it: a trip never carries more seats
+  // than children.
+  function changeChildren(next: number) {
+    setChildren(next);
+    setChildSeats((current) => sanitizeChildSeats(current, next));
+  }
+
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (vehicleTooSmall || peakBlocked || closedDayBlocked) return;
@@ -251,6 +266,7 @@ export default function BookingForm({
       isAirportPickup,
     };
     if (lunchOffered && lunchStop) tripItem.lunchStop = true;
+    if (seats) tripItem.childSeats = seats;
 
     const updatedCart = addToCart(tripItem);
     onCartUpdate?.(updatedCart);
@@ -495,7 +511,7 @@ export default function BookingForm({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setChildren(Math.max(0, children - 1))}
+                  onClick={() => changeChildren(Math.max(0, children - 1))}
                   disabled={children <= 0}
                   aria-label={t.removeChild}
                   className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-black/10 text-foreground transition hover:border-sunset-orange hover:bg-sunset-orange/5 hover:text-sunset-orange disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-black/10 disabled:hover:bg-transparent disabled:hover:text-foreground"
@@ -509,7 +525,7 @@ export default function BookingForm({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setChildren(Math.min(MAX_PAX - 1, children + 1))}
+                  onClick={() => changeChildren(Math.min(MAX_PAX - 1, children + 1))}
                   disabled={children >= MAX_PAX - 1}
                   aria-label={t.addChild}
                   className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-sunset-orange/30 bg-sunset-orange/5 text-sunset-orange transition hover:border-sunset-orange hover:bg-sunset-orange hover:text-white disabled:cursor-not-allowed disabled:opacity-30"
@@ -521,6 +537,16 @@ export default function BookingForm({
               </div>
             </div>
           </div>
+          {/* Child seats: shown as soon as a child travels. Once the shuttle
+              is in the trip they can still be changed at checkout. */}
+          {!added && (
+            <ChildSeatPicker
+              childCount={children}
+              value={seats}
+              onChange={setChildSeats}
+              className="mt-4 rounded-2xl border-2 border-black/5 bg-light-surface p-5"
+            />
+          )}
         </div>
 
         {/* Flight (conditional) */}
@@ -688,7 +714,7 @@ export default function BookingForm({
             <div>
               <div className="text-sm text-foreground/60">{t.thisShuttle}</div>
               <div className="text-3xl font-bold text-sunset-orange">
-                ${selectedVehicle.price + stopsExtra}
+                ${selectedVehicle.price + stopsExtra + seatsExtra}
               </div>
               <div className="text-xs text-foreground/40">
                 {t.vatIncluded}

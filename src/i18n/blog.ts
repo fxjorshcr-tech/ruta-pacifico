@@ -60,7 +60,7 @@ export const BLOG = defineCopy({
       readMore: "Read the guide",
       cta: {
         heading: "Need a ride?",
-        body: "Private shuttles anywhere in Costa Rica at a fixed price, with flight tracking and free child seats.",
+        body: "Private shuttles anywhere in Costa Rica at a fixed price, with flight tracking. Child seats are an optional extra.",
         button: "See routes & prices",
       },
     },
@@ -72,7 +72,7 @@ export const BLOG = defineCopy({
       faqHeading: "Frequently asked questions",
       cta: {
         heading: "Book your private shuttle",
-        body: "Door to door anywhere in Costa Rica at a fixed price, with flight tracking and free child seats.",
+        body: "Door to door anywhere in Costa Rica at a fixed price, with flight tracking. Child seats are an optional extra.",
         seeRoutes: "See routes & prices",
         whatsapp: "WhatsApp us",
       },
@@ -118,7 +118,7 @@ export const BLOG = defineCopy({
       readMore: "Leer la guía",
       cta: {
         heading: "¿Necesitas un traslado?",
-        body: "Shuttles privados a cualquier lugar de Costa Rica a precio fijo, con seguimiento de vuelo y sillas para niños gratis.",
+        body: "Shuttles privados a cualquier lugar de Costa Rica a precio fijo, con seguimiento de vuelo. Las sillas para niños son un extra opcional.",
         button: "Ver rutas y precios",
       },
     },
@@ -130,7 +130,7 @@ export const BLOG = defineCopy({
       faqHeading: "Preguntas frecuentes",
       cta: {
         heading: "Reserva tu shuttle privado",
-        body: "Puerta a puerta a cualquier lugar de Costa Rica a precio fijo, con seguimiento de vuelo y sillas para niños gratis.",
+        body: "Puerta a puerta a cualquier lugar de Costa Rica a precio fijo, con seguimiento de vuelo. Las sillas para niños son un extra opcional.",
         seeRoutes: "Ver rutas y precios",
         whatsapp: "Escríbenos por WhatsApp",
       },

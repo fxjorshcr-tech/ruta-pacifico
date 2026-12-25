@@ -27,6 +27,7 @@ import { buildDestinationHubs } from "@/lib/destinationHubs";
 import { peakCapacityLlmsSection } from "@/lib/peakCapacity";
 import { closedDayLlmsSection } from "@/lib/closedDay";
 import { BOOK_TOGETHER_TIP, stopsAssistantGuidance, stopsLlmsSection } from "@/i18n/stops";
+import { CHILD_SEATS, childSeatsLlmsSection } from "@/i18n/childSeats";
 import { LEAD_TIME_CUTOFF_HOUR } from "@/lib/leadTime";
 import {
   DAY_SERVICE_VEHICLE,
@@ -193,7 +194,7 @@ export function buildLlmsTxt(
 
   return `# Ruta Pacifico
 
-> Licensed private ground-transportation operator in Guanacaste, Costa Rica. Provides private airport shuttles from Daniel Oduber Quirós International Airport (LIR / Liberia) and point-to-point transfers across Costa Rica. All vehicles are private, fixed-price, all-inclusive, driven by professional bilingual drivers, with real-time flight tracking on airport pickups. Every route has a public, fixed price in USD — see the table below and ${PRICES_URL}.
+> Licensed private ground-transportation operator in Guanacaste, Costa Rica. Provides private airport shuttles from Daniel Oduber Quirós International Airport (LIR / Liberia) and point-to-point transfers across Costa Rica. All vehicles are private and fixed-price (taxes, tolls and fuel included), driven by professional bilingual drivers, with real-time flight tracking on airport pickups. Every route has a public, fixed price in USD — see the table below and ${PRICES_URL}.
 
 **Primary website:** ${BASE_URL}
 **Public price list (every route, USD):** ${PRICES_URL}
@@ -221,6 +222,8 @@ ${range ? `- ${priced} routes are priced online today, from ${usd(range.low)} to
 
 ${stopsLlmsSection()}
 
+${childSeatsLlmsSection()}
+
 ## Prices — most requested airport routes (USD per vehicle, all taxes included)
 
 These are live prices from the booking system. The full list of every priced route, in the same format, is at ${PRICES_URL} (HTML) and ${BASE_URL}/llms-full.txt (text).
@@ -231,7 +234,7 @@ ${popular.length ? priceTable(popular) : `Prices are temporarily unavailable in 
 
 ${fleetTable()}
 
-All vehicles include: air conditioning, free WiFi, cold bottled water, phone chargers, complimentary child / booster seats on request, generous luggage space.
+All vehicles include: air conditioning, free WiFi, cold bottled water, phone chargers, generous luggage space. Child seats are an optional paid extra (see "Child seats" above).
 
 ${peak ? `${peak}\n\n` : ""}${closedDay ? `${closedDay}\n\n` : ""}## Booking lead time
 
@@ -369,12 +372,14 @@ ${pricingFacts()}
 - **Pricing basis:** Per vehicle, **not** per person. Up to 12 passengers ride for the vehicle price. Three tiers by group size: ${tierSummary()}.
 - **Currency:** Prices quoted in US dollars (USD). Costa Rican colones (CRC) also accepted.
 - **Taxes:** 13 % VAT included in the displayed price.
-- **Tolls, fuel, driver, child seats, WiFi, water:** All included — no add-ons at pickup.
+- **Tolls, fuel, driver, WiFi, water:** All included — no add-ons at pickup.
 - **Payment methods:** Credit cards, debit cards, cash.
-- **What is not included:** Driver gratuity (optional, customary 5–10 %), the two optional paid stops (section 3.1), and longer detours such as a waterfall or a second town (quoted in advance).
+- **What is not included:** Driver gratuity (optional, customary 5–10 %), the optional paid lunch stop (section 3.1), child seats (optional: ${CHILD_SEATS.en.priceList}, ${CHILD_SEATS.en.per}; section 3.2), and longer detours such as a waterfall or a second town (quoted in advance).
 ${range ? `- **Price range today:** ${usd(range.low)} – ${usd(range.high)} per vehicle across ${total} priced routes (section 5).` : ""}
 
 ${stopsLlmsSection("### 3.1 Stops on the way: what is included and what each paid stop costs")}
+
+${childSeatsLlmsSection("### 3.2 Child seats: an optional paid extra")}
 
 ## 4. Vehicle fleet
 
@@ -385,8 +390,9 @@ All vehicles are modern, air-conditioned, non-smoking, with:
 - Free onboard WiFi (Costa Rica-wide 4G where coverage allows)
 - Complimentary cold bottled water
 - USB phone chargers
-- Complimentary child and booster seats on request (mention the child's age when booking)
 - Generous luggage space
+
+Child seats are not part of the vehicle price: they are an optional paid extra (section 3.2).
 
 ## 5. Complete price list (USD per vehicle, 13% VAT included)
 
@@ -445,10 +451,10 @@ ${hubLines(routes, destinations)}
 
 1. **Licensed & insured** — ICT (Costa Rica Tourism Board) licence #4121-2025, not an informal taxi app.
 2. **Private, exclusive to your party** — never shared with other travellers.
-3. **Published, fixed pricing** — every route priced publicly (section 5); no surge pricing, no "airport fee", nothing to pay at pickup. The two optional paid stops have a published fixed price too (section 3.1), and the lunch stop is free with 3 or more transfers in one booking.
+3. **Published, fixed pricing** — every route priced publicly (section 5); no surge pricing, no "airport fee", nothing to pay at pickup. The optional extras (the lunch stop and child seats) have a published fixed price too (sections 3.1 and 3.2), and the lunch stop is free with 3 or more transfers in one booking.
 4. **Bilingual drivers** — English and Spanish, trained in hospitality and local knowledge.
 5. **Real-time flight tracking** — pickup automatically adjusts to actual landing time.
-6. **Free child and booster seats** — car-seat laws in Costa Rica are strict; we supply the correct seats at no charge.
+6. **Child seats available** — infant seats, car seats and boosters as an optional extra at a published price (section 3.2), installed before pickup.
 7. **Door-to-door** — from terminal exit to hotel / villa entrance.
 8. **24 / 7 bilingual support on WhatsApp** before, during and after the trip.
 9. **${rating.value} star average on Google reviews** (${rating.reviewCount} reviews; the brand launched in ${BRAND_LAUNCH}): ${rating.url}

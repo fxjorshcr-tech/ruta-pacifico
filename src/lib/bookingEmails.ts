@@ -13,6 +13,8 @@ import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { BOOKING_EMAIL } from "@/i18n/emails";
 import { bookingThreadHeaders } from "@/lib/bookingThread";
 import { STOPS, receiptAmount, receiptLinesFor, tripStopLines, tripStopText } from "@/i18n/stops";
+import { CHILD_SEATS, needsSeatNotice, tripSeatLine } from "@/i18n/childSeats";
+import { ownerChildSeatLines } from "@/lib/childSeats";
 import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
 import {
   DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS,
@@ -128,6 +130,16 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
             }`,
         )
         .join("<br>");
+      // Child seats of this trip (src/lib/childSeats.ts): the ones on the
+      // booking with what they add, or, when children travel and none was
+      // added, the prices and how to add them. The card's price stays the
+      // route price; the receipt above the total carries the seats.
+      const seatLine = tripSeatLine(t_, locale);
+      const seats = seatLine
+        ? `${escapeHtml(seatLine.list)} &middot; <strong>$${seatLine.amount}</strong>`
+        : needsSeatNotice(t_)
+          ? `<span style="font-weight:400;color:#666;">${escapeHtml(CHILD_SEATS[locale].none.email(Boolean(t_.dayService)))}</span>`
+          : "";
       const detailRow = (label: string, value: string) =>
         `<tr>
            <td style="padding:5px 0;font-size:13px;color:#888;width:90px;vertical-align:top;">${label}</td>
@@ -165,6 +177,7 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
                 ${detailRow(t.labels.dropoff, escapeHtml(t_.dropoff))}
                 ${t_.notes ? detailRow(t.labels.notes, escapeHtml(t_.notes)) : ""}
                 ${stops ? detailRow(STOPS[locale].emailLabel, stops) : ""}
+                ${seats ? detailRow(CHILD_SEATS[locale].title, seats) : ""}
               </table>
             </td>
           </tr>
@@ -174,11 +187,12 @@ function tripCardsHtml(trips: TripItem[], locale: Locale = "en"): string {
 }
 
 /**
- * The receipt of a booking that carries stops, inside the total box: the
- * transfers, each stop at its list price and, from 3 transfers, one green
- * line taking the lunch stops off ("Free lunch stop (3+ transfers) −$135"),
- * so the total under it is what was charged. Empty for a booking with no
- * stop, or when the lines would not add up to the booking's total.
+ * The receipt of a booking that carries stops or child seats, inside the
+ * total box: the transfers (or the full day), each stop at its list price,
+ * from 3 transfers one green line taking the lunch stops off ("Free lunch
+ * stop (3+ transfers) −$135") and the child seats ("Child seats × 3 $24"),
+ * so the total under it is what was charged. Empty for a booking with
+ * neither, or when the lines would not add up to the booking's total.
  */
 function receiptHtml(b: BookingEmailInput, locale: Locale): string {
   const lines = receiptLinesFor(b.trips, Number(b.total), locale);
@@ -457,6 +471,13 @@ function customerEmailHtml(
  * details needed to reply fast and the language the customer booked in.
  * The message is sent with Reply-To = customer, so hitting "Reply" from the
  * reservations@ inbox goes straight to them.
+ *
+ * The strip also tells the owner about child seats, in Spanish like the
+ * panel (owner's rule, 25-12-2026): one line per leg with children, saying
+ * which seats were charged and that the money is owed to the provider, or
+ * that the family brings its own. The pending copy says "pedidas" (nothing
+ * was charged yet; the seats are inside the total of the payment link) and
+ * the paid copy says "cobradas".
  */
 function adminEmailHtml(b: BookingEmailInput, logo: string, locale: Locale): string {
   const phoneDigits = b.phone.replace(/[^0-9]/g, "");
@@ -472,6 +493,15 @@ function adminEmailHtml(b: BookingEmailInput, logo: string, locale: Locale): str
   } catch {
     /* keep raw value */
   }
+  const seatLines = ownerChildSeatLines(b.trips, { unpaid: !b.paid })
+    .map((line) =>
+      line.charged
+        ? `
+                <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#fde68a;font-size:14px;font-weight:700;line-height:1.5;color:#1a1a1a;">${escapeHtml(line.text)}</div>`
+        : `
+                <div style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.5;color:#ffffff;">${escapeHtml(line.text)}</div>`,
+    )
+    .join("");
   const internalHeader = `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto 14px;background:#1a1a1a;border-radius:14px;">
             <tr>
@@ -484,7 +514,7 @@ function adminEmailHtml(b: BookingEmailInput, logo: string, locale: Locale): str
                   &nbsp;&middot;&nbsp;
                   <a href="https://wa.me/${escapeHtml(phoneDigits)}" style="color:#ffd9a8;text-decoration:none;">${escapeHtml(b.phone)}</a>
                 </div>
-                <div style="margin-top:6px;font-size:13px;font-weight:700;color:#ffd9a8;">${BOOKING_EMAIL[locale].customerLanguage}</div>
+                <div style="margin-top:6px;font-size:13px;font-weight:700;color:#ffd9a8;">${BOOKING_EMAIL[locale].customerLanguage}</div>${seatLines}
                 <div style="margin-top:8px;font-size:11px;color:rgba(255,255,255,.45);">Hit Reply to answer the customer directly. Booked ${escapeHtml(created)} (Costa Rica time)</div>
               </td>
             </tr>

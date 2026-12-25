@@ -3,6 +3,11 @@
  * `TripItem` its booking carries. Shared by /api/day-service, which saves
  * it, and /api/powertranz/start, which checks the date again at payment.
  * Pure: no database, no email. The price never comes from the client.
+ *
+ * Child seats (src/lib/childSeats.ts) are the one extra the customer adds
+ * here: the request is cleaned against the children of the group, the trip
+ * keeps the price of the day in `price` and the seats are added to the
+ * total, the same way a transfer carries them.
  */
 
 import { formatDate, generateTripId, type TripItem } from "@/lib/booking";
@@ -11,6 +16,8 @@ import { closedDayLabel } from "@/lib/closedDay";
 import { leadTimeMessage } from "@/lib/leadTime";
 import { peakCapacityCopy } from "@/lib/peakCapacity";
 import { vehicleTierCopy } from "@/lib/vehicles";
+import { sanitizeChildSeats } from "@/lib/childSeats";
+import { bookingTotal } from "@/lib/lunchStop";
 import {
   DAY_SERVICES,
   DAY_SERVICE_VEHICLE,
@@ -32,6 +39,7 @@ export interface DayServiceCustomer {
 }
 
 export type DayServiceResult =
+  /** `total` is what the booking is charged: `trip.price` (the day) plus its child seats. */
   | { ok: true; trip: TripItem; total: number; customer: DayServiceCustomer; locale: Locale }
   | { ok: false; error: string };
 
@@ -106,7 +114,8 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
   let to: string;
   let duracion: string;
   let notes: string;
-  let total: number;
+  /** The day alone: the van, its driver and, in La Fortuna, the guide when asked for. */
+  let price: number;
 
   if (service.id === "la-fortuna-driver") {
     const guide = b.guide === true;
@@ -114,7 +123,7 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
     to = guide ? t.label.fortunaGuide : t.label.fortuna;
     duracion = t.duration.fortuna;
     notes = t.notes.fortuna({ hotel, guide, plan });
-    total = dayServicePrice(service.id, guide);
+    price = dayServicePrice(service.id, guide);
   } else {
     const zone = pickupZoneOf(b.zone);
     if (!zone) return { ok: false, error: err.zone };
@@ -122,7 +131,7 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
     to = t.label.catalinas;
     duracion = t.duration.catalinas;
     notes = t.notes.catalinas({ hotel, time: b.time, plan });
-    total = dayServicePrice(service.id);
+    price = dayServicePrice(service.id);
   }
 
   const trip: TripItem = {
@@ -140,11 +149,17 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
     vehicleKey: DAY_SERVICE_VEHICLE.key,
     vehicleName: DAY_SERVICE_VEHICLE.name,
     vehiclePax: vehicleTierCopy(DAY_SERVICE_VEHICLE.key, locale).paxLabel,
-    price: total,
+    // The day alone. The seats are added below, in the total: `tripAmount`
+    // and `bookingTotal` add them to this price, so they must not be in it.
+    price,
     isAirportPickup: false,
     dayService: service.id,
   };
-  return { ok: true, trip, total, customer: { name, email, phone }, locale };
+  // Optional child seats, whatever the form sent: whole numbers and never
+  // more seats than children. A full day counts as one transfer.
+  const childSeats = sanitizeChildSeats(b.childSeats, children);
+  if (childSeats) trip.childSeats = childSeats;
+  return { ok: true, trip, total: bookingTotal([trip]), customer: { name, email, phone }, locale };
 }
 
 /** A customer who booked just before the noon cutoff gets this long to finish paying. */

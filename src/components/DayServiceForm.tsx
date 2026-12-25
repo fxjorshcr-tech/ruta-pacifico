@@ -18,6 +18,8 @@ import {
   type DayServiceId,
 } from "@/lib/dayServices";
 import { DAY_SERVICE_LIMITS, dayServiceDateMessage } from "@/lib/dayServiceBooking";
+import { childSeatsPrice, sanitizeChildSeats, type ChildSeats } from "@/lib/childSeats";
+import { ChildSeatPicker } from "@/components/ChildSeats";
 import { DAY_SERVICE_FORM, dayServiceWhatsAppText } from "@/i18n/dayServices";
 import { BOOKING } from "@/i18n/booking";
 import { CHECKOUT } from "@/i18n/checkout";
@@ -88,7 +90,8 @@ function Stepper({
  * /private-driver-la-fortuna and /las-catalinas-day-trip. It posts to
  * /api/day-service, which prices and saves the day, and then sends the
  * customer to the checkout's pay-by-link screen to pay by card. The total
- * shown here is for the eye only: the server computes its own.
+ * shown here (the day, the guide and the child seats) is for the eye only:
+ * the server computes its own.
  */
 export default function DayServiceForm({ service }: { service: DayServiceId }) {
   const locale = useLocale();
@@ -104,6 +107,10 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
   const [time, setTime] = useState<string>(config.defaultTime);
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  // Child seats (src/lib/childSeats.ts): optional and paid, per seat for the
+  // day. Chosen by the customer once the group has children.
+  const [childSeats, setChildSeats] = useState<ChildSeats | undefined>(undefined);
+  const seats = sanitizeChildSeats(childSeats, children);
   const [zone, setZone] = useState("");
   const [hotel, setHotel] = useState("");
   const [guide, setGuide] = useState(false);
@@ -122,7 +129,7 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
   }, [isFortuna]);
 
   const pax = adults + children;
-  const total = dayServicePrice(service, isFortuna && guide);
+  const total = dayServicePrice(service, isFortuna && guide) + childSeatsPrice(seats);
   // Earliest bookable day, read from the real clock on every render like the
   // transfer form: it only feeds the calendar popup, which opens on a click.
   const minDate = new Date(earliestPickupDate() + "T00:00:00");
@@ -158,6 +165,7 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
           hotel,
           plan,
           guide: isFortuna ? guide : undefined,
+          childSeats: seats,
           name,
           email,
           phone,
@@ -234,13 +242,26 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
             label={tb.children}
             hint={tb.childrenHint}
             value={children}
-            onChange={setChildren}
+            onChange={(n) => {
+              // One child fewer takes a seat with it.
+              setChildren(n);
+              setChildSeats((current) => sanitizeChildSeats(current, n));
+            }}
             min={0}
             max={config.maxPax - adults}
             removeLabel={tb.removeChild}
             addLabel={tb.addChild}
           />
         </div>
+        {/* Child seats: shown as soon as a child travels. */}
+        <ChildSeatPicker
+          childCount={children}
+          value={seats}
+          onChange={setChildSeats}
+          day
+          disabled={submitting}
+          className="mt-4 rounded-2xl border-2 border-black/5 bg-light-surface p-5"
+        />
         <p className="mt-3 text-xs text-foreground/50">
           {t.paxLimit}{" "}
           <a href={whatsappUrl(dayServiceWhatsAppText(service, locale))} className="font-semibold text-sunset-orange hover:text-sunset-red">

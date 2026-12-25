@@ -35,7 +35,7 @@ export const LIR_HUB_PATH = "/liberia-airport-shuttle";
 /** Plain-language facts repeated wherever a price is shown. */
 export const PRICE_FACTS = [
   "Prices are in US dollars, per vehicle, not per person.",
-  "13% VAT, fuel, tolls, the driver, WiFi, water and child seats are all included.",
+  "13% VAT, fuel, tolls, the driver, WiFi and water are all included.",
   "The same fixed price applies every day of the year: no peak-season, holiday, night or airport surcharge.",
   "Book online and the price shown at checkout is the price charged. Nothing is paid at pickup.",
 ];
@@ -48,7 +48,7 @@ export const PRICE_FACTS_COPY = defineCopy({
   en: PRICE_FACTS,
   es: [
     "Los precios son en dólares estadounidenses, por vehículo, no por persona.",
-    "El 13% de IVA, el combustible, los peajes, el chofer, WiFi, agua y sillas para niños están incluidos.",
+    "El 13% de IVA, el combustible, los peajes, el chofer, WiFi y agua están incluidos.",
     "El mismo precio fijo aplica todos los días del año: sin recargos por temporada alta, feriados, horario nocturno ni aeropuerto.",
     "Reserva en línea y el precio que ves al pagar es el precio que se cobra. No se paga nada en la recogida.",
   ],

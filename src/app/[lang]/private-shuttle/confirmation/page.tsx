@@ -7,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import { useLocale } from "@/components/LocaleProvider";
 import { CONFIRMATION } from "@/i18n/checkout";
 import TripStops, { StopsReceipt } from "@/components/TripStops";
+import TripChildSeats from "@/components/ChildSeats";
 import {
   BOOKING_STORAGE_KEY,
   formatDate,
@@ -341,14 +342,22 @@ export default function ConfirmationPage() {
                     trips={booking.trips}
                     className="mt-3 border-t border-black/5 pt-3"
                   />
+                  {/* Child seats of this trip, as booked; with children and
+                      no seat, the prices and how to add them. */}
+                  <TripChildSeats
+                    trip={trip}
+                    notice="saved"
+                    className="mt-3 border-t border-black/5 pt-3"
+                  />
                 </div>
               );
             })}
           </div>
 
-          {/* Total. A booking with stops gets its receipt first: each stop at
-              list price and, from 3 transfers, the line that takes the lunch
-              stops off, so the customer sees what rode free. */}
+          {/* Total. A booking with stops or child seats gets its receipt
+              first: each stop at list price, from 3 transfers the line that
+              takes the lunch stops off, so the customer sees what rode free,
+              and the child seats. */}
           <div className="mt-6 rounded-2xl bg-foreground p-5">
             <StopsReceipt
               trips={booking.trips}

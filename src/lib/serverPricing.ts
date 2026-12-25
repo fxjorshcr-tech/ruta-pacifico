@@ -1,4 +1,5 @@
 import type { TripItem } from "@/lib/booking";
+import { withCleanChildSeats } from "@/lib/childSeats";
 import { bookingTotal, withOfferedStops } from "@/lib/lunchStop";
 import { isSamePlace } from "@/lib/placeNames";
 import { getRoutes, type Route } from "@/lib/routes";
@@ -17,6 +18,10 @@ import { getTier, isVehicleKey } from "@/lib/vehicles";
  * offer it is dropped here, and what the stops cost (US$45 per lunch stop,
  * free with 3 or more transfers) is added to the
  * total from that file, never from the request.
+ *
+ * Child seats (src/lib/childSeats.ts) too: the browser only says how many of
+ * each kind. The request is cleaned here (whole numbers, never more seats
+ * than children) and its charge is added from that file.
  */
 export type RepriceResult =
   | { ok: true; trips: TripItem[]; total: number; adjusted: boolean }
@@ -51,19 +56,22 @@ export async function repriceTrips(trips: TripItem[]): Promise<RepriceResult> {
     }
     if (Math.round(price * 100) !== Math.round(Number(trip.price) * 100)) adjusted = true;
     repriced.push(
-      withOfferedStops({
-        ...trip,
-        // The names the table uses today, even when the cart carried an older one.
-        from: route.origen,
-        to: route.destino,
-        price,
-        duracion: trip.duracion ?? route.duracion ?? null,
-      }),
+      withCleanChildSeats(
+        withOfferedStops({
+          ...trip,
+          // The names the table uses today, even when the cart carried an older one.
+          from: route.origen,
+          to: route.destino,
+          price,
+          duracion: trip.duracion ?? route.duracion ?? null,
+        }),
+      ),
     );
   }
 
-  // Route prices plus the stops, counted over the whole booking: the lunch
-  // stop is free once the booking has 3 transfers or more.
+  // Route prices plus the stops, counted over the whole booking (the lunch
+  // stop is free once the booking has 3 transfers or more), plus the child
+  // seats of each trip.
   const total = bookingTotal(repriced);
   return { ok: true, trips: repriced, total, adjusted };
 }

@@ -365,6 +365,42 @@ ni cifras inventadas.
 Los cambios de fecha, hora o lugar de recogida son gratis hasta 48 horas
 antes de la recogida, nunca 24: así debe decirlo todo texto del sitio.
 
+# Sillas para niños: se cobran
+
+Las sillas dejaron de ir incluidas (regla del dueño, 25-12-2026). Son un
+extra opcional que el cliente escoge al reservar:
+
+- Silla para bebé (nido): US$10. Silla para niño: US$10. Booster: US$7.
+- Se cobra por silla y por traslado; un día completo cuenta como un
+  traslado. No tienen descuento ni salen gratis con 3 traslados: esa regla
+  es solo de la parada para almorzar.
+- El cliente decide: pide las nuestras o trae las suyas, sin costo. Nunca
+  van marcadas de antemano ni se cobran más sillas que niños.
+- Ningún texto del sitio, del blog, de las preguntas frecuentes ni de un
+  mensaje dice que las sillas son gratis o que van incluidas. Al cotizar por
+  WhatsApp o correo a una familia con niños, se ofrecen con su precio.
+- Las sillas son del proveedor que opera el tramo: lo cobrado por ellas se
+  le paga a él, aparte de su neto.
+
+Precios y aritmética viven solo en `src/lib/childSeats.ts`; los textos, en
+`src/i18n/childSeats.ts`. El navegador solo dice cuántas de cada tipo: el
+servidor (`repriceTrips` y `/api/bookings`) limpia el pedido y suma el
+cargo. En el panel, cada tramo lleva en las notas «Sillas: 1 silla, 2
+boosters» y «Interno: sillas cobradas, US$24 (pagar al proveedor)», y en las
+columnas `child_seats` y `child_seats_usd` de `admin_bookings`; `price_usd`
+ya incluye el cargo. Un tramo con niños y sin sillas dice «Niños sin sillas
+pedidas: traen las suyas». La copia interna de cada reserva lo avisa arriba,
+en español: «🪑 Sillas pedidas…» mientras no se haya cobrado y «🪑 Sillas
+cobradas… Hay que pagárselas al proveedor» cuando ya se pagó.
+
+Interpretación del asistente, no dicha por el dueño: al proveedor se le
+paga lo mismo que se le cobró al cliente; las reservas hechas antes del
+25-12-2026 conservan sus sillas sin costo; y las edades de guía (nido hasta
+unos 12 meses, silla de 1 a 4 años, booster de 4 a 11), que no obligan: el
+cliente escoge la silla.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Correos automáticos al cliente
 
 Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,

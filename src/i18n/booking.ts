@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Copy for the booking UI: route finder, booking form, date/time/phone
@@ -64,7 +65,7 @@ export const BOOKING = defineCopy({
         licensed: "Licensed & insured",
         private: "Private — just your group",
         luggage: "Luggage included",
-        childSeats: "Free child seats",
+        childSeats: CHILD_SEATS.en.badge,
         wifi: "Free WiFi",
         chargers: "Phone chargers",
         water: "Complimentary water",
@@ -94,7 +95,7 @@ export const BOOKING = defineCopy({
       removeAdult: "Remove adult",
       addAdult: "Add adult",
       children: "Children",
-      childrenHint: "Free child seats",
+      childrenHint: CHILD_SEATS.en.childrenHint,
       removeChild: "Remove child",
       addChild: "Add child",
       flightNumber: "Flight number",
@@ -106,7 +107,7 @@ export const BOOKING = defineCopy({
       addressPlaceholder: "Hotel, villa or address",
       notes: "Notes for this shuttle",
       optional: "(optional)",
-      notesPlaceholder: "Child seats and ages, extra stop, surfboards or extra luggage, meeting point details…",
+      notesPlaceholder: "Children's ages, extra stop, surfboards or extra luggage, meeting point details…",
       notesHint: "Anything our driver should know for this ride.",
       added: "Shuttle added",
       addedTo: (from: string, to: string) => `${from} → ${to} has been added to your trip.`,
@@ -199,7 +200,7 @@ export const BOOKING = defineCopy({
         licensed: "Con licencia y seguro",
         private: "Privado: solo tu grupo",
         luggage: "Maletas incluidas",
-        childSeats: "Sillas para niños gratis",
+        childSeats: CHILD_SEATS.es.badge,
         wifi: "WiFi gratis",
         chargers: "Cargadores para celular",
         water: "Agua de cortesía",
@@ -229,7 +230,7 @@ export const BOOKING = defineCopy({
       removeAdult: "Quitar adulto",
       addAdult: "Agregar adulto",
       children: "Niños",
-      childrenHint: "Sillas para niños gratis",
+      childrenHint: CHILD_SEATS.es.childrenHint,
       removeChild: "Quitar niño",
       addChild: "Agregar niño",
       flightNumber: "Número de vuelo",
@@ -241,7 +242,7 @@ export const BOOKING = defineCopy({
       addressPlaceholder: "Hotel, villa o dirección",
       notes: "Notas para este shuttle",
       optional: "(opcional)",
-      notesPlaceholder: "Sillas para niños y edades, parada extra, tablas de surf o equipaje adicional, punto de encuentro…",
+      notesPlaceholder: "Edades de los niños, parada extra, tablas de surf o equipaje adicional, punto de encuentro…",
       notesHint: "Todo lo que nuestro chofer deba saber para este traslado.",
       added: "Shuttle agregado",
       addedTo: (from: string, to: string) => `${from} → ${to} se agregó a tu viaje.`,

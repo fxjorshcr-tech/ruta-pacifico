@@ -4,6 +4,10 @@
  * src/lib/lunchStop.ts; this file only words
  * it, in both languages, for the booking form, the cart, the checkout, the
  * emails, the FAQ and llms.txt.
+ *
+ * The receipt of a booking is built here too (receiptLines), and it carries
+ * the other paid extra as well: the child seats, whose own copy lives in
+ * src/i18n/childSeats.ts.
  */
 
 import { defineCopy, type Locale } from "@/lib/i18n";
@@ -58,11 +62,13 @@ export const STOPS = defineCopy({
     checkoutLine: `Lunch stop free with ${FREE_FROM}+ transfers`,
     /** Label of the row in the booking emails. */
     emailLabel: "Stops",
-    /** The lines of the receipt when a booking carries stops. */
+    /** The lines of the receipt when a booking carries stops or child seats. */
     totals: {
       routes: (n: number) => (n === 1 ? "Transfer" : `Transfers (${n})`),
+      days: (n: number) => (n === 1 ? "Full day" : `Full days (${n})`),
       lunch: (n: number) => (n === 1 ? "Lunch stop" : `Lunch stop × ${n}`),
       discount: `Free lunch stop (${FREE_FROM}+ transfers)`,
+      seats: (n: number) => (n === 1 ? "Child seat" : `Child seats × ${n}`),
     },
     /** One line per leg in the "step by step" email. */
     legLunch: "Lunch stop on the way: about 1.5 hours at a local restaurant. Your meal is paid at the restaurant.",
@@ -115,8 +121,10 @@ export const STOPS = defineCopy({
     emailLabel: "Paradas",
     totals: {
       routes: (n: number) => (n === 1 ? "Traslado" : `Traslados (${n})`),
+      days: (n: number) => (n === 1 ? "Día completo" : `Días completos (${n})`),
       lunch: (n: number) => (n === 1 ? "Parada para almorzar" : `Parada para almorzar × ${n}`),
       discount: `Parada para almorzar gratis (${FREE_FROM} traslados o más)`,
+      seats: (n: number) => (n === 1 ? "Silla para niño" : `Sillas para niños × ${n}`),
     },
     legLunch: "Parada para almorzar en el camino: cerca de hora y media en un restaurante local. La comida la pagas en el restaurante.",
     includedStops: `Las paradas que agregaste a tu reserva van en la hoja de servicio de tu conductor, así que ya están previstas; la parada rápida de ${QUICK} minutos sigue siendo parte de cada traslado.`,
@@ -201,29 +209,38 @@ export function tripStopText(line: TripStopLine): string {
   return `${line.name} (${line.length}) · $${line.price}`;
 }
 
-/** One line of the receipt of a booking that carries stops. */
+/** One line of the receipt of a booking that carries stops or child seats. */
 export interface ReceiptLine {
-  key: "routes" | "lunch" | "discount";
+  key: "routes" | "days" | "lunch" | "discount" | "seats";
   label: string;
   /** USD; negative for the discount. */
   amount: number;
 }
 
 /**
- * The receipt of a booking, line by line: the transfers, the lunch stops
- * at their list price and, from 3 transfers, one line taking the lunch stops
- * off. The amounts add up to the booking total (stopsBreakdown). Empty for
- * a booking with no paid stop, which needs no breakdown.
+ * The receipt of a booking, line by line: the transfers, the full days, the
+ * lunch stops at their list price, from 3 transfers one line taking the
+ * lunch stops off, and the child seats (src/lib/childSeats.ts). The amounts
+ * add up to the booking total (stopsBreakdown). Empty for a booking with no
+ * paid stop and no child seat, which needs no breakdown.
  */
 export function receiptLines(trips: readonly TripItem[], locale: Locale = "en"): ReceiptLine[] {
   const b = stopsBreakdown(trips);
-  if (b.lunchStops === 0) return [];
+  if (b.lunchStops === 0 && b.childSeats === 0) return [];
   const t = STOPS[locale].totals;
-  const lines: ReceiptLine[] = [
-    { key: "routes", label: t.routes(countTransfers(trips)), amount: b.routes },
-  ];
+  const lines: ReceiptLine[] = [];
+  // A full-day service is not a transfer: it gets a line of its own, so a
+  // day booked with child seats never reads "Transfers (0)".
+  const transfers = countTransfers(trips);
+  const days = trips.length - transfers;
+  if (transfers > 0) {
+    const amount = Math.round((b.routes - b.dayServices) * 100) / 100;
+    lines.push({ key: "routes", label: t.routes(transfers), amount });
+  }
+  if (days > 0) lines.push({ key: "days", label: t.days(days), amount: b.dayServices });
   if (b.lunchStops > 0) lines.push({ key: "lunch", label: t.lunch(b.lunchStops), amount: b.lunchList });
   if (b.lunchDiscount > 0) lines.push({ key: "discount", label: t.discount, amount: -b.lunchDiscount });
+  if (b.childSeats > 0) lines.push({ key: "seats", label: t.seats(b.childSeats), amount: b.childSeatsCharge });
   return lines;
 }
 

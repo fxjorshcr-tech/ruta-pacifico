@@ -3,6 +3,7 @@ import { getSupabase } from "@/lib/supabase";
 import type { Faq } from "@/components/FaqAccordion";
 import { withCurrentContactIn } from "@/lib/contact";
 import { pickLocale, type Locale } from "@/lib/i18n";
+import { withPaidChildSeats } from "@/i18n/childSeats";
 
 /**
  * `*` rather than a column list so the optional Spanish columns
@@ -13,7 +14,13 @@ const COLUMNS = "*";
 
 type FaqRow = Faq & { question_es?: string | null; answer_es?: string | null };
 
-/** Rows straight from the table, in the requested language, with contact details brought up to date. */
+/**
+ * Rows straight from the table, in the requested language, with contact
+ * details brought up to date. A stored answer that still says the child
+ * seats cost nothing is replaced by the current one (src/i18n/childSeats.ts,
+ * owner's rule of 25-12-2026), in the language the row was shown in; it
+ * changes nothing once the row is updated.
+ */
 export function normalise(row: unknown, locale: Locale = "en"): Faq {
   const r = row as FaqRow;
   const faq: Faq = {
@@ -22,7 +29,9 @@ export function normalise(row: unknown, locale: Locale = "en"): Faq {
     question: pickLocale(locale, r.question_es, r.question),
     answer: pickLocale(locale, r.answer_es, r.answer),
   };
-  return withCurrentContactIn(faq, ["question", "answer"]);
+  // An untranslated row is shown in English on the Spanish site too.
+  const shownIn: Locale = locale === "es" && r.answer_es ? "es" : "en";
+  return withPaidChildSeats(withCurrentContactIn(faq, ["question", "answer"]), shownIn);
 }
 
 /**

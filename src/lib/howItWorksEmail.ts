@@ -4,6 +4,7 @@ import { INTL_LOCALE, type Locale } from "@/lib/i18n";
 import type { BookingEmailInput } from "@/lib/bookingEmails";
 import { customerLocale } from "@/lib/bookingEmails";
 import { STOPS, tripStopLines } from "@/i18n/stops";
+import { CHILD_SEATS, needsSeatNotice, tripSeatLine } from "@/i18n/childSeats";
 
 /**
  * "Your trip, step by step": the follow-up the customer gets ~20 minutes after
@@ -103,14 +104,12 @@ const COPY = {
       "Air conditioning, WiFi and bottled water on board.",
       "One complimentary 15-minute stop to stretch, use the restroom or take a photo.",
       "Luggage: 1 large suitcase + 1 carry-on per person. Surfboards or extra bags? Tell us in advance.",
-      "Child seats and boosters free of charge, on request.",
       "Flight tracking on every airport pickup. No surcharge for night or holiday pickups.",
     ],
     /** The list for a booking made only of full-day services. */
     includedDay: [
       "A private van just for your group, with a bilingual professional driver.",
       "Air conditioning and WiFi on board.",
-      "Child seats and boosters free of charge, on request.",
       "Not included: entrance fees, tickets, rentals and meals.",
     ],
     driverTitle: "Your driver’s details",
@@ -168,13 +167,11 @@ const COPY = {
       "Aire acondicionado, WiFi y agua embotellada a bordo.",
       "Una parada de cortesía de 15 minutos para estirar las piernas, ir al baño o tomar una foto.",
       "Equipaje: 1 maleta grande + 1 de mano por persona. ¿Tablas de surf o maletas extra? Avísanos con tiempo.",
-      "Sillas para niños y boosters gratis, bajo solicitud.",
       "Seguimiento de vuelo en todas las recogidas de aeropuerto. Sin recargo nocturno ni por feriados.",
     ],
     includedDay: [
       "Una van privada solo para tu grupo, con chofer profesional bilingüe.",
       "Aire acondicionado y WiFi a bordo.",
-      "Sillas para niños y boosters gratis, bajo solicitud.",
       "No incluye: entradas, tiquetes, alquileres ni comidas.",
     ],
     driverTitle: "Los datos de tu conductor",
@@ -232,6 +229,23 @@ function legStops(trip: TripItem, trips: TripItem[], locale: Locale): string {
     .join("");
 }
 
+/**
+ * The child seats of a leg (src/lib/childSeats.ts): the ones on the booking,
+ * installed before pickup, or, when children travel and none was added, the
+ * prices and how to add them. Nothing for a leg without children.
+ */
+function legSeats(trip: TripItem, locale: Locale): string {
+  const c = CHILD_SEATS[locale];
+  const line = tripSeatLine(trip, locale);
+  if (line) {
+    return `
+      <p style="margin:12px 0 0;font-size:13px;color:#444;">🪑 ${escapeHtml(c.legSeats(line.list))}</p>`;
+  }
+  if (!needsSeatNotice(trip)) return "";
+  return `
+      <p style="margin:12px 0 0;font-size:13px;color:#666;">${escapeHtml(c.none.saved(Boolean(trip.dayService)))}</p>`;
+}
+
 function legCard(trip: TripItem, index: number, trips: TripItem[], t: Copy, locale: Locale): string {
   const total = trips.length;
   const kind = legKind(trip);
@@ -263,7 +277,7 @@ function legCard(trip: TripItem, index: number, trips: TripItem[], t: Copy, loca
       <div style="font-size:16px;font-weight:700;color:${DARK};margin-top:2px;">${escapeHtml(trip.from)} → ${escapeHtml(trip.to)}</div>
       <div style="font-size:13px;color:#888;margin-top:4px;">${escapeHtml(fmtDate(trip.date, locale))} · ${escapeHtml(time)} · ${t.pax(trip.adults, trip.children)}${duration ? ` · ${trip.dayService ? escapeHtml(duration) : t.duration(escapeHtml(duration))}` : ""}</div>
       ${trip.flight ? `<div style="font-size:13px;color:#888;margin-top:2px;">${t.flight}: ${escapeHtml(trip.flight)}</div>` : ""}
-      ${how}${legStops(trip, trips, locale)}
+      ${how}${legStops(trip, trips, locale)}${legSeats(trip, locale)}
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin-top:12px;font-size:13px;">
         <tr><td style="color:#888;padding:2px 10px 2px 0;white-space:nowrap;">${t.addrPickup}:</td><td style="color:#222;">${escapeHtml(trip.pickup)}</td></tr>
         <tr><td style="color:#888;padding:2px 10px 2px 0;white-space:nowrap;">${t.addrDropoff}:</td><td style="color:#222;">${escapeHtml(trip.dropoff)}</td></tr>
@@ -279,10 +293,14 @@ export function renderHowItWorksHtml(b: BookingEmailInput): { subject: string; h
   // "What's included": the list for transfers or for a day service and, when
   // the booking carries a paid stop, one line right after the quick stop so
   // the two are not confused.
-  const included: string[] = [...(b.trips.every((tr) => tr.dayService) ? t.includedDay : t.included)];
+  const allDays = b.trips.every((tr) => tr.dayService);
+  const included: string[] = [...(allDays ? t.includedDay : t.included)];
   if (b.trips.some((tr) => tripStopLines(tr, b.trips, locale).length > 0)) {
     included.splice(3, 0, STOPS[locale].includedStops);
   }
+  // Child seats close the list, said as what they are: an optional paid
+  // extra, never part of the price (src/lib/childSeats.ts).
+  included.push(escapeHtml(CHILD_SEATS[locale].notIncluded(allDays)));
   const html = `<!DOCTYPE html>
 <html lang="${locale}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">${EMAIL_FONT_LINK}<title>${t.title}</title></head>

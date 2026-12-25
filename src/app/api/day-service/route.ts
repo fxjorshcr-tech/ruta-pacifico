@@ -10,7 +10,9 @@ import { DAY_SERVICE_API } from "@/i18n/dayServices";
  * Book a full-day service (src/lib/dayServices.ts) from its page: the van
  * and driver for a day in La Fortuna, or the day at Las Catalinas.
  *
- * The request is validated and priced on the server from the config alone,
+ * The request is validated and priced on the server from the config alone
+ * (the day, the guide and the optional child seats of
+ * src/lib/childSeats.ts, cleaned in buildDayServiceBooking),
  * saved in `rp_bookings` as one unpaid trip, exactly like the card branch of
  * /api/bookings, and registered in the operations panel as pending. The
  * page then sends the customer to /private-shuttle/checkout?pay=<id>, the
@@ -42,6 +44,7 @@ export async function POST(request: NextRequest) {
     return Response.json({ ok: false, error: copy.unavailable }, { status: 503 });
   }
 
+  // `total` is the day plus its child seats; `trip.price` stays the day alone.
   const { trip, total, customer, locale } = built;
   const confirmationCode = generateConfirmationCode();
   const db = getSupabaseAdmin();

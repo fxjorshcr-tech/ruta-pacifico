@@ -4,6 +4,7 @@ import Link from "@/components/LocaleLink";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
 import TripStops, { LunchStopNotice } from "@/components/TripStops";
+import TripChildSeats from "@/components/ChildSeats";
 import { formatDate, formatTime, getCartTotal, type TripItem, type TripStop } from "@/lib/booking";
 
 interface Props {
@@ -72,6 +73,9 @@ export default function BookingCart({ items, onRemove, onToggleStop, pendingRout
               onToggle={onToggleStop ? (stop, on) => onToggleStop(item.id, stop, on) : undefined}
               className="mt-3"
             />
+            {/* Child seats: what this shuttle carries and what it adds, or,
+                with children and no seat, the prices and where to add them. */}
+            <TripChildSeats trip={item} notice="cart" className="mt-3" />
           </div>
         ))}
       </div>

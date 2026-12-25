@@ -5,6 +5,7 @@ import { isAirportOrigin } from "@/lib/slug";
 import { VEHICLE_TIERS } from "@/lib/vehicles";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
 import { packagePriceFaq, routeStopsAnswer } from "@/i18n/stops";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Route-specific questions and answers, generated from the data we already
@@ -172,7 +173,11 @@ export function buildRouteFaqs(
   // 5. Child seats
   faqs.push({
     q: `Do you have child seats for the trip to ${D}?`,
-    a: `Yes, and they are free. Costa Rican law requires a car seat or booster for children under 12 or shorter than 1.45 m (4 ft 9 in), so tell us the ages when you book and the right seats are installed before pickup.`,
+    // An optional paid extra (src/lib/childSeats.ts); the sentence about the
+    // law is the one this answer already carried.
+    a: CHILD_SEATS.en.routeAnswer(
+      "Costa Rican law requires a car seat or booster for children under 12 or shorter than 1.45 m (4 ft 9 in)",
+    ),
   });
 
   // 6. Delays / night travel
@@ -265,7 +270,9 @@ function buildRouteFaqsEs(route: Route, ctx: Context): RouteFaq[] {
   // 5. Sillas para niños
   faqs.push({
     q: `¿Tienen sillas para niños para el viaje a ${D}?`,
-    a: `Sí, y son gratis. La ley de Costa Rica exige silla de carro o booster para menores de 12 años o que midan menos de 1,45 m, así que dinos las edades al reservar y las sillas correctas van instaladas antes de recogerte.`,
+    a: CHILD_SEATS.es.routeAnswer(
+      "La ley de Costa Rica exige silla de carro o booster para menores de 12 años o que midan menos de 1,45 m",
+    ),
   });
 
   // 6. Atrasos / viajes de noche

@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Copy for the ~1,400 route pages (`/private-shuttle/[slug]`), the
@@ -76,7 +77,7 @@ export const ROUTE = defineCopy({
       privateServiceLabel: "Private service",
       privateServiceValue: (maxPax: number) => `Just your group — up to ${maxPax} pax`,
       includedLabel: "What's included",
-      includedValue: "WiFi, water, child seats",
+      includedValue: "WiFi, water, luggage",
     },
 
     /**
@@ -101,7 +102,7 @@ export const ROUTE = defineCopy({
       pickupHotel: (origen: string) =>
         ` Pickup is at the door of your hotel, villa or rental in ${origen}, at the time you choose.`,
       closing:
-        " The price is the same any day or hour of the year and includes the driver, fuel, tolls, WiFi, bottled water and child seats. Book online; nothing is paid at pickup.",
+        " The price is the same any day or hour of the year and includes the driver, fuel, tolls, WiFi and bottled water; child seats are an optional extra. Book online; nothing is paid at pickup.",
       /** "Prices updated October 2026": visible freshness stamp. */
       pricesUpdated: (date: string) => `Prices updated ${date}`,
     },
@@ -137,7 +138,7 @@ export const ROUTE = defineCopy({
         ],
         ["Who is on board", "Only your group", "Other travellers", "Only your group", "Only your group"],
         ["Flight tracking", "Included", "Not usually", "No", "Not applicable"],
-        ["Child seats", "Free, installed before pickup", "Varies", "Rarely available", "Daily surcharge"],
+        ["Child seats", CHILD_SEATS.en.compareCell, "Varies", "Rarely available", "Daily surcharge"],
       ],
     },
 
@@ -160,9 +161,10 @@ export const ROUTE = defineCopy({
         "Professional bilingual (English / Spanish) driver",
         "Fuel, tolls and 13% VAT",
         "Air conditioning, free WiFi, bottled water, phone chargers",
-        "Child and booster seats on request, free",
         "Real-time flight tracking on airport pickups",
         "Free changes and cancellation up to 48 hours before pickup",
+        // Said here so the list is never read as covering them (src/lib/childSeats.ts).
+        `Child seats are a separate optional extra: ${CHILD_SEATS.en.priceList}, ${CHILD_SEATS.en.per}`,
       ],
       related: "Related routes",
       returnTrip: "Return trip",
@@ -251,7 +253,7 @@ export const ROUTE = defineCopy({
       privateServiceLabel: "Servicio privado",
       privateServiceValue: (maxPax: number) => `Solo tu grupo — hasta ${maxPax} pax`,
       includedLabel: "Qué incluye",
-      includedValue: "WiFi, agua, sillas para niños",
+      includedValue: "WiFi, agua, equipaje",
     },
 
     answer: {
@@ -270,7 +272,7 @@ export const ROUTE = defineCopy({
       pickupHotel: (origen: string) =>
         ` Te recogemos en la puerta de tu hotel, villa o alquiler en ${origen}, a la hora que elijas.`,
       closing:
-        " El precio es el mismo cualquier día y hora del año e incluye el chofer, el combustible, los peajes, WiFi, agua embotellada y sillas para niños. Reserva en línea; no se paga nada en la recogida.",
+        " El precio es el mismo cualquier día y hora del año e incluye el chofer, el combustible, los peajes, WiFi y agua embotellada; las sillas para niños son un extra opcional. Reserva en línea; no se paga nada en la recogida.",
       pricesUpdated: (date: string) => `Precios actualizados: ${date}`,
     },
 
@@ -304,7 +306,7 @@ export const ROUTE = defineCopy({
         ],
         ["Quién va a bordo", "Solo tu grupo", "Otros viajeros", "Solo tu grupo", "Solo tu grupo"],
         ["Seguimiento de vuelo", "Incluido", "Normalmente no", "No", "No aplica"],
-        ["Sillas para niños", "Gratis, instaladas antes de la recogida", "Depende", "Rara vez disponibles", "Recargo diario"],
+        ["Sillas para niños", CHILD_SEATS.es.compareCell, "Depende", "Rara vez disponibles", "Recargo diario"],
       ],
     },
 
@@ -326,9 +328,9 @@ export const ROUTE = defineCopy({
         "Chofer profesional bilingüe (español / inglés)",
         "Combustible, peajes y 13% de IVA",
         "Aire acondicionado, WiFi gratis, agua embotellada, cargadores",
-        "Sillas de carro y boosters para niños a solicitud, gratis",
         "Seguimiento del vuelo en tiempo real en recogidas de aeropuerto",
         "Cambios y cancelación gratis hasta 48 horas antes de la recogida",
+        `Las sillas para niños son un extra opcional aparte: ${CHILD_SEATS.es.priceList}, ${CHILD_SEATS.es.per}`,
       ],
       related: "Rutas relacionadas",
       returnTrip: "Viaje de regreso",

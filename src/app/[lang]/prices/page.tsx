@@ -32,6 +32,8 @@ import {
   type Locale } from "@/lib/i18n";
 import { PRICES } from "@/i18n/prices";
 import { BOOK_TOGETHER_TIP, STOPS } from "@/i18n/stops";
+import { CHILD_SEATS } from "@/i18n/childSeats";
+import { CHILD_SEAT_KINDS, CHILD_SEAT_PRICES } from "@/lib/childSeats";
 
 const HERO_URL =
   "https://mmlbslwljvmscbgsqkkq.supabase.co/storage/v1/object/public/Ruta%20Pacifico/hero-ruta-pacifico.webp";
@@ -301,6 +303,7 @@ export default async function PricesPage({ params }: { params: Params }) {
   const locale = await localeFromParams(params);
   const t = PRICES[locale];
   const stops = STOPS[locale];
+  const seats = CHILD_SEATS[locale];
   const [routes, destinations] = await Promise.all([getRoutes(), getDestinations()]);
   const groups = groupRoutesForPriceList(routes, { indexableOnly: true, destinations, locale });
   const pairGroups = pairRoutesForPriceList(routes, { indexableOnly: true, destinations, locale });
@@ -392,6 +395,28 @@ export default async function PricesPage({ params }: { params: Params }) {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Child seats: an optional paid extra, each kind with the age it
+              is usually for and its price, from src/lib/childSeats.ts
+              through src/i18n/childSeats.ts. */}
+          <div className="mt-8 border-t border-black/5 pt-6">
+            <h2 className="text-lg font-bold text-foreground">{seats.prices.title}</h2>
+            <p className="mt-1 text-sm text-foreground/70">{seats.prices.intro}</p>
+            <ul className="mt-4 divide-y divide-black/5 overflow-hidden rounded-2xl border border-black/5">
+              {CHILD_SEAT_KINDS.map((kind) => (
+                <li key={kind} className="px-4 py-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                    <span className="font-bold text-foreground">{seats.kinds[kind].name}</span>
+                    <span className="text-sm font-semibold text-foreground/70">
+                      {seats.prices.perSeat(CHILD_SEAT_PRICES[kind])}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs text-foreground/50">{seats.kinds[kind].age}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-xs text-foreground/50">{seats.picker.ages}</p>
           </div>
 
           {pairGroups.length > 1 ? (

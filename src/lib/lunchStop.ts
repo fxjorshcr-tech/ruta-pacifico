@@ -19,11 +19,18 @@
  * Owner's rule, 12-12-2026. Cant Wait Travel applies the same one in
  * cwt-web/reservas-app/src/lib/lunch-stop-perk.ts: a change goes in both.
  *
- * No customer copy lives here (see src/i18n/stops.ts), and nothing is
- * imported at runtime, so the arithmetic can be exercised on its own.
+ * The amounts of a booking (tripAmount, bookingTotal, stopsBreakdown) also
+ * count the other paid extra, the child seats of src/lib/childSeats.ts, so
+ * every total on the site is added up in one place.
+ *
+ * No customer copy lives here (see src/i18n/stops.ts), and the only thing
+ * imported at runtime is src/lib/childSeats.ts, which imports nothing, so
+ * the arithmetic can be exercised on its own. That import spells out its
+ * `.ts` so that Node can run this file as it is (`npm test`).
  */
 
 import type { TripItem } from "@/lib/booking";
+import { bookingChildSeats, bookingChildSeatsCharge, childSeatsCharge } from "./childSeats.ts";
 
 export const LUNCH_STOP = {
   /** USD per transfer. */
@@ -102,9 +109,9 @@ export function isLunchStopOffered(from: string, to: string): boolean {
   return true;
 }
 
-/** The part of a cart item the stops depend on. */
+/** The part of a cart item the stops, and the amounts of a booking, depend on. */
 export type StopTrip = Pick<TripItem, "from" | "to"> &
-  Partial<Pick<TripItem, "dayService" | "lunchStop">>;
+  Partial<Pick<TripItem, "dayService" | "lunchStop" | "children" | "childSeats">>;
 
 /** A private transfer, as opposed to a full-day service. */
 export function isTransfer(trip: Partial<Pick<TripItem, "dayService">>): boolean {
@@ -165,19 +172,24 @@ function money(amount: number): number {
 }
 
 /**
- * What one trip adds to the booking total: its route price plus its stops.
+ * What one trip adds to the booking total: its route price (or the price of
+ * its day), plus its stops, plus its child seats (src/lib/childSeats.ts).
  * The per-trip amounts of a booking always add up to `bookingTotal`.
  */
 export function tripAmount(
   trip: StopTrip & Pick<TripItem, "price">,
   trips: readonly StopTrip[],
 ): number {
-  return money((Number(trip.price) || 0) + tripStopsCharge(trip, trips));
+  return money((Number(trip.price) || 0) + tripStopsCharge(trip, trips) + childSeatsCharge(trip));
 }
 
-/** The booking total: every route price plus the stops. */
+/** The booking total: every route price plus the stops and the child seats. */
 export function bookingTotal(trips: readonly (StopTrip & Pick<TripItem, "price">)[]): number {
-  return money(trips.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0) + stopsCharge(trips));
+  return money(
+    trips.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0) +
+      stopsCharge(trips) +
+      bookingChildSeatsCharge(trips),
+  );
 }
 
 /** Lunch stops the booking gets at no charge: all of them from 3 transfers, none before. */
@@ -192,18 +204,23 @@ export function lunchStopSavings(trips: readonly StopTrip[]): number {
 
 /**
  * The booking total, line by line, as the receipt prints it: every stop at
- * its list price, then one line for what the 3-transfer rule takes off.
- * `routes + lunchList - lunchDiscount` is always `total`,
- * and `total` is always `bookingTotal(trips)`.
+ * its list price, one line for what the 3-transfer rule takes off, and the
+ * child seats. `routes + lunchList - lunchDiscount + childSeatsCharge` is
+ * always `total`, and `total` is always `bookingTotal(trips)`.
  */
 export interface StopsBreakdown {
-  /** Route prices of every item, before any stop. */
+  /** Base prices of every item, transfers and full days, before any extra. */
   routes: number;
+  /** The part of `routes` that is full-day services (0 in a booking of transfers). */
+  dayServices: number;
   /** Lunch stops in the booking, and what they cost at list price. */
   lunchStops: number;
   lunchList: number;
   /** What the 3-transfer rule takes off: `lunchList` or 0. */
   lunchDiscount: number;
+  /** Child seats in the booking (src/lib/childSeats.ts), and what they cost. */
+  childSeats: number;
+  childSeatsCharge: number;
   /** What is charged. */
   total: number;
 }
@@ -211,16 +228,21 @@ export interface StopsBreakdown {
 export function stopsBreakdown(
   trips: readonly (StopTrip & Pick<TripItem, "price">)[],
 ): StopsBreakdown {
-  const routes = money(trips.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0));
+  const base = (items: typeof trips) => money(items.reduce((sum, trip) => sum + (Number(trip.price) || 0), 0));
+  const routes = base(trips);
   const lunchStops = countLunchStops(trips);
   const lunchList = lunchStops * LUNCH_STOP.price;
   const lunchDiscount = lunchStopSavings(trips);
+  const seatsCharge = bookingChildSeatsCharge(trips);
   return {
     routes,
+    dayServices: base(trips.filter((trip) => !isTransfer(trip))),
     lunchStops,
     lunchList,
     lunchDiscount,
-    total: money(routes + lunchList - lunchDiscount),
+    childSeats: bookingChildSeats(trips),
+    childSeatsCharge: seatsCharge,
+    total: money(routes + lunchList - lunchDiscount + seatsCharge),
   };
 }
 
@@ -228,7 +250,8 @@ export function stopsBreakdown(
  * The trip with only the stops we sell on it: a flag for a stop the route
  * does not offer is dropped, and so is the retired supermarket stop that an
  * old cart may still carry. The server runs every booking through this
- * before pricing or saving it, whatever the browser sent.
+ * before pricing or saving it, whatever the browser sent, together with
+ * withCleanChildSeats (src/lib/childSeats.ts) for the seats.
  */
 export function withOfferedStops<T extends StopTrip>(trip: T): T {
   const clean: StopTrip & { supermarketStop?: unknown } = { ...trip };

@@ -1,6 +1,7 @@
 import { defineCopy } from "@/lib/i18n";
 import { LEAD_TIME_MESSAGE } from "@/lib/leadTime";
 import { STOPS } from "@/i18n/stops";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /** Spanish twin of LEAD_TIME_MESSAGE (src/lib/leadTime.ts). */
 const LEAD_TIME_MESSAGE_ES =
@@ -21,7 +22,7 @@ const INCLUDED_EN = [
   "Door-to-door private service",
   "Free Wi-Fi & bottled water",
   "Professional bilingual driver",
-  "All-inclusive pricing",
+  "Fixed price, taxes and tolls included",
 ];
 const INCLUDED_ES = [
   "Van espaciosa con aire acondicionado",
@@ -29,19 +30,21 @@ const INCLUDED_ES = [
   "Servicio privado puerta a puerta",
   "Wi-Fi y agua embotellada gratis",
   "Chofer profesional bilingüe",
-  "Precio todo incluido",
+  "Precio fijo, con impuestos y peajes",
 ];
 const IMPORTANT_EN = [
   "1 large bag + 1 carry-on per person",
   "One complimentary 15-min stop",
-  "Baby car seats & boosters free",
+  // Child seats: an optional paid extra (src/lib/childSeats.ts). The line
+  // keeps its place, because the confirmation matches icons by position.
+  CHILD_SEATS.en.listLine,
   "No refund within 48h of pickup",
   "Free changes up to 48h before",
 ];
 const IMPORTANT_ES = [
   "1 maleta grande + 1 de mano por persona",
   "Una parada de 15 min de cortesía",
-  "Sillas para niños y boosters gratis",
+  CHILD_SEATS.es.listLine,
   "Sin reembolso dentro de las 48 h previas a la recogida",
   "Cambios gratis hasta 48 h antes",
 ];
@@ -69,13 +72,13 @@ const DAY_INCLUDED_ES = [
 ];
 const DAY_IMPORTANT_EN = [
   "Meals, entrance fees and activities are paid at each place",
-  "Baby car seats & boosters free",
+  CHILD_SEATS.en.listLineDay,
   "No refund within 48h of pickup",
   "Free changes up to 48h before",
 ];
 const DAY_IMPORTANT_ES = [
   "Comidas, entradas y actividades se pagan en cada lugar",
-  "Sillas para niños y boosters gratis",
+  CHILD_SEATS.es.listLineDay,
   "Sin reembolso dentro de las 48 h previas a la recogida",
   "Cambios gratis hasta 48 h antes",
 ];

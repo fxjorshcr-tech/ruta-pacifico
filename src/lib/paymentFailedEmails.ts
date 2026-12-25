@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { sendEmail, escapeHtml, getAdminRecipients, getNotificationsFrom, EMAIL_FONT_STACK, EMAIL_FONT_LINK } from "@/lib/email";
 import { loadRpBooking, isRpBookingPaid, type RpBookingRow } from "@/lib/rpBookings";
 import type { Locale } from "@/lib/i18n";
+import { ownerChildSeatLines } from "@/lib/childSeats";
 
 /**
  * A card payment failed (bank declined, 3-D Secure not completed): the customer
@@ -100,6 +101,12 @@ function opsHtml(b: RpBookingRow, input: PaymentFailedInput, retryUrl: string): 
       ? `3-D Secure not completed by the bank (status ${escapeHtml(input.threeDsStatus)})`
       : `Bank declined (${escapeHtml(input.isoCode || "")} ${escapeHtml(input.gatewayMessage || "")})`;
   const legs = (b.trips || []).map((tr) => `<div>${escapeHtml(tr.from)} → ${escapeHtml(tr.to)} · ${escapeHtml(tr.date)} ${escapeHtml(tr.time)}</div>`).join("");
+  // Child seats, as the owner reads them on every notice of a booking
+  // (src/lib/childSeats.ts): one line per leg with children. The card did
+  // not go through, so the line says "pedidas", not "cobradas".
+  const seats = ownerChildSeatLines(b.trips || [], { unpaid: true })
+    .map((line) => `<div style="margin-top:6px;font-weight:700;">${escapeHtml(line.text)}</div>`)
+    .join("");
   const phone = (b.customer_phone || "").replace(/[^0-9]/g, "");
   return `<!DOCTYPE html><html><body style="font-family:${EMAIL_FONT_STACK};background:#f5f5f5;margin:0;padding:20px;">
   <div style="max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;">
@@ -110,7 +117,7 @@ function opsHtml(b: RpBookingRow, input: PaymentFailedInput, retryUrl: string): 
     <div style="padding:20px 22px;color:#111;font-size:14px;line-height:1.6;">
       <p style="margin:0 0 6px;"><strong>${escapeHtml(b.customer_name)}</strong> · <a href="mailto:${escapeHtml(b.customer_email)}">${escapeHtml(b.customer_email)}</a>${phone ? ` · <a href="https://wa.me/${phone}">${escapeHtml(b.customer_phone || "")}</a>` : ""}${b.locale ? ` · ${b.locale.toUpperCase()}` : ""}</p>
       <p style="margin:0 0 10px;color:#991b1b;"><strong>Why:</strong> ${reason}${input.cardBrand ? ` · ${escapeHtml(input.cardBrand)}` : ""}</p>
-      <div style="background:#f9fafb;border-left:4px solid #ef4444;border-radius:8px;padding:12px 14px;font-size:13px;">${legs}</div>
+      <div style="background:#f9fafb;border-left:4px solid #ef4444;border-radius:8px;padding:12px 14px;font-size:13px;">${legs}${seats}</div>
       <p style="margin:12px 0 0;">${input.kind === "declined" ? "The customer got an email with the bank tip and the retry link." : "Nothing was sent to the customer: this looks like a problem on our side."} Retry link: <a href="${retryUrl}">${retryUrl}</a></p>
     </div>
   </div></body></html>`;

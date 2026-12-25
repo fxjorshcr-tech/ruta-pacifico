@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Copy for the destination hub pages (/tamarindo-shuttle, /es/tamarindo-shuttle…).
@@ -136,7 +137,7 @@ export const DESTINATION_HUB = defineCopy({
     },
     vehicles: {
       heading: "The vehicles",
-      body: "One price per vehicle, by group size. Every vehicle has air conditioning, WiFi, water and child seats on request.",
+      body: "One price per vehicle, by group size. Every vehicle has air conditioning, WiFi and water. Child seats are an optional extra you add when you book.",
       pax: (min: number, max: number) => `${min}–${max} passengers`,
     },
     faqHeading: (name: string) => `Questions about shuttles to ${name}`,
@@ -167,7 +168,9 @@ export const DESTINATION_HUB = defineCopy({
       });
       out.push({
         q: `Do you have child seats for the trip to ${f.name}?`,
-        a: `Yes, and they are free. Costa Rican law requires a car seat or booster for children under 12 or shorter than 1.45 m (4 ft 9 in), so tell us the ages when you book and the right seats are installed before pickup.`,
+        a: CHILD_SEATS.en.routeAnswer(
+          "Costa Rican law requires a car seat or booster for children under 12 or shorter than 1.45 m (4 ft 9 in)",
+        ),
       });
       out.push({
         q: `What is the cancellation policy for a ${f.name} shuttle?`,
@@ -281,7 +284,7 @@ export const DESTINATION_HUB = defineCopy({
     },
     vehicles: {
       heading: "Los vehículos",
-      body: "Un precio por vehículo, según el tamaño del grupo. Todos tienen aire acondicionado, WiFi, agua y sillas para niños a solicitud.",
+      body: "Un precio por vehículo, según el tamaño del grupo. Todos tienen aire acondicionado, WiFi y agua. Las sillas para niños son un extra opcional que agregas al reservar.",
       pax: (min: number, max: number) => `${min}–${max} pasajeros`,
     },
     faqHeading: (name: string) => `Preguntas sobre los shuttles a ${name}`,
@@ -312,7 +315,9 @@ export const DESTINATION_HUB = defineCopy({
       });
       out.push({
         q: `¿Tienen sillas para niños para el viaje a ${f.name}?`,
-        a: `Sí, y son gratis. La ley costarricense exige silla de carro o booster para menores de 12 años o de menos de 1,45 m, así que dinos las edades al reservar y las sillas correctas van instaladas antes de la recogida.`,
+        a: CHILD_SEATS.es.routeAnswer(
+          "La ley costarricense exige silla de carro o booster para menores de 12 años o de menos de 1,45 m",
+        ),
       });
       out.push({
         q: `¿Cuál es la política de cancelación de un shuttle a ${f.name}?`,

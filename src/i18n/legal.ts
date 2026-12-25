@@ -1,5 +1,6 @@
 import { defineCopy } from "@/lib/i18n";
 import { ICT_LICENSE_NUMBER, RESERVATIONS_EMAIL, WHATSAPP_DISPLAY } from "@/lib/contact";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Terms & Conditions, Privacy Policy and Refund Policy
@@ -87,7 +88,7 @@ export const LEGAL = defineCopy<LegalCopy>({
           heading: "3. Bookings and confirmation",
           bullets: [
             "When you book online you receive a reservation email with a confirmation code. Shortly afterwards we send a secure payment link. The booking is final once payment has been received.",
-            "Prices are quoted in United States dollars, per vehicle, and include Costa Rica's 13 % VAT, tolls, fuel, the driver, flight tracking and child seats. There is no per-person charge and no surcharge for night, holiday or airport pickups.",
+            "Prices are quoted in United States dollars, per vehicle, and include Costa Rica's 13 % VAT, tolls, fuel, the driver and flight tracking. Child seats are an optional extra, priced per seat and per transfer (section 11). There is no per-person charge and no surcharge for night, holiday or airport pickups.",
             "You are responsible for giving us accurate pickup details: address or hotel, flight number, date and time, and the number of passengers and bags. Delays or missed pickups caused by incorrect details may lead to additional charges or loss of the service.",
           ],
         },
@@ -136,7 +137,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "11. Children and child seats",
           paragraphs: [
-            "Costa Rican law requires an appropriate restraint for every minor. Child seats and boosters are included at no charge; tell us the age of each child when you book so the right seat is installed before pickup.",
+            `Costa Rican law requires an appropriate restraint for every minor. Child seats are an optional extra that you add when you book: ${CHILD_SEATS.en.priceList}, ${CHILD_SEATS.en.per} (a full-day service counts as one transfer). The seats on your booking are installed before pickup. You may also bring your own.`,
           ],
         },
         {
@@ -344,7 +345,7 @@ export const LEGAL = defineCopy<LegalCopy>({
           heading: "3. Reservas y confirmación",
           bullets: [
             "Al reservar en línea recibe un correo de reserva con un código de confirmación. Poco después le enviamos un enlace de pago seguro. La reserva queda en firme una vez recibido el pago.",
-            "Los precios se indican en dólares de los Estados Unidos, por vehículo, e incluyen el 13 % de IVA de Costa Rica, peajes, combustible, chofer, seguimiento de vuelo y sillas para niños. No hay cobro por persona ni recargo por recogidas nocturnas, en feriados o en el aeropuerto.",
+            "Los precios se indican en dólares de los Estados Unidos, por vehículo, e incluyen el 13 % de IVA de Costa Rica, peajes, combustible, chofer y seguimiento de vuelo. Las sillas para niños son un extra opcional, con precio por silla y por traslado (sección 11). No hay cobro por persona ni recargo por recogidas nocturnas, en feriados o en el aeropuerto.",
             "Usted es responsable de darnos datos de recogida correctos: dirección u hotel, número de vuelo, fecha y hora, y cantidad de pasajeros y maletas. Los retrasos o recogidas fallidas por datos incorrectos pueden generar cargos adicionales o la pérdida del servicio.",
           ],
         },
@@ -393,7 +394,7 @@ export const LEGAL = defineCopy<LegalCopy>({
         {
           heading: "11. Menores y sillas de seguridad",
           paragraphs: [
-            "La ley costarricense exige un sistema de retención adecuado para cada menor. Las sillas para niños y los boosters están incluidos sin costo; indíquenos la edad de cada menor al reservar para que la silla correcta esté instalada antes de la recogida.",
+            `La ley costarricense exige un sistema de retención adecuado para cada menor. Las sillas para niños son un extra opcional que se agrega al reservar: ${CHILD_SEATS.es.priceList}, ${CHILD_SEATS.es.per} (un día completo cuenta como un traslado). Las sillas de la reserva van instaladas antes de la recogida. También puede traer las suyas.`,
           ],
         },
         {

@@ -7,6 +7,7 @@ import SiteNav from "@/components/SiteNav";
 import PhoneInput from "@/components/PhoneInput";
 import PowertranzHostedPayment from "@/components/PowertranzHostedPayment";
 import TripStops, { LunchStopNotice, StopsReceipt } from "@/components/TripStops";
+import TripChildSeats from "@/components/ChildSeats";
 import { useLocale } from "@/components/LocaleProvider";
 import { localePath } from "@/lib/i18n";
 import { useSafeRouter } from "@/lib/safeNavigation";
@@ -22,6 +23,7 @@ import {
   generateConfirmationCode,
   formatDate,
   formatTime,
+  setTripChildSeats,
   setTripStop,
   tripDurationLabel,
   type TripItem,
@@ -99,13 +101,16 @@ export default function CheckoutPage() {
   const [resume, setResume] = useState<{ loading: boolean; trips: TripItem[] } | null>(null);
 
   const trips = resume ? resume.trips : cart;
-  // Route prices plus the paid stops (src/lib/lunchStop.ts). Once the booking
-  // is saved, the figure is the one the server worked out: what the card
-  // step charges.
+  // Route prices plus the paid stops (src/lib/lunchStop.ts) and the child
+  // seats (src/lib/childSeats.ts). Once the booking is saved, the figure is
+  // the one the server worked out: what the card step charges.
   const total = cardStep ? cardStep.total : getCartTotal(trips);
   // The stops can change until the booking is saved; a saved booking (the
   // card step, a pay-by-link visit) only lists the ones it has.
   const stopsEditable = !resume && !cardStep && !submitting;
+  // Same for the child seats; while the booking is being sent their picker
+  // stays in place, switched off.
+  const seatsEditable = !resume && !cardStep;
   // A full-day service reads as "your day": no luggage or courtesy-stop lines.
   const isDay = trips.length > 0 && trips.every((trip) => trip.dayService);
 
@@ -425,6 +430,15 @@ export default function CheckoutPage() {
                         onToggle={stopsEditable ? (stop, on) => setTripStop(trip.id, stop, on) : undefined}
                         className="mt-4 border-t border-black/5 pt-4"
                       />
+                      {/* Child seats, when children travel: the picker while
+                          the trip can change, what the booking carries after. */}
+                      <TripChildSeats
+                        trip={trip}
+                        onChange={seatsEditable ? (seats) => setTripChildSeats(trip.id, seats) : undefined}
+                        disabled={submitting}
+                        notice="saved"
+                        className="mt-4 border-t border-black/5 pt-4"
+                      />
                     </div>
                   );
                 })}
@@ -677,7 +691,7 @@ export default function CheckoutPage() {
               {/* Total + Pay */}
               <div className="sticky top-24 space-y-6">
                 <div className="rounded-2xl border border-sunset-orange/20 bg-sunset-orange/5 p-6">
-                  {/* Stops at list price, and what 3 transfers take off. */}
+                  {/* Stops at list price, what 3 transfers take off, and the child seats. */}
                   <StopsReceipt
                     trips={trips}
                     total={total}

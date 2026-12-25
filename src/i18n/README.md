@@ -80,7 +80,9 @@ const t = BOOKING[locale];
   cantwaittravelcr.com/es. Natural marketing copy, not literal.
 * Terminology: *shuttle privado*, *traslado*, *chofer*, *aeropuerto de
   Liberia (LIR)*, *precio fijo*, *puerta a puerta*, *seguimiento de vuelo*,
-  *sillas para niños*, *Reservar*, *Nosotros y Contacto*, *Preguntas frecuentes*.
+  *sillas para niños* (*silla para bebé (nido)*, *silla para niño*, *booster*:
+  a paid optional extra, see `childSeats.ts`; never «gratis» or «incluidas»),
+  *Reservar*, *Nosotros y Contacto*, *Preguntas frecuentes*.
 * Never translate: Ruta Pacifico, WhatsApp, LIR, SJO, route and hotel
   names from the database (`origen`, `destino`), prices, the licence number.
 * English strings stay byte-identical to what the page had before; the

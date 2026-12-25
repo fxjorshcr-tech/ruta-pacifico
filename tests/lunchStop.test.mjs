@@ -1,7 +1,8 @@
 // The arithmetic of the paid stops (src/lib/lunchStop.ts): what a booking is
 // charged, what the server drops and what the panel is told. Run with
-// `npm test` (Node's own test runner; the file under test imports nothing at
-// runtime, so no build step is needed).
+// `npm test` (Node's own test runner; the file under test imports only
+// src/lib/childSeats.ts at runtime, by its relative path, so no build step is
+// needed). The child seats have their own tests in childSeats.test.mjs.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -99,9 +100,12 @@ test("three transfers: every lunch stop is free and the receipt says how much", 
   assert.equal(lunchStopSavings(trips), 135);
   assert.deepEqual(stopsBreakdown(trips), {
     routes: 694,
+    dayServices: 0,
     lunchStops: 3,
     lunchList: 135,
     lunchDiscount: 135,
+    childSeats: 0,
+    childSeatsCharge: 0,
     total: 694,
   });
 });
@@ -145,9 +149,12 @@ test("an old supermarket flag next to a lunch stop leaves only the lunch stop", 
   assert.equal(bookingTotal(three), 190 + 330 + 220);
   assert.deepEqual(stopsBreakdown(three), {
     routes: 740,
+    dayServices: 0,
     lunchStops: 1,
     lunchList: 45,
     lunchDiscount: 45,
+    childSeats: 0,
+    childSeatsCharge: 0,
     total: 740,
   });
 });

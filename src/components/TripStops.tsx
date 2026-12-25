@@ -189,9 +189,10 @@ interface ReceiptProps {
 }
 
 /**
- * The receipt of a booking that carries stops, above its total: the
- * transfers, each stop at its list price and, from 3 transfers, the line
- * that takes the lunch stops off. Renders nothing for a booking with no stop.
+ * The receipt of a booking that carries stops or child seats, above its
+ * total: the transfers (or the full day), each stop at its list price, from
+ * 3 transfers the line that takes the lunch stops off, and the child seats
+ * (src/lib/childSeats.ts). Renders nothing for a booking with neither.
  */
 export function StopsReceipt({ trips, total, dark = false, className = "" }: ReceiptProps) {
   const locale = useLocale();

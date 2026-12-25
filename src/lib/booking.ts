@@ -1,4 +1,5 @@
 import { INTL_LOCALE, type Locale } from "@/lib/i18n";
+import { sanitizeChildSeats, type ChildSeats } from "@/lib/childSeats";
 import { bookingTotal } from "@/lib/lunchStop";
 
 export interface TripItem {
@@ -13,7 +14,7 @@ export interface TripItem {
   flight?: string;
   pickup: string;
   dropoff: string;
-  /** Per-shuttle special requests (child seats, extra stop, luggage…). */
+  /** Per-shuttle special requests (children's ages, extra stop, luggage…). */
   notes?: string;
   vehicleKey: "staria" | "hiace" | "maxus";
   vehicleName: string;
@@ -33,6 +34,14 @@ export interface TripItem {
    * file. A flag on a route that does not offer the stop counts as not there.
    */
   lunchStop?: boolean;
+  /**
+   * Child seats the customer added to this trip (src/lib/childSeats.ts): how
+   * many of each kind, never more than `children`. Optional and paid, per
+   * seat and per transfer. Only the choice lives here: `price` stays the
+   * route price and the charge is worked out on the server from that file.
+   * A trip without it is charged nothing for seats.
+   */
+  childSeats?: ChildSeats;
 }
 
 /** The paid stops a transfer can carry: the key of the flag above. */
@@ -143,9 +152,28 @@ export function setTripStop(id: string, stop: TripStop, on: boolean): TripItem[]
 }
 
 /**
+ * Set the child seats of one trip of the cart (src/lib/childSeats.ts). The
+ * request is cleaned against the trip's children; with no seat left, the
+ * trip carries none.
+ */
+export function setTripChildSeats(id: string, seats: ChildSeats | undefined): TripItem[] {
+  const cart = getCart().map((item) => {
+    if (item.id !== id) return item;
+    const next: TripItem = { ...item };
+    const clean = sanitizeChildSeats(seats, item.children);
+    if (clean) next.childSeats = clean;
+    else delete next.childSeats;
+    return next;
+  });
+  saveCart(cart);
+  return cart;
+}
+
+/**
  * What the trip costs as the browser shows it: every route price plus the
- * paid stops (src/lib/lunchStop.ts). Display only; the amount charged is
- * worked out again on the server.
+ * paid stops (src/lib/lunchStop.ts) and the child seats
+ * (src/lib/childSeats.ts). Display only; the amount charged is worked out
+ * again on the server.
  */
 export function getCartTotal(items: TripItem[]): number {
   return bookingTotal(items);

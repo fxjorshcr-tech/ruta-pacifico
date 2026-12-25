@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 function paxEn(adults: number, children: number): string {
   return `${adults} adult${adults !== 1 ? "s" : ""}${children > 0 ? `, ${children} child${children !== 1 ? "ren" : ""}` : ""}`;
@@ -69,7 +70,8 @@ export const BOOKING_EMAIL = defineCopy({
     goodToKnow: "Good to know",
     goodToKnowItems: [
       "Free changes up to 48h before pickup",
-      "Baby seats &amp; boosters at no extra cost — just reply with ages",
+      // Child seats are an optional paid extra (src/lib/childSeats.ts).
+      CHILD_SEATS.en.emailLine,
       "1 large bag + 1 carry-on per traveler included",
     ],
     /** Wording for a full-day service (trip.dayService) in place of the shuttle lines. */
@@ -157,7 +159,7 @@ export const BOOKING_EMAIL = defineCopy({
     goodToKnow: "Ten en cuenta",
     goodToKnowItems: [
       "Cambios gratis hasta 48 h antes de la recogida",
-      "Sillas para niños y boosters sin costo extra — solo respóndenos con las edades",
+      CHILD_SEATS.es.emailLine,
       "1 maleta grande + 1 de mano por pasajero incluidas",
     ],
     day: {

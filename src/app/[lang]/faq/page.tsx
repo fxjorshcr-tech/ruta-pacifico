@@ -7,6 +7,7 @@ import DayServicesTeaser from "@/components/DayServicesTeaser";
 import FaqAccordion, { type Faq } from "@/components/FaqAccordion";
 import { peakCapacityFaq } from "@/lib/peakCapacity";
 import { stopFaqs } from "@/i18n/stops";
+import { withChildSeatsFaq } from "@/i18n/childSeats";
 import { normalise } from "@/lib/faqs";
 import {
   BASE_URL,
@@ -155,9 +156,10 @@ export default async function FaqPage({ params }: { params: Params }) {
   const dbFaqs = await getFaqs(locale);
   // Holiday-availability question at the top of "booking" while it is live,
   // and the two about stops (src/lib/lunchStop.ts) at the top of "pricing":
-  // they are written from the same figures the checkout charges.
+  // they are written from the same figures the checkout charges. So is the
+  // one about child seats (src/lib/childSeats.ts), at the top of its group.
   const peakFaq = peakCapacityFaq(locale);
-  const faqs = [...(peakFaq ? [peakFaq] : []), ...stopFaqs(locale), ...dbFaqs];
+  const faqs = [...(peakFaq ? [peakFaq] : []), ...stopFaqs(locale), ...withChildSeatsFaq(dbFaqs, locale)];
   const grouped = groupByCategory(faqs);
 
   // Respect CATEGORY_ORDER but also include any unknown categories at the end.

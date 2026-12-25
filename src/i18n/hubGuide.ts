@@ -1,4 +1,5 @@
 import { defineCopy } from "@/lib/i18n";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /**
  * Copy for the route guide at the foot of every hub (src/lib/hubGuide.ts,
@@ -45,7 +46,7 @@ export const HUB_GUIDE = defineCopy({
       "Book online: pick the route, the date, the time and the vehicle; pay by card on the checkout page. The price shown at checkout is the price charged.",
       "Changes of date, time or address are free up to 48 hours before pickup, subject to availability. Changing the route may change the price.",
       "Cancel more than 48 hours before pickup for a full refund minus the 13% tax. Within 48 hours the trip is non-refundable.",
-      "Child seats and boosters are free: tell us the children's ages when booking. One large bag and one carry-on per traveller are included; surfboards and extra luggage fit in the larger vehicles.",
+      `${CHILD_SEATS.en.sentence} One large bag and one carry-on per traveller are included; surfboards and extra luggage fit in the larger vehicles.`,
       "Airport pickups include real-time flight tracking: a delay moves the pickup at no charge, it never cancels it.",
     ],
     markdown: {
@@ -99,7 +100,7 @@ export const HUB_GUIDE = defineCopy({
       "Reserva en línea: elige la ruta, la fecha, la hora y el vehículo y paga con tarjeta en la página de pago. El precio que ves al pagar es el que se cobra.",
       "Los cambios de fecha, hora o dirección son gratis hasta 48 horas antes de la recogida, sujetos a disponibilidad. Cambiar de ruta puede cambiar el precio.",
       "Cancela con más de 48 horas de anticipación y recibes el reembolso completo menos el 13% de impuesto. Dentro de las 48 horas el viaje no es reembolsable.",
-      "Las sillas para niños y los boosters son gratis: dinos las edades al reservar. Se incluyen una maleta grande y una de mano por pasajero; las tablas de surf y el equipaje extra caben en los vehículos grandes.",
+      `${CHILD_SEATS.es.sentence} Se incluyen una maleta grande y una de mano por pasajero; las tablas de surf y el equipaje extra caben en los vehículos grandes.`,
       "Las recogidas en aeropuerto incluyen seguimiento del vuelo en tiempo real: un atraso mueve la recogida sin costo, nunca la cancela.",
     ],
     markdown: {

@@ -2,6 +2,7 @@ import { defineCopy } from "@/lib/i18n";
 import { VEHICLE_TIERS, type VehicleTier } from "@/lib/vehicles";
 import { WHATSAPP_DISPLAY } from "@/lib/contact";
 import { STOPS } from "@/i18n/stops";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 
 /** "1–5, 6–9, 10–12" and "1–5", straight from the fleet definition. */
 const TIER_RANGES = VEHICLE_TIERS.map((t) => `${t.minPax}–${t.maxPax}`).join(", ");
@@ -47,7 +48,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "What is included in the price?",
-        a: "The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water, child or booster seats on request and, on airport pickups, real-time flight tracking with a name sign at arrivals. A quick 15-minute stop on the way (supermarket, ATM or restroom) is included too. The optional extras are a driver gratuity and the two paid stops in the table above: the lunch stop and the supermarket stop.",
+        a: `The private vehicle and professional bilingual driver, fuel, tolls, 13% VAT, WiFi, bottled water and, on airport pickups, real-time flight tracking with a name sign at arrivals. A quick 15-minute stop on the way (supermarket, ATM or restroom) is included too. The optional extras are a driver gratuity, the lunch stop in the table above and child seats: ${CHILD_SEATS.en.priceList}, ${CHILD_SEATS.en.per}.`,
       },
       // The package rule and the stops, worded once in src/i18n/stops.ts from
       // the figures the checkout charges (src/lib/lunchStop.ts).
@@ -162,7 +163,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "¿Qué incluye el precio?",
-        a: "El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada, sillas para niños o boosters a solicitud y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. También va incluida una parada rápida de 15 minutos en el camino (supermercado, cajero o baño). Los extras opcionales son la propina para el chofer y las dos paradas de pago de la tabla de arriba: la parada para almorzar y la parada en supermercado.",
+        a: `El vehículo privado y un chofer profesional bilingüe, combustible, peajes, 13% de IVA, WiFi, agua embotellada y, en las recogidas en el aeropuerto, seguimiento de vuelo en tiempo real con un rótulo con tu nombre en llegadas. También va incluida una parada rápida de 15 minutos en el camino (supermercado, cajero o baño). Los extras opcionales son la propina para el chofer, la parada para almorzar de la tabla de arriba y las sillas para niños: ${CHILD_SEATS.es.priceList}, ${CHILD_SEATS.es.per}.`,
       },
       { q: STOPS.es.packageFaq.question, a: STOPS.es.packageFaq.answer },
       { q: STOPS.es.stopsFaq.question, a: STOPS.es.stopsFaq.answer },

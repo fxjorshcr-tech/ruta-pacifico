@@ -6,6 +6,7 @@ import Link from "@/components/LocaleLink";
 import { useLocale } from "@/components/LocaleProvider";
 import { BOOKING } from "@/i18n/booking";
 import { STOPS, tripStopLines } from "@/i18n/stops";
+import { CHILD_SEATS, needsSeatNotice, tripSeatLine } from "@/i18n/childSeats";
 import {
   getCart,
   removeFromCart,
@@ -17,6 +18,7 @@ export default function FloatingCart() {
   const locale = useLocale();
   const t = BOOKING[locale].floating;
   const s = STOPS[locale];
+  const cs = CHILD_SEATS[locale];
   const [cart, setCart] = useState<TripItem[]>([]);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -69,7 +71,11 @@ export default function FloatingCart() {
           </div>
 
           <div className="max-h-60 overflow-y-auto px-5 py-3">
-            {cart.map((item, idx) => (
+            {cart.map((item, idx) => {
+              // Child seats (src/lib/childSeats.ts): what they add, or that
+              // the children of this shuttle have none.
+              const seatLine = tripSeatLine(item, locale);
+              return (
               <div key={item.id} className="flex items-start gap-3 py-2.5">
                 <span className="mt-0.5 text-xs font-bold text-foreground/30">{idx + 1}.</span>
                 <div className="min-w-0 flex-1">
@@ -87,6 +93,14 @@ export default function FloatingCart() {
                       </span>
                     </div>
                   ))}
+                  {seatLine ? (
+                    <div className="text-xs text-foreground/50">
+                      + {cs.title} ({seatLine.list}){" "}
+                      <span className="font-semibold text-foreground/70">${seatLine.amount}</span>
+                    </div>
+                  ) : needsSeatNotice(item) ? (
+                    <div className="text-xs text-foreground/40">{cs.none.short}</div>
+                  ) : null}
                 </div>
                 <div className="text-sm font-bold text-foreground">${item.price}</div>
                 <button
@@ -100,7 +114,8 @@ export default function FloatingCart() {
                   </svg>
                 </button>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="border-t border-black/5 px-5 py-4">

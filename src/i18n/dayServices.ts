@@ -1,5 +1,6 @@
 import { defineCopy, type Locale } from "@/lib/i18n";
 import { WHATSAPP_DISPLAY } from "@/lib/contact";
+import { CHILD_SEATS } from "@/i18n/childSeats";
 import { LEAD_TIME_CUTOFF_HOUR } from "@/lib/leadTime";
 import {
   DAY_SERVICE_VEHICLE,
@@ -152,7 +153,7 @@ export const DAY_SERVICE_FORM = defineCopy({
     },
     planPlaceholder: {
       fortuna: "e.g. hanging bridges in the morning, the waterfall, lunch in town, hot springs",
-      catalinas: "e.g. child seats and ages, a restaurant booking",
+      catalinas: "e.g. children's ages, a restaurant booking",
     },
     planHint: {
       fortuna:
@@ -190,7 +191,7 @@ export const DAY_SERVICE_FORM = defineCopy({
     },
     planPlaceholder: {
       fortuna: "p. ej. puentes colgantes en la mañana, la catarata, almuerzo en el centro, aguas termales",
-      catalinas: "p. ej. sillas para niños y edades, una reserva en un restaurante",
+      catalinas: "p. ej. edades de los niños, una reserva en un restaurante",
     },
     planHint: {
       fortuna:
@@ -432,6 +433,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         "Entrance fees and activity tickets: you pay them at each place.",
         "Rentals and meals.",
         `The naturalist guide, unless you add it (+${LF_GUIDE} for the whole day).`,
+        CHILD_SEATS.en.dayNotIncluded,
       ],
     },
     bookCta: "Book your day",
@@ -547,6 +549,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
         "Entradas y tiquetes de las actividades: los pagas en cada lugar.",
         "Alquileres y comidas.",
         `El guía naturalista, salvo que lo agregues (+${LF_GUIDE} por todo el día).`,
+        CHILD_SEATS.es.dayNotIncluded,
       ],
     },
     bookCta: "Reservar mi día",
@@ -660,7 +663,12 @@ export const LAS_CATALINAS_PAGE = defineCopy<DayServicePageCopy>({
     },
     notIncluded: {
       heading: "Not included",
-      items: ["Meals and drinks.", "Rentals and activities in town.", "Anything you buy in Las Catalinas."],
+      items: [
+        "Meals and drinks.",
+        "Rentals and activities in town.",
+        "Anything you buy in Las Catalinas.",
+        CHILD_SEATS.en.dayNotIncluded,
+      ],
     },
     bookCta: "Book your day",
     how: {
@@ -766,7 +774,12 @@ export const LAS_CATALINAS_PAGE = defineCopy<DayServicePageCopy>({
     },
     notIncluded: {
       heading: "No incluye",
-      items: ["Comidas y bebidas.", "Alquileres y actividades en el pueblo.", "Lo que compres en Las Catalinas."],
+      items: [
+        "Comidas y bebidas.",
+        "Alquileres y actividades en el pueblo.",
+        "Lo que compres en Las Catalinas.",
+        CHILD_SEATS.es.dayNotIncluded,
+      ],
     },
     bookCta: "Reservar mi día",
     how: {
