@@ -198,6 +198,16 @@ guía completa vive en el repositorio de Cant Wait Travel:
 `cwt-web/reservas-app/docs/ESTILO_MENSAJES_CIALDINI.md`; aplica igual aquí,
 con la voz de Ruta Pacífico.
 
+## Los mensajes de venta van primero
+
+Cuando el dueño pide una cotización o un mensaje para un cliente que está
+por comprar, se le da de inmediato, antes de seguir con cualquier otro
+trabajo en curso, y solo el mensaje listo para copiar: sin explicaciones
+ni resúmenes alrededor. Lo que haga falta avisarle va en una línea.
+(Regla del dueño, 26-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## El enlace de pago se menciona una sola vez
 
 Mientras el cliente negocia o pregunta, el enlace de pago y los datos para
