@@ -297,6 +297,9 @@ correo y texto del sitio o del blog, y nunca se ofrece ni se cotiza como
 «guía naturalista». Las reservas guardadas con la etiqueta anterior se
 siguen reconociendo (`FORMER_DAY_SERVICE_LABELS` en
 `src/i18n/dayServices.ts`). (Regla del dueño, 26-12-2026.)
+Los tours privados de Can't Wait (`/private-tours` y sus preguntas
+frecuentes) son otro producto y conservan «guías naturalistas»: el dueño
+decidió dejarlos así el 26-12-2026.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
