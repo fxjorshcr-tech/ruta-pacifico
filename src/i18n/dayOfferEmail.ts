@@ -46,7 +46,7 @@ export const DAY_OFFER_EMAIL = defineCopy({
       bullets: [
         "You choose the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour, hot springs.",
         "We book the activities for you, or you book your own and we drive you between them. Entrance fees are paid at each place.",
-        `With a naturalist guide for the whole day: ${LF_WITH_GUIDE}.`,
+        `With a driver with naturalist knowledge for the whole day: ${LF_WITH_GUIDE}.`,
       ],
       button: "Choose your day",
       imageAlt: "Arenal Volcano above the rainforest",
@@ -102,7 +102,7 @@ export const DAY_OFFER_EMAIL = defineCopy({
       bullets: [
         "Tú eliges las paradas: puentes colgantes, la catarata de La Fortuna, caminata al Volcán Arenal, canopy, tour de chocolate y café, aguas termales.",
         "Te reservamos las actividades, o las reservas tú y nosotros te llevamos de una a otra. Las entradas se pagan en cada lugar.",
-        `Con guía naturalista todo el día: ${LF_WITH_GUIDE}.`,
+        `Con un conductor con conocimientos naturalistas todo el día: ${LF_WITH_GUIDE}.`,
       ],
       button: "Elegir mi día",
       imageAlt: "El Volcán Arenal sobre el bosque lluvioso",

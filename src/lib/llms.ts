@@ -136,7 +136,7 @@ function dayServicesSummary(): string {
   return (
     `**Full-day services (the van and its driver for a day)** — a private driver for a day in La Fortuna, ` +
     `${usd(lf.price)} per vehicle for ${pax}, ${lf.hours.min} to ${lf.hours.max} hours, the customer chooses the stops and the driver waits at each one, fuel and parking included ` +
-    `(${usd(dayServicePrice(lf.id, true))} with a naturalist guide); and a full day at Las Catalinas from the Guanacaste beaches near it, ` +
+    `(${usd(dayServicePrice(lf.id, true))} with a driver with naturalist knowledge: the driver, not a separate guide); and a full day at Las Catalinas from the Guanacaste beaches near it, ` +
     `${usd(lc.price)} per vehicle for ${pax}, hotel pickup between ${formatClock(lc.times[0])} and ${formatClock(lc.times[lc.times.length - 1])}, ` +
     `the van leaves Las Catalinas at ${formatClock(lc.returnTime)} after the sunset. Entrance fees and meals are not included.`
   );
@@ -160,7 +160,7 @@ Two full days sold online at a fixed price per vehicle, for 1 to ${max} passenge
 
 | Service | Price (USD, per vehicle, 1 to ${max} passengers) | Length | Hotel pickup | Page |
 |---|---|---|---|---|
-| Private van and driver for a day in La Fortuna | ${usd(lf.price)}; ${usd(dayServicePrice(lf.id, true))} with a naturalist guide for the whole day (+${usd(lf.guideAddOn)}) | ${lf.hours.min} to ${lf.hours.max} hours | Any half hour from ${formatClock(lf.times[0])} to ${formatClock(lf.times[lf.times.length - 1])}, chosen by the customer | ${LA_FORTUNA_DAY_URL} |
+| Private van and driver for a day in La Fortuna | ${usd(lf.price)}; ${usd(dayServicePrice(lf.id, true))} with a driver with naturalist knowledge for the whole day (+${usd(lf.guideAddOn)}) | ${lf.hours.min} to ${lf.hours.max} hours | Any half hour from ${formatClock(lf.times[0])} to ${formatClock(lf.times[lf.times.length - 1])}, chosen by the customer | ${LA_FORTUNA_DAY_URL} |
 | Full day at Las Catalinas | ${usd(lc.price)} | From the pickup until the van leaves Las Catalinas at ${formatClock(lc.returnTime)}, after the sunset | ${lc.times.map((t) => formatClock(t)).join(", ")} | ${LAS_CATALINAS_DAY_URL} |
 
 - **La Fortuna day:** starts and ends at the customer's hotel or rental in the La Fortuna area. The customer chooses the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour, hot springs. Ruta Pacifico can book the activities, or the customer books their own. The van and its driver stay with the group all day and wait at each stop.${sample}

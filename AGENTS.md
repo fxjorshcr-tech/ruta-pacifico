@@ -291,11 +291,12 @@ chofer, con pago en línea (regla del dueño, 10-12-2026):
   salida de Las Catalinas a las 6:30 p. m.
 
 La opción de US$300 no es un guía naturalista: es un conductor con
-conocimientos naturalistas. Así se dice en todo mensaje, cotización y
-correo; nunca se ofrece ni se cotiza como «guía naturalista». Mientras el
-sitio siga diciendo «guía naturalista» (página, formulario, correo de
-oferta y llms.txt), ese texto no se copia en un mensaje. (Regla del dueño,
-26-12-2026.)
+conocimientos naturalistas. Guía al grupo y le explica como un guía, pero no
+es un guía certificado; por eso se dice así en todo mensaje, cotización,
+correo y texto del sitio o del blog, y nunca se ofrece ni se cotiza como
+«guía naturalista». Las reservas guardadas con la etiqueta anterior se
+siguen reconociendo (`FORMER_DAY_SERVICE_LABELS` en
+`src/i18n/dayServices.ts`). (Regla del dueño, 26-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 

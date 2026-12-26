@@ -114,7 +114,7 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
   let to: string;
   let duracion: string;
   let notes: string;
-  /** The day alone: the van, its driver and, in La Fortuna, the guide when asked for. */
+  /** The day alone: the van, its driver and, in La Fortuna, the driver with naturalist knowledge when asked for. */
   let price: number;
 
   if (service.id === "la-fortuna-driver") {

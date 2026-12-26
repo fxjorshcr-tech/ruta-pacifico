@@ -2,7 +2,7 @@ import { sendEmail, escapeHtml, getAdminRecipients, EMAIL_FONT_STACK, EMAIL_FONT
 import { HTML_LANG, INTL_LOCALE, type Locale } from "@/lib/i18n";
 import { RESERVATIONS_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_RAW } from "@/lib/contact";
 import { formatClock } from "@/lib/dayServices";
-import { DAY_SERVICE_TRIP } from "@/i18n/dayServices";
+import { DAY_SERVICE_TRIP, FORMER_DAY_SERVICE_LABELS } from "@/i18n/dayServices";
 import { REMINDER_EMAIL } from "@/i18n/reminderEmail";
 
 /**
@@ -40,9 +40,11 @@ export interface ReminderInput {
   legs: ReminderLeg[];
 }
 
-const DAY_LABELS = new Set(
-  [DAY_SERVICE_TRIP.en.label, DAY_SERVICE_TRIP.es.label].flatMap((l) => Object.values(l)),
-);
+const DAY_LABELS = new Set<string>([
+  ...[DAY_SERVICE_TRIP.en.label, DAY_SERVICE_TRIP.es.label].flatMap((l) => Object.values(l)),
+  // Bookings made before 26-12-2026 carry the earlier name of the add-on.
+  ...FORMER_DAY_SERVICE_LABELS,
+]);
 
 /** A full-day service is stored with its name where a transfer has its drop-off. */
 export function isDayServiceLeg(leg: Pick<ReminderLeg, "dropoffLocation">): boolean {

@@ -5,7 +5,8 @@
  * offer email and llms.txt all read it, so a figure is never typed twice.
  *
  *  - "la-fortuna-driver": the van with its driver for a day in La Fortuna,
- *    the customer chooses the stops; a naturalist guide is an add-on.
+ *    the customer chooses the stops; a driver with naturalist knowledge is
+ *    an add-on (never sold as a "naturalist guide": not a certified guide).
  *  - "las-catalinas-day": a day at Las Catalinas from the Guanacaste beaches
  *    near it, hotel pickup in the morning and return after the sunset.
  *
@@ -58,7 +59,7 @@ export const LA_FORTUNA_DRIVER = {
   path: "/private-driver-la-fortuna",
   /** USD for the van and its driver for the day. */
   price: 250,
-  /** USD added for a naturalist guide for the whole day. */
+  /** USD added when the driver is one with naturalist knowledge, for the whole day. */
   guideAddOn: 50,
   maxPax: VEHICLE.maxPax,
   /** The day lasts between these many hours. */

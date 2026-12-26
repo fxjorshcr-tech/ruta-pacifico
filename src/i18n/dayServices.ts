@@ -90,11 +90,22 @@ function sentence(text: string): string {
 
 // ── Texts stored with the booking (checkout, emails, operations panel) ─────
 
+/**
+ * Names the La Fortuna day was stored with until 26-12-2026, when the owner
+ * ruled the add-on is a driver with naturalist knowledge and never a
+ * "naturalist guide". Bookings made before that still carry them, so
+ * whatever recognises a day service by its name has to know them too.
+ */
+export const FORMER_DAY_SERVICE_LABELS: readonly string[] = [
+  "Private van, driver and naturalist guide for the day in La Fortuna",
+  "Van privada con chofer y guía naturalista por el día en La Fortuna",
+];
+
 export const DAY_SERVICE_TRIP = defineCopy({
   en: {
     label: {
       fortuna: "Private van and driver for the day in La Fortuna",
-      fortunaGuide: "Private van, driver and naturalist guide for the day in La Fortuna",
+      fortunaGuide: "Private van and a driver with naturalist knowledge for the day in La Fortuna",
       catalinas: `Full day at Las Catalinas (return at ${LC_RETURN_EN})`,
     },
     duration: {
@@ -103,7 +114,7 @@ export const DAY_SERVICE_TRIP = defineCopy({
     },
     notes: {
       fortuna: (o: { hotel: string; guide: boolean; plan: string }) =>
-        `Van and driver for the day (${HOURS_EN}), starting and ending at ${o.hotel}. Naturalist guide for the whole day: ${o.guide ? "yes, included in this price" : "no"}.${o.plan ? ` Your plan: ${sentence(o.plan)}` : ""} Entrance fees, tickets, rentals and meals are not included.`,
+        `Van and driver for the day (${HOURS_EN}), starting and ending at ${o.hotel}. Driver with naturalist knowledge for the whole day: ${o.guide ? "yes, included in this price" : "no"}.${o.plan ? ` Your plan: ${sentence(o.plan)}` : ""} Entrance fees, tickets, rentals and meals are not included.`,
       catalinas: (o: { hotel: string; time: string; plan: string }) =>
         `Full day at Las Catalinas with the van and driver. Pickup at ${o.hotel} at ${formatClock(o.time, "en")}; the van leaves Las Catalinas at ${LC_RETURN_EN} and takes you back.${o.plan ? ` Your notes: ${sentence(o.plan)}` : ""} Meals, rentals and activities are not included.`,
     },
@@ -111,7 +122,7 @@ export const DAY_SERVICE_TRIP = defineCopy({
   es: {
     label: {
       fortuna: "Van privada con chofer por el día en La Fortuna",
-      fortunaGuide: "Van privada con chofer y guía naturalista por el día en La Fortuna",
+      fortunaGuide: "Van privada con un conductor con conocimientos naturalistas por el día en La Fortuna",
       catalinas: `Día completo en Las Catalinas (regreso a las ${LC_RETURN_ES})`,
     },
     duration: {
@@ -120,7 +131,7 @@ export const DAY_SERVICE_TRIP = defineCopy({
     },
     notes: {
       fortuna: (o: { hotel: string; guide: boolean; plan: string }) =>
-        `Van con chofer por el día (${HOURS_ES}), con salida y regreso en ${o.hotel}. Guía naturalista todo el día: ${o.guide ? "sí, incluido en este precio" : "no"}.${o.plan ? ` Tu plan: ${sentence(o.plan)}` : ""} Las entradas, los tiquetes, los alquileres y las comidas no están incluidos.`,
+        `Van con chofer por el día (${HOURS_ES}), con salida y regreso en ${o.hotel}. Conductor con conocimientos naturalistas todo el día: ${o.guide ? "sí, incluido en este precio" : "no"}.${o.plan ? ` Tu plan: ${sentence(o.plan)}` : ""} Las entradas, los tiquetes, los alquileres y las comidas no están incluidos.`,
       catalinas: (o: { hotel: string; time: string; plan: string }) =>
         `Día completo en Las Catalinas con la van y su chofer. Recogida en ${o.hotel} a las ${formatClock(o.time, "es")}; la van sale de Las Catalinas a las ${LC_RETURN_ES} y te lleva de regreso.${o.plan ? ` Tus notas: ${sentence(o.plan)}` : ""} Las comidas, los alquileres y las actividades no están incluidos.`,
     },
@@ -145,7 +156,7 @@ export const DAY_SERVICE_FORM = defineCopy({
     zonePlaceholder: "Choose your area",
     hotel: "Hotel or rental",
     hotelPlaceholder: "Name of the hotel, villa or address",
-    guideTitle: "Add a naturalist guide for the whole day",
+    guideTitle: "Add a driver with naturalist knowledge for the whole day",
     guidePrice: `+${LF_GUIDE}`,
     plan: {
       fortuna: "What would you like to do?",
@@ -183,7 +194,7 @@ export const DAY_SERVICE_FORM = defineCopy({
     zonePlaceholder: "Elige tu zona",
     hotel: "Hotel o casa de alquiler",
     hotelPlaceholder: "Nombre del hotel, la villa o la dirección",
-    guideTitle: "Agregar guía naturalista todo el día",
+    guideTitle: "Agregar un conductor con conocimientos naturalistas todo el día",
     guidePrice: `+${LF_GUIDE}`,
     plan: {
       fortuna: "¿Qué te gustaría hacer?",
@@ -270,7 +281,7 @@ export interface DayServicePageCopy {
     serviceType: string;
     area: string;
     offer: string;
-    /** La Fortuna only: the offer with the naturalist guide. */
+    /** La Fortuna only: the offer with the driver who has naturalist knowledge. */
     offerGuide?: string;
     breadcrumbHome: string;
     breadcrumb: string;
@@ -399,7 +410,7 @@ const DEADLINE_FAQ_ES = {
 export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
   en: {
     metaTitle: `Private Driver in La Fortuna for a Day: ${LF_PRICE} per Van`,
-    metaDescription: `Van and driver for a full day in La Fortuna: ${LF_PRICE} for 1 to ${MAX} passengers, ${HOURS_EN}, you choose the stops. Naturalist guide +${LF_GUIDE}. Book online.`,
+    metaDescription: `Van and driver for a full day in La Fortuna: ${LF_PRICE} for 1 to ${MAX} passengers, ${HOURS_EN}, you choose the stops. Driver with naturalist knowledge +${LF_GUIDE}. Book online.`,
     keywords: [
       "private driver La Fortuna",
       "La Fortuna driver for a day",
@@ -415,7 +426,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
     },
     answer: {
       heading: "How much is a private driver for a day in La Fortuna?",
-      body: `A private van with its driver for a full day in La Fortuna costs ${LF_PRICE} for 1 to ${MAX} passengers. The day lasts ${HOURS_EN}, starts and ends at your hotel, and you choose the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour or hot springs. With a naturalist guide for the whole day the price is ${LF_WITH_GUIDE}. Entrance fees, tickets, rentals and meals are not included.`,
+      body: `A private van with its driver for a full day in La Fortuna costs ${LF_PRICE} for 1 to ${MAX} passengers. The day lasts ${HOURS_EN}, starts and ends at your hotel, and you choose the stops: hanging bridges, La Fortuna Waterfall, an Arenal Volcano hike, zip line, a chocolate and coffee tour or hot springs. With a driver with naturalist knowledge for the whole day the price is ${LF_WITH_GUIDE}. Entrance fees, tickets, rentals and meals are not included.`,
     },
     included: {
       heading: "Included",
@@ -432,7 +443,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       items: [
         "Entrance fees and activity tickets: you pay them at each place.",
         "Rentals and meals.",
-        `The naturalist guide, unless you add it (+${LF_GUIDE} for the whole day).`,
+        `The driver with naturalist knowledge, unless you add it (+${LF_GUIDE} for the whole day).`,
         CHILD_SEATS.en.dayNotIncluded,
       ],
     },
@@ -455,7 +466,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       value: "What you get",
       rows: [
         { label: `Price, 1 to ${MAX} passengers`, value: `${LF_PRICE} per day, per vehicle` },
-        { label: "With a naturalist guide", value: `${LF_WITH_GUIDE} per day (+${LF_GUIDE})` },
+        { label: "With a driver with naturalist knowledge", value: `${LF_WITH_GUIDE} per day (+${LF_GUIDE})` },
         { label: "Length of the day", value: HOURS_EN },
         { label: "Hotel pickup", value: `Any half hour between ${LF_FIRST_EN} and ${LF_LAST_EN}` },
         { label: "Start and end", value: "Your hotel or rental in the La Fortuna area" },
@@ -468,7 +479,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
     },
     book: {
       heading: "Book your day in La Fortuna",
-      intro: `Choose the day and the pickup time. You pay ${LF_PRICE} by card on the next page (${LF_WITH_GUIDE} with the guide), and the day is confirmed once the payment is approved.`,
+      intro: `Choose the day and the pickup time. You pay ${LF_PRICE} by card on the next page (${LF_WITH_GUIDE} with the driver with naturalist knowledge), and the day is confirmed once the payment is approved.`,
     },
     whatsapp: { line: `Two days or more, or ${GROUP} or more passengers?`, cta: "Write to us on WhatsApp" },
     faq: {
@@ -476,7 +487,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       items: [
         {
           q: "How much does a private driver cost in La Fortuna for a day?",
-          a: `${LF_PRICE} for the van and its driver for ${HOURS_EN}, for 1 to ${MAX} passengers. It is a price per vehicle, not per person, with fuel, parking and 13% VAT included. With a naturalist guide for the whole day the total is ${LF_WITH_GUIDE}. For ${GROUP} or more passengers we quote a larger vehicle on WhatsApp ${WHATSAPP_DISPLAY}.`,
+          a: `${LF_PRICE} for the van and its driver for ${HOURS_EN}, for 1 to ${MAX} passengers. It is a price per vehicle, not per person, with fuel, parking and 13% VAT included. With a driver with naturalist knowledge for the whole day the total is ${LF_WITH_GUIDE}. For ${GROUP} or more passengers we quote a larger vehicle on WhatsApp ${WHATSAPP_DISPLAY}.`,
         },
         {
           q: "What is included, and what is not?",
@@ -508,14 +519,14 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       serviceType: "Private driver for the day",
       area: "La Fortuna, Alajuela, Costa Rica",
       offer: `Van and driver for the day, 1 to ${MAX} passengers`,
-      offerGuide: `Van, driver and naturalist guide for the day, 1 to ${MAX} passengers`,
+      offerGuide: `Van and a driver with naturalist knowledge for the day, 1 to ${MAX} passengers`,
       breadcrumbHome: "Home",
       breadcrumb: "Private driver in La Fortuna",
     },
   },
   es: {
     metaTitle: `Chofer privado en La Fortuna por un día: ${LF_PRICE} por van`,
-    metaDescription: `Van con chofer por un día completo en La Fortuna: ${LF_PRICE} de 1 a ${MAX} pasajeros, ${HOURS_ES}, tú eliges las paradas. Guía naturalista +${LF_GUIDE}. Reserva en línea.`,
+    metaDescription: `Van con chofer por un día completo en La Fortuna: ${LF_PRICE} de 1 a ${MAX} pasajeros, ${HOURS_ES}, tú eliges las paradas. Conductor con conocimientos naturalistas +${LF_GUIDE}. Reserva en línea.`,
     keywords: [
       "chofer privado La Fortuna",
       "van con chofer La Fortuna por día",
@@ -531,7 +542,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
     },
     answer: {
       heading: "¿Cuánto cuesta un chofer privado por un día en La Fortuna?",
-      body: `Una van privada con su chofer por un día completo en La Fortuna cuesta ${LF_PRICE} de 1 a ${MAX} pasajeros. El día dura ${HOURS_ES}, empieza y termina en tu hotel, y tú eliges las paradas: puentes colgantes, la catarata de La Fortuna, caminata al Volcán Arenal, canopy, tour de chocolate y café o aguas termales. Con guía naturalista todo el día el precio es ${LF_WITH_GUIDE}. Las entradas, los tiquetes, los alquileres y las comidas no están incluidos.`,
+      body: `Una van privada con su chofer por un día completo en La Fortuna cuesta ${LF_PRICE} de 1 a ${MAX} pasajeros. El día dura ${HOURS_ES}, empieza y termina en tu hotel, y tú eliges las paradas: puentes colgantes, la catarata de La Fortuna, caminata al Volcán Arenal, canopy, tour de chocolate y café o aguas termales. Con un conductor con conocimientos naturalistas todo el día el precio es ${LF_WITH_GUIDE}. Las entradas, los tiquetes, los alquileres y las comidas no están incluidos.`,
     },
     included: {
       heading: "Incluye",
@@ -548,7 +559,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       items: [
         "Entradas y tiquetes de las actividades: los pagas en cada lugar.",
         "Alquileres y comidas.",
-        `El guía naturalista, salvo que lo agregues (+${LF_GUIDE} por todo el día).`,
+        `El conductor con conocimientos naturalistas, salvo que lo agregues (+${LF_GUIDE} por todo el día).`,
         CHILD_SEATS.es.dayNotIncluded,
       ],
     },
@@ -571,7 +582,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       value: "Lo que recibes",
       rows: [
         { label: `Precio, de 1 a ${MAX} pasajeros`, value: `${LF_PRICE} por día, por vehículo` },
-        { label: "Con guía naturalista", value: `${LF_WITH_GUIDE} por día (+${LF_GUIDE})` },
+        { label: "Con conductor con conocimientos naturalistas", value: `${LF_WITH_GUIDE} por día (+${LF_GUIDE})` },
         { label: "Duración del día", value: HOURS_ES.replace(/^de /, "De ") },
         { label: "Recogida en el hotel", value: `Cualquier media hora entre las ${LF_FIRST_ES} y las ${LF_LAST_ES}` },
         { label: "Salida y regreso", value: "Tu hotel o casa de alquiler en la zona de La Fortuna" },
@@ -584,7 +595,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
     },
     book: {
       heading: "Reserva tu día en La Fortuna",
-      intro: `Elige el día y la hora de recogida. Pagas ${LF_PRICE} con tarjeta en la página siguiente (${LF_WITH_GUIDE} con el guía), y el día queda confirmado cuando se aprueba el pago.`,
+      intro: `Elige el día y la hora de recogida. Pagas ${LF_PRICE} con tarjeta en la página siguiente (${LF_WITH_GUIDE} con el conductor con conocimientos naturalistas), y el día queda confirmado cuando se aprueba el pago.`,
     },
     whatsapp: { line: `¿Dos días o más, o ${GROUP} pasajeros o más?`, cta: "Escríbenos por WhatsApp" },
     faq: {
@@ -592,7 +603,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       items: [
         {
           q: "¿Cuánto cuesta un chofer privado en La Fortuna por un día?",
-          a: `${LF_PRICE} por la van con su chofer durante ${LF.hours.min} a ${LF.hours.max} horas, de 1 a ${MAX} pasajeros. Es un precio por vehículo, no por persona, con combustible, parqueo y 13% de IVA incluidos. Con guía naturalista todo el día el total es ${LF_WITH_GUIDE}. Si son ${GROUP} pasajeros o más, te cotizamos un vehículo más grande por WhatsApp al ${WHATSAPP_DISPLAY}.`,
+          a: `${LF_PRICE} por la van con su chofer durante ${LF.hours.min} a ${LF.hours.max} horas, de 1 a ${MAX} pasajeros. Es un precio por vehículo, no por persona, con combustible, parqueo y 13% de IVA incluidos. Con un conductor con conocimientos naturalistas todo el día el total es ${LF_WITH_GUIDE}. Si son ${GROUP} pasajeros o más, te cotizamos un vehículo más grande por WhatsApp al ${WHATSAPP_DISPLAY}.`,
         },
         {
           q: "¿Qué incluye y qué no?",
@@ -624,7 +635,7 @@ export const LA_FORTUNA_PAGE = defineCopy<DayServicePageCopy>({
       serviceType: "Chofer privado por el día",
       area: "La Fortuna, Alajuela, Costa Rica",
       offer: `Van con chofer por el día, de 1 a ${MAX} pasajeros`,
-      offerGuide: `Van con chofer y guía naturalista por el día, de 1 a ${MAX} pasajeros`,
+      offerGuide: `Van con un conductor con conocimientos naturalistas por el día, de 1 a ${MAX} pasajeros`,
       breadcrumbHome: "Inicio",
       breadcrumb: "Chofer privado en La Fortuna",
     },
@@ -872,7 +883,7 @@ export const DAY_SERVICES_TEASER = defineCopy({
       "la-fortuna-driver": {
         title: "Private driver for a day in La Fortuna",
         price: `${LF_PRICE} per van · 1 to ${MAX} passengers · ${HOURS_EN}`,
-        body: `You choose the stops and the driver waits at each one. With a naturalist guide for the whole day: ${LF_WITH_GUIDE}.`,
+        body: `You choose the stops and the driver waits at each one. With a driver with naturalist knowledge for the whole day: ${LF_WITH_GUIDE}.`,
         cta: "See the day in La Fortuna",
       },
       "las-catalinas-day": {
@@ -890,7 +901,7 @@ export const DAY_SERVICES_TEASER = defineCopy({
       "la-fortuna-driver": {
         title: "Chofer privado por un día en La Fortuna",
         price: `${LF_PRICE} por van · de 1 a ${MAX} pasajeros · ${HOURS_ES}`,
-        body: `Tú eliges las paradas y el chofer te espera en cada una. Con guía naturalista todo el día: ${LF_WITH_GUIDE}.`,
+        body: `Tú eliges las paradas y el chofer te espera en cada una. Con un conductor con conocimientos naturalistas todo el día: ${LF_WITH_GUIDE}.`,
         cta: "Ver el día en La Fortuna",
       },
       "las-catalinas-day": {
