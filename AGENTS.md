@@ -284,11 +284,20 @@ Además de los traslados, el sitio vende dos días completos con la van y su
 chofer, con pago en línea (regla del dueño, 10-12-2026):
 
 - Chofer privado por un día en La Fortuna (`/private-driver-la-fortuna`):
-  US$250 de 1 a 5 pasajeros, de 8 a 10 horas; con guía naturalista todo el
-  día, US$300.
+  US$250 de 1 a 5 pasajeros, de 8 a 10 horas; con un conductor con
+  conocimientos naturalistas todo el día, US$300.
 - Día completo en Las Catalinas (`/las-catalinas-day-trip`): US$275 de 1 a
   5 pasajeros, recogida en el hotel a las 10:00, 10:30 u 11:00 a. m. y
   salida de Las Catalinas a las 6:30 p. m.
+
+La opción de US$300 no es un guía naturalista: es un conductor con
+conocimientos naturalistas. Así se dice en todo mensaje, cotización y
+correo; nunca se ofrece ni se cotiza como «guía naturalista». Mientras el
+sitio siga diciendo «guía naturalista» (página, formulario, correo de
+oferta y llms.txt), ese texto no se copia en un mensaje. (Regla del dueño,
+26-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
 
 Precios, horas y zonas de recogida viven solo en `src/lib/dayServices.ts`;
 las páginas, `/api/day-service`, el correo de oferta del día siguiente
