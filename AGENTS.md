@@ -205,6 +205,11 @@ por comprar, se le da de inmediato, antes de seguir con cualquier otro
 trabajo en curso, y solo el mensaje listo para copiar: sin explicaciones
 ni resúmenes alrededor. Lo que haga falta avisarle va en una línea.
 (Regla del dueño, 26-12-2026.)
+El mensaje va completo al final de la respuesta, nunca antes de usar una
+herramienta ni con un «está arriba»: lo que se escribe antes de una
+herramienta no le llega al dueño. Si hay trabajo en el panel, se hace lo
+mínimo y el mensaje cierra la respuesta. (Regla del dueño, 26-12-2026,
+tras varios «está arriba» que nunca vio.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
