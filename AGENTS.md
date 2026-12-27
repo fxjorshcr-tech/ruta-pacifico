@@ -130,6 +130,24 @@ las otras dos con `exclude` en `src/lib/hotels.ts`. (Regla del dueño, 15-12-202
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Santa Lucía Jungle Hacienda (Tárcoles): Punta Leona más US$30
+
+«Santa Lucia Jungle Hacienda (Tarcoles)» es un punto propio de la tabla
+`routes`: el hotel de Marriott junto al parque Carara. Hacia SJO, Alajuela y
+San José centro vale lo mismo que Punta Leona (US$169, 179 y 199 de 1 a 5
+pasajeros); los hoteles de Belén entran por Alajuela. Hacia el resto del
+país vale lo que la misma ruta de Punta Leona más US$30, en los tres tamaños
+de grupo. Ejemplo: Punta Leona ↔ JW Marriott Guanacaste vale US$359 de 1 a 5
+pasajeros; desde Santa Lucía, US$389. Donde Punta Leona no tiene ruta, la
+base es Herradura (Manuel Antonio y Uvita) o Jacó (Dominical, Ojochal,
+Bijagua, Rincón de la Vieja y Río Celeste), también más US$30. La tabla ya
+lo trae sumado y el sitio lo cobra solo. Si cambia un precio de Punta Leona,
+se cambia también el de Santa Lucía. No hay ruta hacia Jacó, Herradura,
+Punta Leona ni Playa Hermosa de Jacó: son tramos cortos. (Regla del dueño,
+26-12-2026.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Guanacaste: US$45 más entre zonas de playa
 
 Todo traslado entre playas de Guanacaste que cruza de una zona a otra lleva
