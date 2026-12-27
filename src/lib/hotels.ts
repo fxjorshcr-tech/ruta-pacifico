@@ -666,6 +666,15 @@ export const CURATED_HOTELS: CuratedGroup[] = [
     ],
   },
   // ===========================================================================
+  // CENTRAL PACIFIC — SANTA LUCIA JUNGLE HACIENDA, TÁRCOLES (own route point)
+  // ===========================================================================
+  {
+    match: ["santa lucia jungle"],
+    hotels: [
+      { name: "Santa Lucia Jungle Hacienda, Autograph Collection", area: "Tárcoles" },
+    ],
+  },
+  // ===========================================================================
   // CENTRAL PACIFIC — PUNTARENAS
   // ===========================================================================
   {
