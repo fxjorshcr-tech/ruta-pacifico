@@ -502,6 +502,12 @@ function adminEmailHtml(b: BookingEmailInput, logo: string, locale: Locale): str
                 <div style="margin-top:8px;font-size:13px;font-weight:700;line-height:1.5;color:#ffffff;">${escapeHtml(line.text)}</div>`,
     )
     .join("");
+  // The panel quotes this email, with its design, under the payment link it
+  // sends in the booking's conversation, and cuts this strip out first
+  // (customerCopyHtml in cwt-web/reservas-app/src/lib/mail/core.ts). It finds
+  // the strip as the one block that ends with the "Hit Reply…" line: keep the
+  // strip a single <table>, with that line last and nothing readable after
+  // it. tests/bookingEmailStrip.test.mjs holds this to the real template.
   const internalHeader = `
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto 14px;background:#1a1a1a;border-radius:14px;">
             <tr>

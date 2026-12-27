@@ -248,7 +248,11 @@ respondió ese correo, se responde sobre su fila. (Regla del dueño,
 22-12-2026.)
 
 El panel cita debajo el correo de la reserva (la copia interna que llegó al
-buzón, sin la franja de arriba) y la tarjeta lo muestra antes de enviar. Si
+buzón, sin la franja de arriba) y la tarjeta lo muestra antes de enviar. Sale
+citado con su diseño (logo, colores y la tabla de traslados), no como texto;
+la franja interna tiene que seguir siendo una sola tabla que termina en el
+renglón «Hit Reply…» (`tests/bookingEmailStrip.test.mjs`), que es como el
+panel la reconoce para quitarla. (Regla del dueño, 26-12-2026.) Si
 esa copia todavía no está en el panel, la tarjeta dice «Falta el correo de
 la reserva» y no deja enviar: se toca «Revisar correo». Sin el correo
 citado, el dueño lo ve como un correo nuevo. Antes de decirle que un correo
