@@ -138,12 +138,18 @@ San José centro vale lo mismo que Punta Leona (US$169, 179 y 199 de 1 a 5
 pasajeros); los hoteles de Belén entran por Alajuela. Hacia el resto del
 país vale lo que la misma ruta de Punta Leona más US$30, en los tres tamaños
 de grupo. Ejemplo: Punta Leona ↔ JW Marriott Guanacaste vale US$359 de 1 a 5
-pasajeros; desde Santa Lucía, US$389. Donde Punta Leona no tiene ruta, la
-base es Herradura (Manuel Antonio y Uvita) o Jacó (Dominical, Ojochal,
-Bijagua, Rincón de la Vieja y Río Celeste), también más US$30. La tabla ya
-lo trae sumado y el sitio lo cobra solo. Si cambia un precio de Punta Leona,
-se cambia también el de Santa Lucía. No hay ruta hacia Jacó, Herradura,
-Punta Leona ni Playa Hermosa de Jacó: son tramos cortos. (Regla del dueño,
+pasajeros; desde Santa Lucía, US$389. Donde Punta Leona no tiene ruta: hacia el sur va en escalera (Manuel
+Antonio US$229, Dominical 259, Uvita 289, Ojochal 309, Sierpe 339 y Puerto
+Jiménez 529); Bijagua, Rincón de la Vieja y Río Celeste valen lo que desde
+Jacó más US$30; el Caribe, Guápiles, Sarapiquí, La Paz, Bajos del Toro, San
+Gerardo de Dota, La Pavona y Los Chiles, lo que desde SJO más US$120; Santa
+Teresa, Malpaís, Montezuma, Río Perdido, Peñas Blancas y JW Marriott Costa
+Elena, lo que desde SJO más US$30. Los tramos de la zona sí tienen ruta,
+como excepción a la regla de tramos cortos: Punta Leona, Herradura, Jacó y
+Puerto Caldera US$139; Puntarenas y el ferry 149; Esterillos 159; Playa
+Hermosa de Jacó 169 (Jacó más US$30). La tabla ya lo trae sumado y el sitio
+lo cobra solo. Si cambia un precio de Punta Leona, se cambia también el de
+Santa Lucía. (Regla del dueño,
 26-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
