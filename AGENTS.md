@@ -149,8 +149,14 @@ como excepción a la regla de tramos cortos: Punta Leona, Herradura, Jacó y
 Puerto Caldera US$139; Puntarenas y el ferry 149; Esterillos 159; Playa
 Hermosa de Jacó 169 (Jacó más US$30). La tabla ya lo trae sumado y el sitio
 lo cobra solo. Si cambia un precio de Punta Leona, se cambia también el de
-Santa Lucía. (Regla del dueño,
-26-12-2026.)
+Santa Lucía. (Regla del dueño, 26-12-2026.)
+
+Para Google quedan visibles sus rutas de aeropuerto (SJO y LIR), no las
+demás. En Can't Wait Travel es la marca `routes.is_indexable` de esas cuatro
+filas. En Ruta Pacífico es la ficha del hotel en `destinations_ruta_pacifico`
+(nivel 3, `supabase/destinations_santa_lucia_jungle_hacienda.sql`), que por
+la regla de niveles abre también sus rutas con La Fortuna, Monteverde y
+Manuel Antonio. (Regla del dueño, 26-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
