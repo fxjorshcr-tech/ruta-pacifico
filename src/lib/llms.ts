@@ -216,7 +216,7 @@ export function buildLlmsTxt(
 ## Pricing model
 
 ${pricingFacts()}
-- USD and CRC accepted. Credit cards, debit cards and cash supported.
+- USD and CRC accepted. Payment is made in advance by credit or debit card, through a secure payment link. Cash at pickup is not accepted.
 - Three price tiers by group size: ${tierSummary()}.
 ${range ? `- ${priced} routes are priced online today, from ${usd(range.low)} to ${usd(range.high)} per vehicle. Any origin/destination pair not listed is quoted on WhatsApp within minutes.` : ""}
 
@@ -373,7 +373,7 @@ ${pricingFacts()}
 - **Currency:** Prices quoted in US dollars (USD). Costa Rican colones (CRC) also accepted.
 - **Taxes:** 13 % VAT included in the displayed price.
 - **Tolls, fuel, driver, WiFi, water:** All included — no add-ons at pickup.
-- **Payment methods:** Credit cards, debit cards, cash.
+- **Payment methods:** Credit and debit cards, paid in advance through a secure payment link; the booking is confirmed once the payment goes through. Cash at pickup is not accepted.
 - **What is not included:** Driver gratuity (optional, customary 5–10 %), the optional paid lunch stop (section 3.1), child seats (optional: ${CHILD_SEATS.en.priceList}, ${CHILD_SEATS.en.per}; section 3.2), and longer detours such as a waterfall or a second town (quoted in advance).
 ${range ? `- **Price range today:** ${usd(range.low)} – ${usd(range.high)} per vehicle across ${total} priced routes (section 5).` : ""}
 

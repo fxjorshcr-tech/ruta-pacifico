@@ -220,7 +220,7 @@ async function JsonLd({ locale }: { locale: Locale }) {
         email: "reservations@rutapacifico.com",
         priceRange: "$$",
         currenciesAccepted: "USD, CRC",
-        paymentAccepted: "Credit Card, Debit Card, Cash",
+        paymentAccepted: "Credit Card, Debit Card",
         foundingDate: BRAND_LAUNCH,
         founder: {
           "@type": "Person",

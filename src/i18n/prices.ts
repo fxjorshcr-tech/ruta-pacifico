@@ -60,7 +60,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "How do I pay, and when?",
-        a: "Book online with a credit or debit card, or confirm on WhatsApp and pay by card or cash. Nothing is charged at pickup beyond the price shown. Cancellations more than 48 hours before pickup are refunded in full minus the 13% tax.",
+        a: "Book online or confirm on WhatsApp, and pay by credit or debit card through a secure payment link. Payment is made in advance, and your booking is confirmed once it goes through. Nothing is charged at pickup. Cancellations more than 48 hours before pickup are refunded in full minus the 13% tax.",
       },
     ],
     jsonLd: {
@@ -173,7 +173,7 @@ export const PRICES = defineCopy({
       },
       {
         q: "¿Cómo y cuándo pago?",
-        a: "Reserva en línea con tarjeta de crédito o débito, o confirma por WhatsApp y paga con tarjeta o en efectivo. En la recogida no se cobra nada además del precio mostrado. Las cancelaciones con más de 48 horas de anticipación se reembolsan por completo, menos el 13% de impuesto.",
+        a: "Reserva en línea o confirma por WhatsApp, y paga con tarjeta de crédito o débito por medio de un enlace de pago seguro. El pago se hace por adelantado y la reserva queda confirmada cuando se acredita. En la recogida no se cobra nada. Las cancelaciones con más de 48 horas de anticipación se reembolsan por completo, menos el 13% de impuesto.",
       },
     ],
     jsonLd: {
