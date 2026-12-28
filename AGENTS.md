@@ -254,6 +254,24 @@ reservar. (Regla del dueño, 21-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Viaje lejano: la cotización no pide el pago
+
+Cuando faltan meses para el viaje, la cotización no ofrece ni pide el enlace
+de pago: el cliente no va a pagar desde ahora, y el cierre es otro. Tampoco
+dice que «todavía no hay nada que pagar»: si quiere pagar, se le cobra.
+Cierra sencillo, con que nos escriba si tiene otra pregunta. El enlace se
+prepara cuando el cliente dice que quiere reservar. (Regla del dueño,
+27-12-2026: «No pidas link de pago, apenas es para agosto, no van a pagar
+desde ahorita. El cierre es diferente» y «Tampoco digas que no hay nada que
+pagar. Si quiere pagar es obvio que lo vamos a cobrar», tras una cotización
+de ese día para un traslado del 1 de agosto de 2027.)
+Interpretación del asistente, no dicha por el dueño: «lejano» es cuando
+faltan varios meses (el caso fue de siete); el dueño no fijó un plazo. Una
+reserva hecha en la web sí recibe su enlace aunque el viaje sea lejano,
+porque el cliente ya reservó.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## El correo sigue el mismo hilo
 
 Un seguimiento, o cualquier correo para un cliente que ya nos escribió o al
@@ -309,6 +327,39 @@ cliente no le importa y alarga el correo. (Regla del dueño, 23-12-2026, tras
 una cotización que ofrecía enviar copia de la licencia y del seguro.)
 Interpretación del asistente, no dicha por el dueño: sí se puede decir en una
 línea que tenemos licencia del ICT y seguro.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## Se escribe con mente de vendedor
+
+Estamos para vender. El mensaje para un cliente que quiere comprar le
+explica lo que compra y aprovecha lo bueno que tiene; no le pone delante
+razones para no comprar. Lo que parece un límite se cuenta por su lado
+bueno: a quien aterriza a media tarde no se le advierte que va a oscurecer y
+que llegará de noche al hotel; se le dice que le toca el atardecer sobre el
+lago y una parada para comer en el camino. Se explica por encima, sin llegar
+a tantos detalles. (Regla del dueño, 27-12-2026: «No le digas eso del
+tiempo, si no lo va a comprar. […] Estamos para vender, simplemente
+explícale las cosas. […] usa mente de vendedor para las cosas», tras un
+mensaje que le advertía eso a un cliente antes de pagar un upgrade.)
+Interpretación del asistente, no dicha por el dueño: lo que ese día no se
+puede cumplir se deja fuera del mensaje; no se promete. La honestidad sigue
+primero.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## Discovery: no se dice cuánto tiempo extra
+
+Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
+Can't Wait Travel con paradas en el camino), el mensaje dice que
+incluye el tiempo extra con el vehículo y el conductor para las paradas del
+camino, sin decir cuántas horas. Cuando hay más de una ruta posible, cuál se
+toma se decide ese mismo día con el conductor, según el clima. (Regla del
+dueño, 27-12-2026: «No le digas cuánto tiempo extra, porque el tiempo es
+limitado. Simplemente dígale que incluye el tiempo extra», y «lo deciden con
+el clima y el conductor ese mismo día».)
+El sitio y los correos automáticos de Can't Wait sí dicen «hasta 3 horas
+extra»; el dueño no pidió cambiarlos.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
