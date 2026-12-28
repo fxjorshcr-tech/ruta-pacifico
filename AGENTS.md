@@ -639,6 +639,25 @@ proveedor los lee y se confunde. (Regla del dueño, 25-12-2026, tras una hoja
 que decía «Hora sugerida 10:00 AM, por confirmar con el cliente».)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`): un cambio va en los dos.
 
+## Cliente que no viajó: no se cancela, se marca «NO VIAJÓ:»
+
+Cuando un cliente cancela dentro de las 48 horas o no llega, y el proveedor
+puede cobrar una penalidad, la reserva no se pone como cancelada: una
+cancelada sale del pago a proveedores. Queda como estaba, con su proveedor y
+su neto, y la nota empieza con «NO VIAJÓ:» y una explicación corta («NO
+VIAJÓ: el cliente canceló el mismo día; se le paga penalidad a Allan»). El
+panel reconoce esa marca (`isNoShow` en
+`cwt-web/reservas-app/src/lib/admin/ops.ts`): pinta la tarjeta de amarillo
+en la lista, pone el aviso en la ficha y dice «penalidad por pagar» o
+«penalidad pagada» donde va el pago al proveedor. El neto se deja en el
+monto original hasta que el dueño diga cuánto cobró el proveedor. Lo demás
+de la nota va como «Interno:», con «sin reseña» para que no salga la
+solicitud de reseña. Al cliente se le escribe que su servicio quedó
+cancelado. (Regla del dueño, 28-12-2026: «No puedes cancelarlo del todo
+porque tal vez tenga que pagarle a Allan» y «ponlo como en otro colorcito,
+como en amarillo», tras una cancelación el mismo día del servicio.)
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`): un cambio va en los dos.
+
 # Reembolsos: siempre se registran
 
 Todo reembolso a un cliente, total o parcial, se anota en la tabla
