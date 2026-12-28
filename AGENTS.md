@@ -254,6 +254,22 @@ reservar. (Regla del dueño, 21-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Nunca se ofrece pago en efectivo
+
+Todo servicio se cobra antes de prestarse. Nunca se le ofrece ni se le
+acepta a un cliente pagar en efectivo al conductor o al llegar, aunque
+pregunte «¿efectivo o tarjeta?»: quien no ha pagado nos puede dejar
+plantados, y el servicio queda sin cobrar. Al responder se le dice cómo se
+paga (con tarjeta, por el enlace de pago seguro), sin explicarle por qué no
+hay efectivo. (Regla del dueño, 28-12-2026: «JAMÁS. Nunca permitimos eso,
+porque la gente nos puede dejar plantados y no tener el dinero cobrado»,
+tras una cotización que ofrecía «efectivo al conductor».)
+Interpretación del asistente, no dicha por el dueño: SINPE y transferencia
+siguen valiendo cuando se cobran antes del servicio; si un cliente insiste
+en pagar en efectivo, se le pregunta al dueño.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Viaje lejano: la cotización no pide el pago
 
 Cuando faltan meses para el viaje, la cotización no ofrece ni pide el enlace
