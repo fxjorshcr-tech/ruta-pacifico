@@ -624,6 +624,12 @@ servicios de un día, va un mensaje por proveedor (regla del dueño,
   (Allan Guanacaste y Dennis Manuel Antonio lo piden así); a Rodolfo Tucker
   y a Carlos Mauricio Durán no, porque manejan ellos mismos, y se anotan
   como conductores de su servicio en el panel.
+- Cada servicio lleva su neto, para que el proveedor vea cuánto se le paga:
+  el `operator_cost_usd` del panel, más las sillas (`child_seats_cost_usd`)
+  cuando las lleva. (Regla del dueño, 28-12-2026: «Recuerda siempre sacar el
+  neto de cada servicio para que el proveedor lo vea», tras tres mensajes
+  que no lo traían.) Interpretación del asistente, no dicha por el dueño: al
+  final va también el total del proveedor.
 
 Al dar las ventas del día se suman también las reservas de agencias (por
 ejemplo, Private Travel CR), el día en que se registran, aunque la
