@@ -452,6 +452,23 @@ WhatsApp de cada página viven en `src/i18n/dayServices.ts`, y llms-full.txt
 los copia de ahí. No se publica tarifa de hora extra ni descuento por
 varios días: se cotizan conversando. (Regla del dueño, 14-12-2026.)
 
+## Tour privado en La Fortuna por correo o WhatsApp: fórmula provisional
+
+Al cotizar a mano un tour privado de día completo en La Fortuna, el precio
+es el día completo (US$250), más US$100 del naturalista, más las entradas.
+Se ofrece en dos opciones, con la catarata de La Fortuna y sin ella. (Regla
+del dueño, 28-12-2026: «son 250 más el naturalista 100 de ese día porque
+Julio lo estará, más las entradas» y «ambos tours, uno con y sin catarata»,
+al cotizar volcán y puentes colgantes para el 21-02-2027.)
+Queda pendiente: el dueño dijo «mañana vemos bien lo de los tours». La tabla
+`tours` y el sitio de Can't Wait siguen con US$220 fijos más un monto por
+persona (US$376 para dos en volcán y puentes), que no calza con esta fórmula.
+Interpretación del asistente, no dicha por el dueño: mientras él no fije las
+entradas, se usan los montos por persona de la tabla `tours`, que incluyen el
+almuerzo (US$78 en volcán y puentes), y US$20 por persona por la catarata.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Paradas del traslado: almuerzo y parada rápida
 
 Una parada de pago que el cliente agrega por traslado al reservar, y una
