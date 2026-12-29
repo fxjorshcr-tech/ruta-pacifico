@@ -463,9 +463,11 @@ al cotizar volcán y puentes colgantes para el 21-02-2027.)
 Queda pendiente: el dueño dijo «mañana vemos bien lo de los tours». La tabla
 `tours` y el sitio de Can't Wait siguen con US$220 fijos más un monto por
 persona (US$376 para dos en volcán y puentes), que no calza con esta fórmula.
+La catarata suma US$50 por persona sobre el tour sin ella (dueño,
+28-12-2026: «súmale 50 más cada uno por la catarata»).
 Interpretación del asistente, no dicha por el dueño: mientras él no fije las
-entradas, se usan los montos por persona de la tabla `tours`, que incluyen el
-almuerzo (US$78 en volcán y puentes), y US$20 por persona por la catarata.
+demás entradas, se usan los montos por persona de la tabla `tours`, que
+incluyen el almuerzo (US$78 en volcán y puentes).
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
