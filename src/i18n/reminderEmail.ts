@@ -43,7 +43,7 @@ export const REMINDER_EMAIL = defineCopy({
     ready: [
       "Be at the pickup point 10 minutes before the time above (hotel reception or main entrance).",
       `Keep your phone on with WhatsApp: ${WHATSAPP_DISPLAY} is your contact for anything.`,
-      "A few hours before pickup you receive the driver's name, the type of vehicle and the licence plate, by email and WhatsApp.",
+      "A few hours before pickup you receive the driver's name and the type of vehicle, by email and WhatsApp.",
     ],
     airportIn:
       "Arriving by plane? We track your flight: if it lands late, your pickup moves with it at no charge, and your driver waits at the arrivals exit with a sign with your name.",
@@ -88,7 +88,7 @@ export const REMINDER_EMAIL = defineCopy({
     ready: [
       "Estar en el punto de recogida 10 minutos antes de la hora indicada (recepción del hotel o entrada principal).",
       `Tener el teléfono encendido con WhatsApp: ${WHATSAPP_DISPLAY} es tu contacto para todo.`,
-      "Unas horas antes de la recogida recibes el nombre del chofer, el tipo de vehículo y la placa, por correo y WhatsApp.",
+      "Unas horas antes de la recogida recibes el nombre del chofer y el tipo de vehículo, por correo y WhatsApp.",
     ],
     airportIn:
       "¿Llegas en avión? Seguimos tu vuelo: si aterriza tarde, la recogida se mueve con él sin costo, y tu chofer te espera en la salida de llegadas con un rótulo con tu nombre.",
