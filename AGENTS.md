@@ -364,6 +364,18 @@ primero.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Conciso y asertivo, sin agradecer de más
+
+El mensaje para un cliente va al grano: dice qué pasa y qué tiene que hacer.
+No abre con «Thank you for letting me know» ni agradece en cada respuesta, y
+no cierra con ofrecimientos largos de ayuda. (Regla del dueño, 28-12-2026:
+«Deja de agradecer tanto, nada más sé conciso y asertivo», tras una
+respuesta a un cliente al que no le funcionaba el enlace de pago.)
+Interpretación del asistente, no dicha por el dueño: el «gracias» se queda
+donde corresponde, al recibir una reserva o un pago.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Discovery: no se dice cuánto tiempo extra
 
 Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
