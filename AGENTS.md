@@ -682,6 +682,17 @@ veces y el correo de confirmación se deja listo en el panel para que el
 dueño lo envíe. El detalle está en `cwt-web/reservas-app/CLAUDE.md`; un
 cambio va en los dos. (Regla del dueño, 18-12-2026.)
 
+Si a un cliente no le pasa el pago de un enlace de Compra Click y el enlace
+abre bien de nuestro lado, se le hacen dos enlaces más pequeños que sumen lo
+mismo y se le pide que use solo esos. El enlace anterior se elimina en el
+BAC, para que no se cobre dos veces, y se comprueba abriéndolo. (Caso del
+29-12-2026: un enlace de US$975 no le pasaba a un cliente; con dos de US$500
+y US$475 pagó en un minuto. El dueño: «bueno saberlo, ese es uno de los
+problemas del Compra Click».) Interpretación del asistente, no dicha por el
+dueño: la causa parece ser el monto; no se sabe desde qué cifra falla.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Notas del panel: lo interno empieza con «Interno:»
 
 La nota de una reserva sale en la hoja de traslado que se le envía al
