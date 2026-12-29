@@ -335,6 +335,34 @@ la recogida. (Regla del dueño, 21-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Nunca se ofrece la placa
+
+Ningún mensaje ni correo al cliente ofrece ni promete la placa del vehículo:
+ni la víspera, ni el correo «cómo funciona», ni el mensaje con el nombre del
+conductor. (Regla del dueño, 29-12-2026: «Ya no ofrezcas más el plate
+number!!», tras una víspera que prometía «your driver's name, the vehicle
+and the licence plate».)
+Los correos automáticos de los dos sitios (víspera y «cómo funciona») la
+prometían; desde ese día dicen «nombre del conductor y vehículo».
+Interpretación del asistente, no dicha por el dueño: «vehículo» se quedó en
+los correos automáticos, porque el dueño solo habló de la placa.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+## Conductor asignado: el nombre va de una vez
+
+Antes de escribir una víspera se mira `driver_name` en el panel. Si el
+servicio ya tiene conductor, el mensaje o correo lleva su nombre, sea por
+WhatsApp o por correo: no dice «unas horas antes recibes el nombre del
+conductor». (Regla del dueño, 29-12-2026: «A estos clientes que ya tenemos
+el nombre, enviarlo, ya sea por WhatsApp o correo», tras una víspera por
+WhatsApp que prometía el nombre para más tarde a un cliente cuyo conductor
+ya estaba en el panel.)
+La víspera automática todavía no lee `driver_name`: sale sin el nombre
+aunque el conductor esté asignado, y a ese cliente hay que enviárselo aparte.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## No se ofrecen documentos
 
 Al cotizar o responder no se ofrece enviar copia de la licencia del ICT, del
