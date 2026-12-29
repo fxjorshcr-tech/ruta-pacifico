@@ -721,6 +721,24 @@ dueño: la causa parece ser el monto; no se sabe desde qué cifra falla.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Pago a proveedores del día: un bloque por proveedor
+
+Cuando el dueño pide el pago a proveedores de un día, va un bloque por
+proveedor: sus viajes, cada uno con la empresa a la que pertenece (Ruta
+Pacífico o Can't Wait Travel) y su neto, y al final el total de ese
+proveedor. Cada bloque tiene que entrar en una captura de pantalla: el dueño
+le toma la captura y con ella pasa el pago. No va una sola tabla con todos
+los proveedores mezclados. (Regla del dueño, 29-12-2026: «necesito el
+desglose del proveedor, listando los viajes y cada viaje a cuál de mis
+empresas pertenece y luego el monto total, así yo puedo screenshot y luego
+pasar el pago», tras un pago del día entregado en una sola tabla sin la
+empresa.)
+Interpretación del asistente, no dicha por el dueño: el neto de cada viaje
+ya trae sumadas las sillas (`child_seats_cost_usd`), y lo que sigue sin
+marcar de días anteriores va aparte, después de los bloques.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Notas del panel: lo interno empieza con «Interno:»
 
 La nota de una reserva sale en la hoja de traslado que se le envía al
