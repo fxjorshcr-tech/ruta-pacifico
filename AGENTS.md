@@ -281,6 +281,10 @@ prepara cuando el cliente dice que quiere reservar. (Regla del dueño,
 desde ahorita. El cierre es diferente» y «Tampoco digas que no hay nada que
 pagar. Si quiere pagar es obvio que lo vamos a cobrar», tras una cotización
 de ese día para un traslado del 1 de agosto de 2027.)
+Tampoco lo pide una cotización para un viaje a siete semanas (dueño,
+28-12-2026: «no pidas link tan pronto, es muy intenso», en una cotización
+para el 19-02-2027). Interpretación del asistente: si el cliente pregunta
+cómo se paga, se le responde, sin pedirle los datos para el enlace.
 Interpretación del asistente, no dicha por el dueño: «lejano» es cuando
 faltan varios meses (el caso fue de siete); el dueño no fijó un plazo. Una
 reserva hecha en la web sí recibe su enlace aunque el viaje sea lejano,
