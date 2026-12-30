@@ -18,6 +18,7 @@
 import type { TripItem } from "@/lib/booking";
 import type { Locale } from "@/lib/i18n";
 import { isClosedDay } from "@/lib/closedDay";
+import { isGuanacasteClosedDay } from "@/lib/guanacasteDay";
 import { addDays, costaRicaNow, isPickupDateAllowed } from "@/lib/leadTime";
 import { isPeakCapacityBlocked } from "@/lib/peakCapacity";
 import { currentPlaceName } from "@/lib/placeNames";
@@ -188,15 +189,19 @@ export function isRealIsoDate(value: unknown): value is string {
  * transfer (by noon Costa Rica time for tomorrow, src/lib/leadTime.ts), no
  * closed day at all (the Liberia Airport exception of src/lib/closedDay.ts
  * is for airport transfers, which this is not) and room for the group in
- * the holiday window (src/lib/peakCapacity.ts).
+ * the holiday window (src/lib/peakCapacity.ts). The Las Catalinas day runs
+ * from the Guanacaste beaches, so it is refused on a Guanacaste closed day
+ * too (src/lib/guanacasteDay.ts); pass `service` for that check.
  */
 export function dayServiceDateProblem(
   isoDate: string,
   now: Date = new Date(),
   pax: number = 1,
+  service?: DayServiceId,
 ): DayServiceDateProblem | null {
   if (!isRealIsoDate(isoDate) || !isPickupDateAllowed(isoDate, now)) return "too-soon";
   if (isClosedDay(isoDate)) return "closed-day";
+  if (service === "las-catalinas-day" && isGuanacasteClosedDay(isoDate)) return "closed-day";
   if (isPeakCapacityBlocked(isoDate, pax, VEHICLE.maxPax)) return "peak-capacity";
   return null;
 }

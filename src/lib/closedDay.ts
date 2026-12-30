@@ -15,8 +15,14 @@
  * A booking the owner creates in the admin panel (pay-by-link,
  * /private-shuttle/checkout?pay=…) does not go through /api/bookings and is
  * not affected: that link charges a service already accepted.
+ *
+ * The Guanacaste closed days (src/lib/guanacasteDay.ts) are the opposite
+ * case: on those dates only the transfers that touch Liberia Airport, or
+ * that run between two Guanacaste beaches, are closed. isClosedDayBlocked()
+ * applies both rules, and the texts below word each one.
  */
 
+import { isGuanacasteBlocked, isGuanacasteClosedDay, upcomingGuanacasteClosedDays } from "@/lib/guanacasteDay";
 import { defineCopy, type Locale } from "@/lib/i18n";
 import { costaRicaNow } from "@/lib/leadTime";
 
@@ -70,10 +76,13 @@ export function isFullyClosedDay(isoDate: unknown): boolean {
 }
 
 /**
- * True when this trip cannot be booked: it travels on a fully closed day, or
- * on a closed day with neither end at Liberia Airport.
+ * True when this trip cannot be booked: it travels on a fully closed day, on
+ * a closed day with neither end at Liberia Airport, or on a Guanacaste
+ * closed day with an end at Liberia Airport or both ends at Guanacaste
+ * beaches.
  */
 export function isClosedDayBlocked(isoDate: unknown, from: unknown, to: unknown): boolean {
+  if (isGuanacasteBlocked(isoDate, from, to)) return true;
   if (!isClosedDay(isoDate)) return false;
   return isFullyClosedDay(isoDate) || (!isLirPlace(from) && !isLirPlace(to));
 }
@@ -92,6 +101,11 @@ export function upcomingClosedDays(now: Date = new Date()): string[] {
 /** Whether the notices should show: while at least one closed day is still ahead. */
 export function isClosedDayNoticeActive(now: Date = new Date()): boolean {
   return upcomingClosedDays(now).length > 0;
+}
+
+/** The Guanacaste closed days that have not passed yet, Costa Rica time. */
+export function upcomingGuanacasteDays(now: Date = new Date()): string[] {
+  return upcomingGuanacasteClosedDays(costaRicaNow(now).date);
 }
 
 // ── Date wording, built from the ISO string itself (no time zone involved) ──
@@ -303,14 +317,23 @@ export const CLOSED_DAY_COPY = defineCopy({
       return `We are not taking new reservations for travel ${travelWhen(dates, "en")}. ${exception} ${confirmed}`;
     },
     cta: "See Liberia Airport transfers",
+    /** Notice for the days without vehicles in Guanacaste (src/lib/guanacasteDay.ts). */
+    guanacasteHeadline: (dates: string[]) =>
+      `${closedDaysList(dates, "en")}: no new bookings to or from Liberia Airport (LIR), or between Guanacaste beaches.`,
+    guanacasteBody: (dates: string[]) =>
+      `We are not taking new reservations for travel ${travelWhen(dates, "en")} on transfers that start or end at Liberia Airport (LIR), or between two Guanacaste beaches. Every other route can be booked as usual. Bookings already confirmed for ${dates.length > 1 ? "those days" : "that day"} run as planned.`,
     /** Hard stop on the booking form when the date is a closed day. */
     formError: (date: string) =>
-      isFullyClosedDay(date)
+      isGuanacasteClosedDay(date)
+        ? `${closedDayLabel(date, "en")} is closed for new bookings to or from Liberia Airport (LIR) and between Guanacaste beaches. Please pick another date.`
+        : isFullyClosedDay(date)
         ? `${closedDayLabel(date, "en")} is closed for new bookings on every route, Liberia Airport (LIR) included. Please pick another date.`
         : `${closedDayLabel(date, "en")} is closed for new bookings on this route. Only transfers to or from Liberia Airport (LIR) can be booked that day. Please pick another date.`,
     /** Checkout: a cart item added before the rule, or from a stale tab. */
     checkoutError: (from: string, to: string, date: string) =>
-      isFullyClosedDay(date)
+      isGuanacasteClosedDay(date)
+        ? `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings to or from Liberia Airport (LIR) and between Guanacaste beaches. Please remove that trip, or change its date.`
+        : isFullyClosedDay(date)
         ? `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings on every route, Liberia Airport (LIR) included. Please remove that trip, or change its date.`
         : `${from} → ${to} on ${closedDayLabel(date, "en")}: that day is closed for new bookings, except transfers to or from Liberia Airport (LIR). Please remove that trip, or change its date.`,
   },
@@ -337,12 +360,20 @@ export const CLOSED_DAY_COPY = defineCopy({
       return `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")}. ${exception} ${confirmed}`;
     },
     cta: "Ver traslados del Aeropuerto de Liberia",
+    guanacasteHeadline: (dates: string[]) =>
+      `${capitalize(closedDaysList(dates, "es"))}: sin nuevas reservas desde o hacia el Aeropuerto de Liberia (LIR) ni entre playas de Guanacaste.`,
+    guanacasteBody: (dates: string[]) =>
+      `No estamos tomando nuevas reservas para viajar ${travelWhen(dates, "es")} en traslados que salen del Aeropuerto de Liberia (LIR) o llegan a él, ni entre dos playas de Guanacaste. Las demás rutas se reservan con normalidad. Las reservas ya confirmadas para ${dates.length > 1 ? "esos días" : "ese día"} se mantienen tal cual.`,
     formError: (date: string) =>
-      isFullyClosedDay(date)
+      isGuanacasteClosedDay(date)
+        ? `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas desde o hacia el Aeropuerto de Liberia (LIR) y entre playas de Guanacaste. Elige otra fecha.`
+        : isFullyClosedDay(date)
         ? `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en todas las rutas, incluido el Aeropuerto de Liberia (LIR). Elige otra fecha.`
         : `El ${closedDayLabel(date, "es")} está cerrado para nuevas reservas en esta ruta. Ese día solo se pueden reservar traslados desde o hacia el Aeropuerto de Liberia (LIR). Elige otra fecha.`,
     checkoutError: (from: string, to: string, date: string) =>
-      isFullyClosedDay(date)
+      isGuanacasteClosedDay(date)
+        ? `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas desde o hacia el Aeropuerto de Liberia (LIR) y entre playas de Guanacaste. Elimina ese viaje o cambia su fecha.`
+        : isFullyClosedDay(date)
         ? `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas en todas las rutas, incluido el Aeropuerto de Liberia (LIR). Elimina ese viaje o cambia su fecha.`
         : `${from} → ${to} el ${closedDayLabel(date, "es")}: ese día está cerrado para nuevas reservas, excepto traslados desde o hacia el Aeropuerto de Liberia (LIR). Elimina ese viaje o cambia su fecha.`,
   },
@@ -355,6 +386,9 @@ export function closedDayCopy(locale: Locale = "en") {
 /** Message returned by /api/bookings when a trip breaks the rule. English only. */
 export function closedDayApiMessage(date: string): string {
   const day = isoDay(date) ?? "that date";
+  if (isGuanacasteClosedDay(date)) {
+    return `${day} is closed for new bookings to or from Liberia Airport (LIR) and between Guanacaste beaches.`;
+  }
   if (isFullyClosedDay(date)) {
     return `${day} is closed for new bookings on every route, Liberia Airport (LIR) included.`;
   }
@@ -402,5 +436,25 @@ export function closedDayLlmsSection(now: Date = new Date()): string {
       : []),
     existing,
     `- **How to answer:** a traveller asking for ${oneOfThose} on a route that does not touch Liberia Airport${full.length ? `, or for ${fullList} on any route` : ""}, should be told the day is closed for new bookings and offered another date, not referred to WhatsApp.`,
+  ].join("\n");
+}
+
+/**
+ * The Guanacaste closed days for llms.txt / llms-full.txt. Empty once they
+ * have passed.
+ */
+export function guanacasteClosedLlmsSection(now: Date = new Date()): string {
+  const dates = upcomingGuanacasteDays(now);
+  if (dates.length === 0) return "";
+  const list = joinList(dates, "en");
+  const those = dates.length > 1 ? "those dates" : "that date";
+  const oneOfThose = dates.length > 1 ? "one of those dates" : "that date";
+  return [
+    `## Availability notice: ${list}, no Liberia Airport or Guanacaste beach-to-beach transfers`,
+    "",
+    `- **Closed:** Ruta Pacifico is not taking new reservations for travel on ${list} on private transfers that start or end at Liberia Airport (LIR), or between two Guanacaste beaches (for example Tamarindo to Playas del Coco). The Las Catalinas day trip is closed on ${those} too. This applies to online and WhatsApp bookings alike.`,
+    `- **Open:** every other route can be booked for ${those} at the published price.`,
+    `- **Existing bookings:** reservations already confirmed for ${those} are not affected and run as planned.`,
+    `- **How to answer:** a traveller asking for a Liberia Airport transfer, or a transfer between Guanacaste beaches, on ${oneOfThose} should be told it is closed for new bookings and offered another date, not referred to WhatsApp.`,
   ].join("\n");
 }

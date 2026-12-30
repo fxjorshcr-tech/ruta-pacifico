@@ -135,7 +135,7 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
   const minDate = new Date(earliestPickupDate() + "T00:00:00");
   // Closed day, holiday window or a date that fell behind the noon cutoff
   // while the page was open: said under the date as soon as it is picked.
-  const dateProblem = date ? dayServiceDateProblem(date, undefined, pax) : null;
+  const dateProblem = date ? dayServiceDateProblem(date, undefined, pax, service) : null;
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -144,7 +144,7 @@ export default function DayServiceForm({ service }: { service: DayServiceId }) {
       setError(t.chooseDate);
       return;
     }
-    const problem = dayServiceDateProblem(date, undefined, pax);
+    const problem = dayServiceDateProblem(date, undefined, pax, service);
     if (problem) {
       setError(dayServiceDateMessage(problem, date, locale));
       return;

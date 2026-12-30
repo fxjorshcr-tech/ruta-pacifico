@@ -85,7 +85,7 @@ export function buildDayServiceBooking(body: unknown, now: Date = new Date()): D
   if (pax > service.maxPax) return { ok: false, error: err.pax };
 
   if (typeof b.date !== "string") return { ok: false, error: err.invalid };
-  const problem = dayServiceDateProblem(b.date, now, pax);
+  const problem = dayServiceDateProblem(b.date, now, pax, service.id);
   if (problem) return { ok: false, error: dayServiceDateMessage(problem, b.date, locale) };
 
   if (typeof b.time !== "string" || !service.times.includes(b.time)) return { ok: false, error: err.time };
@@ -188,7 +188,7 @@ export function unpayableDayService(
     if (!trip || !isDayServiceId(trip.dayService)) continue;
     const pax = (Number(trip.adults) || 0) + (Number(trip.children) || 0);
     const date = typeof trip.date === "string" ? trip.date : "";
-    const problem = dayServiceDateProblem(date, asOf, pax || 1);
+    const problem = dayServiceDateProblem(date, asOf, pax || 1, trip.dayService);
     if (problem) {
       return {
         trip,

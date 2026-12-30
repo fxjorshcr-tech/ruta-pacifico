@@ -25,7 +25,7 @@ import {
 import { VEHICLE_TIERS } from "@/lib/vehicles";
 import { buildDestinationHubs } from "@/lib/destinationHubs";
 import { peakCapacityLlmsSection } from "@/lib/peakCapacity";
-import { closedDayLlmsSection } from "@/lib/closedDay";
+import { closedDayLlmsSection, guanacasteClosedLlmsSection } from "@/lib/closedDay";
 import { BOOK_TOGETHER_TIP, stopsAssistantGuidance, stopsLlmsSection } from "@/i18n/stops";
 import { CHILD_SEATS, childSeatsLlmsSection } from "@/i18n/childSeats";
 import { LEAD_TIME_CUTOFF_HOUR } from "@/lib/leadTime";
@@ -189,8 +189,8 @@ export function buildLlmsTxt(
   const priced = routes.filter((r) => routePrices(r).length).length;
   // Holiday-peak availability block; empty once the window has passed.
   const peak = peakCapacityLlmsSection();
-  // Day closed for new bookings (src/lib/closedDay.ts); empty once it has passed.
-  const closedDay = closedDayLlmsSection();
+  // Days closed for new bookings (src/lib/closedDay.ts); empty once they have passed.
+  const closedDay = [closedDayLlmsSection(), guanacasteClosedLlmsSection()].filter(Boolean).join("\n\n");
 
   return `# Ruta Pacifico
 
@@ -300,8 +300,13 @@ export function buildLlmsFullTxt(
   });
   const hubTotal = hubDestinations.reduce((n, g) => n + g.routes.length, 0);
   const peak = peakCapacityLlmsSection();
-  // Day closed for new bookings (src/lib/closedDay.ts); empty once it has passed.
-  const closedDay = closedDayLlmsSection();
+  // Days closed for new bookings (src/lib/closedDay.ts), each one its own
+  // subsection of 7, numbered after the holiday-peak block; empty once they
+  // have passed.
+  const closedDay = [closedDayLlmsSection(), guanacasteClosedLlmsSection()]
+    .filter(Boolean)
+    .map((section, i) => section.replace(/^## /, `### 7.${i + 2} `))
+    .join("\n\n");
 
   return `# Ruta Pacifico — Full Context for Language Models
 
@@ -421,7 +426,7 @@ Route changes may increase or decrease the price; the difference is either charg
 
 WhatsApp-only booking is also available: ${WHATSAPP_DISPLAY}.
 
-${peak ? `${peak.replace(/^## /, "### 7.1 ")}\n\n` : ""}${closedDay ? `${closedDay.replace(/^## /, "### 7.2 ")}\n\n` : ""}## 8. About Liberia International Airport (LIR)
+${peak ? `${peak.replace(/^## /, "### 7.1 ")}\n\n` : ""}${closedDay ? `${closedDay}\n\n` : ""}## 8. About Liberia International Airport (LIR)
 
 - **Official name:** Daniel Oduber Quirós International Airport
 - **IATA:** LIR
