@@ -1,6 +1,7 @@
 // The Guanacaste closed days (src/lib/guanacasteDay.ts): on January 1, 2027
-// no transfer to or from Liberia Airport and none between two Guanacaste
-// beaches can be booked; every other route stays open. Run with `npm test`
+// no transfer that starts and ends in Guanacaste can be booked (Liberia
+// Airport to the beaches, beach to beach); every other route stays open,
+// Liberia Airport to La Fortuna and Monteverde included. Run with `npm test`
 // (Node's own test runner; the file under test imports nothing).
 
 import assert from "node:assert/strict";
@@ -11,6 +12,7 @@ import {
   isGuanacasteBeach,
   isGuanacasteBlocked,
   isGuanacasteClosedDay,
+  isGuanacastePlace,
   upcomingGuanacasteClosedDays,
 } from "../src/lib/guanacasteDay.ts";
 import { LIR_SHORT_BEACHES } from "../src/lib/lunchStop.ts";
@@ -30,17 +32,20 @@ const BEACHES = [
   "Punta Islita (Hotel & Beach)",
 ];
 
-/** Places of the same table that are not a Guanacaste beach. */
+/** Guanacaste places of the same table that are not a beach. */
+const INLAND = ["Rincon de la Vieja (National Park)", "Rio Perdido", "Penas Blancas (Nicaragua Border)"];
+
+/** Places of the same table outside Guanacaste. */
 const ELSEWHERE = [
-  LIR,
   SJO,
   FORTUNA,
   "Monteverde (Cloud Forest)",
   "Manuel Antonio / Quepos",
   "Playa Hermosa (near Jaco)",
   "Jaco",
-  "Rincon de la Vieja (National Park)",
-  "Rio Perdido",
+  "Bijagua (Origins Lodge)",
+  "Rio Celeste",
+  "Los Chiles (Nicaragua Border)",
   "Santa Teresa (Nicoya Peninsula)",
   "Puerto Viejo (Caribbean Coast)",
   "San Jose Downtown",
@@ -55,27 +60,39 @@ test("closes January 1, 2027 and no other day", () => {
   assert.equal(isGuanacasteClosedDay(null), false);
 });
 
-test("knows every Guanacaste beach of the routes table, and nothing else", () => {
+test("knows every Guanacaste place of the routes table, and nothing else", () => {
   assert.equal(BEACHES.length, 23);
   for (const beach of BEACHES) assert.equal(isGuanacasteBeach(beach), true, beach);
-  for (const place of ELSEWHERE) assert.equal(isGuanacasteBeach(place), false, place);
+  for (const place of [LIR, ...INLAND, ...ELSEWHERE]) assert.equal(isGuanacasteBeach(place), false, place);
+  for (const place of [LIR, ...BEACHES, ...INLAND]) assert.equal(isGuanacastePlace(place), true, place);
+  for (const place of ELSEWHERE) assert.equal(isGuanacastePlace(place), false, place);
   assert.equal(isGuanacasteBeach("Sámara / Playa Carrillo (Guanacaste)"), true);
-  assert.equal(isGuanacasteBeach(undefined), false);
+  assert.equal(isGuanacastePlace("Rincón de la Vieja (National Park)"), true);
+  assert.equal(isGuanacastePlace(undefined), false);
 });
 
-test("refuses every transfer that starts or ends at Liberia Airport", () => {
-  for (const place of [...BEACHES, FORTUNA, SJO, "Monteverde (Cloud Forest)", "Santa Teresa (Nicoya Peninsula)"]) {
+test("refuses every transfer between Liberia Airport and a Guanacaste place", () => {
+  for (const place of [...BEACHES, ...INLAND]) {
     assert.equal(isGuanacasteBlocked(DAY, LIR, place), true, `LIR → ${place}`);
     assert.equal(isGuanacasteBlocked(DAY, place, LIR), true, `${place} → LIR`);
   }
 });
 
-test("refuses every transfer between two Guanacaste beaches", () => {
+test("keeps Liberia Airport open to La Fortuna, Monteverde and the rest of the country", () => {
+  for (const place of ELSEWHERE) {
+    assert.equal(isGuanacasteBlocked(DAY, LIR, place), false, `LIR → ${place}`);
+    assert.equal(isGuanacasteBlocked(DAY, place, LIR), false, `${place} → LIR`);
+  }
+});
+
+test("refuses every transfer between two Guanacaste beaches, or a beach and another local place", () => {
   for (const from of BEACHES) {
     for (const to of BEACHES) {
       if (from !== to) assert.equal(isGuanacasteBlocked(DAY, from, to), true, `${from} → ${to}`);
     }
   }
+  assert.equal(isGuanacasteBlocked(DAY, "Rincon de la Vieja (National Park)", TAMARINDO), true);
+  assert.equal(isGuanacasteBlocked(DAY, COCO, "Rio Perdido"), true);
 });
 
 test("keeps the rest of the country open, a beach to elsewhere included", () => {

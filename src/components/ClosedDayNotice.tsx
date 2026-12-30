@@ -51,9 +51,9 @@ function NoticeCard({
  * Notices for the days closed to new bookings (src/lib/closedDay.ts). One
  * card for the closed days: the fact, the one exception (Liberia Airport
  * transfers) and the days that have no exception. One card for the
- * Guanacaste closed days (src/lib/guanacasteDay.ts): no transfers to or from
- * Liberia Airport and none between Guanacaste beaches, every other route
- * open. Both say that confirmed bookings for those days are not affected.
+ * Guanacaste closed days (src/lib/guanacasteDay.ts): no transfers within
+ * Guanacaste (Liberia Airport to the beaches, beach to beach), every other
+ * route open. Both say that confirmed bookings for those days are not affected.
  * Server component, so it is in the HTML for crawlers; each card stops
  * rendering by itself once its days have passed.
  */
