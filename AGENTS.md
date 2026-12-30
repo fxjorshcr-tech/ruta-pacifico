@@ -90,6 +90,29 @@ mes. No se fuerza la publicación: se espera y se comprueba en el sitio
 real. Los artículos del blog de Ruta no entran en esa publicación; cada uno
 se refresca con `/api/revalidate?path=/blog/<slug>`. (18-12-2026.)
 
+## Grupos de 10 a 12 pasajeros: US$100 más desde el 30-12-2026
+
+La tarifa de 10 a 12 pasajeros (`precio10a12`) subió US$100 en todas las
+rutas de la tabla `routes` el 30-12-2026. Ejemplo: LIR → Tamarindo pasó de
+US$239 a US$339; SJO → La Fortuna, de US$369 a US$469; LIR → Montezuma, de
+US$509 a US$609. Las tarifas de 1 a 5 y de 6 a 9 pasajeros no cambiaron.
+Los recargos que valen «en los tres tamaños de grupo» (Playa Hermosa de
+Jacó, Santa Lucía, entre zonas de Guanacaste) siguen igual, porque todas
+las rutas subieron lo mismo. Los artículos del blog de los dos sitios que
+traían esa tarifa escrita (12 de Ruta Pacífico y 2 de Can't Wait) se
+corrigieron ese día; sus textos anteriores quedaron en las tablas
+`blog_posts_backup_20261230_10a12` y
+`blog_posts_ruta_pacifico_backup_20261230_10a12`. Los precios anteriores
+quedaron en la tabla `routes_backup_20261230_10a12_mas_100`. (Regla del
+dueño, 30-12-2026: «Quiero que subas todos los precios de 10 a 12, por lo
+menos en $100 más para todas las tarifas. Para todas, $100 más».)
+Interpretación del asistente, no dicha por el dueño: «por lo menos» se
+aplicó como US$100 exactos en todas las rutas; una ruta nueva nace con su
+tarifa de 10 a 12 ya con esos US$100; las reservas y cotizaciones hechas
+antes conservan su precio.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Hoteles alejados de La Fortuna: US$30 extra
 
 Lost Iguana Resort & Spa, Arenal Observatory Lodge y Arenal Lodge llevan un
@@ -199,7 +222,8 @@ de 1 a 5 pasajeros; LIR ↔ Jacó, US$349; Tamarindo ↔ Uvita, US$499.
 Ese día Bijagua (Origins Lodge) quedó conectada con Manuel Antonio, Jacó,
 Playa Hermosa de Jacó, Monteverde, San José centro, Alajuela, Playa Panamá
 y Rincón de la Vieja, y JW Marriott Costa Elena ↔ SJO, San José centro y
-Alajuela pasó a US$399 / 449 / 499. Los precios anteriores quedaron en la
+Alajuela pasó a US$399 / 449 / 499 (la de 10 a 12 pasajeros vale US$599
+desde el 30-12-2026). Los precios anteriores quedaron en la
 tabla `routes_backup_20261224_guanacaste_pacifico`. (Regla del dueño,
 24-12-2026.)
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
