@@ -804,6 +804,36 @@ electrónico es de US$56.50 por afiliado web.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+# Bitácora de la operación: se registra todo
+
+El asistente lleva la operación como gerente general: todo lo que pasa en
+las dos empresas queda registrado, para que una sesión nueva sepa en qué
+estamos sin que el dueño lo repita. (Regla del dueño, 30-12-2026: «quiero
+que registres todo para que tengas un conocimiento total de las empresas
+[…] de todo lo que pasa, tú eres mi gerente general».)
+
+- Lo que cambia en una reserva (hora, vuelo, lugar, conductor, teléfono,
+  neto, pago) se anota en el panel en el momento, con su nota «Interno:»
+  que dice qué cambió, quién lo dijo y cuándo.
+- Además, cada hecho lleva una línea en la tabla `ops_log`, la bitácora:
+  reservas nuevas, pagos, cambios, conductores, lo que dice un proveedor,
+  cotizaciones, decisiones del dueño, saldos con proveedores o agencias y
+  lo que queda pendiente. Un pendiente va con `status = 'abierto'` y se
+  cierra (`status = 'cerrado'`, `closed_at = now()`) cuando se resuelve.
+- Al empezar una sesión se lee la bitácora antes de responder: los
+  pendientes abiertos y lo de los últimos días.
+  `select * from ops_log where status = 'abierto' or log_date >= current_date - 3 order by log_date, id;`
+- Las reglas siguen yendo a este archivo; la bitácora es para los hechos.
+  Lo que no se pudo comprobar se anota como tal, con su fuente (`source`).
+
+Columnas: `log_date`, `company` (cwt, ruta o ambas), `kind` (reserva, pago,
+cambio, conductor, proveedor, cliente, decision, dato, pendiente o sitio),
+`booking_code`, `subject`, `detail`, `source`, `status` y `closed_at`.
+Interpretación del asistente, no dicha por el dueño: la tabla `ops_log` es
+la forma escogida para cumplirlo; él pidió que se registre todo, no cómo.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Récords para superar
 
 El dueño quiere tenerlos presentes para irlos superando (21-12-2026). Suman
