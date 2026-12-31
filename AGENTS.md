@@ -509,6 +509,26 @@ number», no como pregunta de cortesía.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Discovery: se vende como convertir el día de traslado en un día de tour
+
+Los traslados largos en Costa Rica cansan. Al cliente con tramos largos, y
+sobre todo al que pregunta por paradas en el camino, se le vende el
+Discovery con esa idea: vale más invertir un poco y hacer del día de
+traslado un día de tour. Lo rápido (supermercado, baño, una foto de unos 15
+minutos) y la parada para comer se le dicen como lo que ya va incluido; lo
+que pide más tiempo es el Discovery, US$119 por traslado
+(`VIP_UPGRADE_PRICE` en `cwt-web/reservas-app/src/lib/route-addons.ts`), con
+entradas y comidas por cuenta del cliente. (Regla del dueño, 31-12-2026:
+«Hay que venderle el Discovery y meterle la idea en la cabeza de que los
+transfers largos en Costa Rica son muy cansados. Entonces es mejor invertir
+y hacerlos un día que sea un tour al mismo tiempo. Esa es la idea que hay
+que vender», al responder a una clienta que preguntaba qué paradas iban
+incluidas.)
+Interpretación del asistente, no dicha por el dueño: se dice con las horas
+reales de cada tramo, sin exagerar; no se promete ver animales.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Discovery: no se dice cuánto tiempo extra
 
 Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
