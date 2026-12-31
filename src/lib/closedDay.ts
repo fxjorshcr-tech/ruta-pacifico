@@ -39,6 +39,7 @@ export const CLOSED_DAY = {
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
+    "2027-01-02",
   ] as readonly string[],
 
   /**
@@ -46,9 +47,9 @@ export const CLOSED_DAY = {
    * included (owner, 08-12-2026: December 29 takes no more sales at all;
    * owner, 11-12-2026: December 26 neither; owner, 13-12-2026: December 24
    * neither; owner, 19-12-2026: December 22 to 26 take no more sales at
-   * all).
+   * all; owner, 31-12-2026: January 2, 2027 takes no service at all).
    */
-  FULL_DATES: ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-29"] as readonly string[],
+  FULL_DATES: ["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-29", "2027-01-02"] as readonly string[],
 } as const;
 
 type Lang = Locale;
