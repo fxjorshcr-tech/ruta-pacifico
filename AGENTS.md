@@ -524,6 +524,13 @@ transfers largos en Costa Rica son muy cansados. Entonces es mejor invertir
 y hacerlos un día que sea un tour al mismo tiempo. Esa es la idea que hay
 que vender», al responder a una clienta que preguntaba qué paradas iban
 incluidas.)
+El mensaje narra tramo por tramo lo que se puede disfrutar en esa ruta, y
+solo ofrece lugares que quedan sobre ella: antes de ofrecer una parada se
+comprueba que no obliga a desviarse y devolverse. Sarchí no queda en la
+ruta de Alajuela a La Fortuna ni en las del Pacífico. (Dueño, 31-12-2026:
+«¿Cómo vamos a ir a Sarchí y luego devolvernos para otro lado? Fíjense en
+cuáles rutas están los lugares y hazle un itinerario narrado de todo lo que
+se puede disfrutar».)
 Interpretación del asistente, no dicha por el dueño: se dice con las horas
 reales de cada tramo, sin exagerar; no se promete ver animales.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
