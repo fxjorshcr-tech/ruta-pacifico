@@ -229,6 +229,31 @@ tabla `routes_backup_20261224_guanacaste_pacifico`. (Regla del dueño,
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Península de Nicoya ↔ La Fortuna, San José y Monteverde: US$559 desde el 31-12-2026
+
+Las rutas entre Santa Teresa, Malpaís y Montezuma y La Fortuna, el aeropuerto
+SJO, San José centro, Alajuela y Monteverde valen US$559 de 1 a 5 pasajeros
+desde el 31-12-2026, en los dos sentidos. Antes valían entre US$369 y US$399.
+La subida es la misma en los tres tamaños de grupo. Ejemplo: Santa Teresa ↔
+La Fortuna pasó de US$399 / 439 / 629 a US$559 / 599 / 789; Santa Teresa ↔
+SJO, de US$369 / 419 / 599 a US$559 / 609 / 789. Las demás rutas de la
+península no cambiaron (LIR US$349, las playas de Guanacaste, Manuel Antonio
+US$459). Santa Lucía Jungle Hacienda ↔ la península sigue su regla, lo que
+desde SJO más US$30: quedó en US$589. Los precios anteriores quedaron en la
+tabla `routes_backup_20261231_peninsula_nicoya`. Los dos artículos del blog
+que traían la tarifa de Santa Lucía ↔ Santa Teresa se corrigieron ese día;
+sus textos anteriores quedaron en `blog_posts_backup_20261231_peninsula` y
+`blog_posts_ruta_pacifico_backup_20261231_peninsula`. (Regla del dueño,
+31-12-2026: «sube los viajes de Santa Teresa y Montezuma y esos a La Fortuna
+a 560 cada uno, igual a San José y demás»; al preguntarle hasta dónde,
+respondió «San José y Monteverde».)
+Interpretación del asistente, no dicha por el dueño: 560 quedó en 559 por la
+regla de terminar en 9; «y esos» incluye Malpaís; «San José» son SJO, San
+José centro y Alajuela; la subida se aplicó igual en los tres tamaños de
+grupo; las reservas y cotizaciones hechas antes conservan su precio.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## JW Marriott Guanacaste (Hacienda Pinilla)
 
 El punto que en la tabla `routes` se llamaba «JW Marriott (Guanacaste)» se
