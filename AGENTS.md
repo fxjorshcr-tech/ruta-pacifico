@@ -319,6 +319,21 @@ en pagar en efectivo, se le pregunta al dueño.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Sin depósitos: solo pago completo
+
+No se ofrecen depósitos: toda reserva se confirma con el pago completo. Si un
+cliente pregunta por la política de depósito, se le dice eso mismo: la
+reserva se confirma con el pago completo, con tarjeta, por el enlace de pago
+seguro. (Regla del dueño, 31-12-2026: «no vuelvas a ofrecer depósitos. Ya no
+más depósitos, únicamente pago completo».)
+Interpretación del asistente, no dicha por el dueño: tampoco se ofrecen
+abonos ni planes de pago; los depósitos y planes acordados antes de ese día
+conservan sus condiciones; si un cliente insiste en dejar un depósito, se le
+pregunta al dueño. La regla del viaje lejano sigue igual: esa cotización no
+pide el pago.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Viaje lejano: la cotización no pide el pago
 
 Cuando faltan meses para el viaje, la cotización no ofrece ni pide el enlace
