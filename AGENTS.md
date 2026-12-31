@@ -471,6 +471,23 @@ en renglones. Precios, fechas y horas siguen yendo exactos.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Cuando el dueño dicta el mensaje, se traduce como él lo dijo
+
+Cuando el dueño dicta lo que hay que decirle a un cliente, el mensaje es su
+misma narración pasada al idioma del cliente: las mismas ideas, en el mismo
+orden y con su manera de decirlas. No se le agregan ejemplos, datos ni
+argumentos que él no dijo, y no se rearma con otra estructura. (Regla del
+dueño, 31-12-2026: «no le des ejemplo, traduce la forma de narrarlo que yo
+le di» y «¿vio qué diferencia? mucho mejor», tras un mensaje para una
+clienta que preguntaba por descuentos, al que se le había agregado como
+ejemplo la parada para comer gratis.)
+Interpretación del asistente, no dicha por el dueño: se corrigen la
+ortografía y la gramática, y las demás reglas siguen valiendo (precios y
+fechas exactos, nunca efectivo, nunca la placa); si lo dictado choca con una
+de ellas, se le avisa en una línea.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Discovery: no se dice cuánto tiempo extra
 
 Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
