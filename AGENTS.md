@@ -757,6 +757,13 @@ desglose del proveedor, listando los viajes y cada viaje a cuál de mis
 empresas pertenece y luego el monto total, así yo puedo screenshot y luego
 pasar el pago», tras un pago del día entregado en una sola tabla sin la
 empresa.)
+El bloque es una tabla con cuatro columnas, en este orden: Cliente, Ruta,
+Empresa y Neto, y una última fila con el total del proveedor. La empresa va
+en su propia columna («Ruta Pacífico» o «Can't Wait»), nunca pegada al
+nombre del cliente ni dentro de un bloque de texto. (Regla del dueño,
+30-12-2026: «¿Cuántas veces te he dicho que necesito el nombre de la empresa
+a la que pertenece el servicio?», tras un pago del día entregado en bloques
+de texto, con la empresa junto al nombre del cliente, donde no la vio.)
 Interpretación del asistente, no dicha por el dueño: el neto de cada viaje
 ya trae sumadas las sillas (`child_seats_cost_usd`), y lo que sigue sin
 marcar de días anteriores va aparte, después de los bloques.
