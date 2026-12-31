@@ -432,6 +432,81 @@ donde corresponde, al recibir una reserva o un pago.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## WhatsApp: tono natural, sin tono de IA
+
+El mensaje de WhatsApp para un cliente suena como lo escribiría el dueño en
+el teléfono: frases cortas y sencillas, como se habla, sin párrafos armados
+ni frases de folleto («lo ideal es…», «la van y el conductor son solo para
+ustedes todo el día»). (Regla del dueño, 30-12-2026: «sin tono a IA, tono
+natural!», tras un mensaje para una clienta que pedía un día completo en La
+Fortuna.)
+Interpretación del asistente, no dicha por el dueño: aplica a los mensajes
+de WhatsApp; el correo conserva su formato, con los datos de cada traslado
+en renglones. Precios, fechas y horas siguen yendo exactos.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+# Blog quincenal y kit de redes
+
+Cada 15 días sale un artículo por marca (Ruta Pacífico y Can't Wait Travel
+CR), bilingüe, con fotos del almacenamiento de Supabase y pensado para
+motores de respuesta (respuesta directa al inicio, tablas, preguntas
+frecuentes con su esquema). Cada artículo va con un kit de redes: fotos
+descargables, textos para copiar y el enlace del artículo.
+
+Las redes se publican así (regla del dueño, 09-12-2026):
+
+- Facebook e Instagram salen juntos desde Meta Business Suite, en una sola
+  subida con las fotos 4:5 y un texto por red.
+- Google Business va aparte, como novedad con foto horizontal y el botón
+  «Más información» apuntando al artículo.
+
+# Servicios de día completo
+
+Además de los traslados, el sitio vende dos días completos con la van y su
+chofer, con pago en línea (regla del dueño, 10-12-2026):
+
+- Chofer privado por un día en La Fortuna (`/private-driver-la-fortuna`):
+  US$250 de 1 a 5 pasajeros, de 8 a 10 horas; con un conductor con
+  conocimientos naturalistas todo el día, US$300.
+- Día completo en Las Catalinas (`/las-catalinas-day-trip`): US$275 de 1 a
+  5 pasajeros, recogida en el hotel a las 10:00, 10:30 u 11:00 a. m. y
+  salida de Las Catalinas a las 6:30 p. m.
+
+La opción de US$300 no es un guía naturalista: es un conductor con
+conocimientos naturalistas. Guía al grupo y le explica como un guía, pero no
+es un guía certificado; por eso se dice así en todo mensaje, cotización,
+correo y texto del sitio o del blog, y nunca se ofrece ni se cotiza como
+«guía naturalista». Las reservas guardadas con la etiqueta anterior se
+siguen reconociendo (`FORMER_DAY_SERVICE_LABELS` en
+`src/i18n/dayServices.ts`). (Regla del dueño, 26-12-2026.)
+Los tours privados de Can't Wait (`/private-tours` y sus preguntas
+frecuentes) son otro producto y conservan «guías naturalistas»: el dueño
+decidió dejarlos así el 26-12-2026.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
+Precios, horas y zonas de recogida viven solo en `src/lib/dayServices.ts`;
+las páginas, `/api/day-service`, el correo de oferta del día siguiente
+(`src/lib/dayOfferEmail.ts`) y llms.txt los leen de ahí. El precio nunca
+llega del navegador. Se reserva con la misma regla de los traslados (antes
+del mediodía de Costa Rica para el día siguiente) y `/api/powertranz/start`
+vuelve a comprobar la fecha al pagar. Grupos de 6 o más se cotizan por
+WhatsApp. Los mismos productos existen en Can't Wait Travel
+(`cwt-web/reservas-app/src/lib/day-services.ts`): un cambio de precio va en
+los dos.
+
+El bloque «¿Necesitas la van todo el día?» (`DayServicesTeaser`) enlaza los
+dos días desde la portada, la lista de precios, las preguntas frecuentes y
+las páginas de ruta que salen o llegan a La Fortuna o a una playa de
+recogida de Las Catalinas (`dayServicesForRoute`). Las preguntas del chofer
+por un día (parqueo incluido, el chofer espera en cada parada, sin límite
+de kilómetros dentro de la zona, más de 10 horas y dos días o más se
+cotizan por WhatsApp), el «día de ejemplo» y el texto con que abre el
+WhatsApp de cada página viven en `src/i18n/dayServices.ts`, y llms-full.txt
+los copia de ahí. No se publica tarifa de hora extra ni descuento por
+varios días: se cotizan conversando. (Regla del dueño, 14-12-2026.)
+
 ## Discovery: no se dice cuánto tiempo extra
 
 Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
