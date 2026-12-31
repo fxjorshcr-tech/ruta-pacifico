@@ -910,6 +910,40 @@ electrónico es de US$56.50 por afiliado web.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+# Caja y cuenta de los choferes
+
+Cada chofer propio lleva su caja y su cuenta aparte, y nada se mezcla. Julio
+Céspedes es el de planta; Joaquín Larios lo cubre en sus días libres. (Regla
+del dueño, 30-12-2026: «haz una caja aparte», al dejar a Joaquín del 31-12 al
+02-01 con ₡20.000 por día más viáticos.)
+
+- Caja: lo que el dueño deposita para gastos va en `driver_fund_deposits`,
+  con el chofer en `driver` («Julio» o «Joaquín»). Lo que el chofer gasta va
+  en `monthly_expenses` con `paid_from = 'caja_julio'` y su `driver`; ese
+  valor quiere decir «de la caja del chofer», sea quien sea. El saldo es
+  depósitos menos gastos de ese chofer.
+- Extras y comisiones: `driver_extras`. Lo que el dueño ha dictado: reseña en
+  Google ₡4.500 (`comision`), traslado extra ₡4.500 (`viaje`), dos viajes en
+  el día ₡9.500 (`doble_viaje`), Discovery ₡9.500, full day ₡9.500 y full day
+  con guiada ₡22.500. Un préstamo o un adelanto va como `otro`, en negativo,
+  y se descuenta de los extras. Lo liquidado lleva `settled_at`.
+- El salario va en `monthly_expenses` (Salarios, `paid_from = 'empresa'`),
+  no en la caja.
+- Antes de anotar un recibo o una reseña se revisa que no esté ya.
+- El panel lo muestra en «Caja de Julio» (`/admin/julio`), con un botón por
+  chofer, y el resumen de la mañana trae un renglón por caja.
+- La hoja «Cuenta de Julio» que se le envía sale con
+  `node scripts/cuenta-julio.js <datos.json> <salida.pdf>`, en
+  `cwt-web/reservas-app`: extras,
+  préstamos y caja de la quincena. Antes de entregarla se comprueba que los
+  dos saldos sean los del panel.
+
+Interpretación del asistente, no dicha por el dueño: los montos de los extras
+son los que él ha ido dictando, no una tabla fija; un monto distinto se anota
+como él lo diga.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 # Bitácora de la operación: se registra todo
 
 El asistente lleva la operación como gerente general: todo lo que pasa en
