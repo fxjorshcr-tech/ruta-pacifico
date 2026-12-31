@@ -488,6 +488,27 @@ de ellas, se le avisa en una línea.
 La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
 un cambio va en los dos.
 
+## Se ofrece afirmando: sin preguntar, sin pedir permiso y sin asumir
+
+El mensaje para un cliente ofrece afirmando, no preguntando: «If you're
+interested, we can add it to your booking», nunca «Would you like me to add
+it?» ni «Do you also need…?». No abre con «Perfect, Ashley» ni con el nombre
+del cliente como muletilla: suena sumiso. Al cotizar se mira el itinerario
+completo y se ofrece el tramo que falta (la llegada, la salida), pero sin
+asumir que el cliente lo quiere ni preguntárselo: se le da el dato por si lo
+necesita, «If you also need the transfer from the hotel to Liberia Airport,
+it is US$175». (Regla del dueño, 31-12-2026: «el perfect y el nombre de ella
+es sumiso», «¿y el would you like? No, es: si le interesa podemos agregarlo
+a su reserva», «¿no ves que aún falta el servicio de Costa Elena a LIR?»,
+«estamos asumiendo que ese es el transfer de salida, ella no lo ha dicho» y
+«deja de preguntar así», tras cinco versiones de una cotización por
+WhatsApp.)
+Interpretación del asistente, no dicha por el dueño: un dato que hace falta
+para operar (vuelo, hora, dirección) se pide directo, «Send me your flight
+number», no como pregunta de cortesía.
+La misma regla está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`):
+un cambio va en los dos.
+
 ## Discovery: no se dice cuánto tiempo extra
 
 Al ofrecer, cotizar o confirmar el Discovery (el upgrade de
