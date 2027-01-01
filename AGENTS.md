@@ -1023,13 +1023,13 @@ un cambio va en los dos.
 El dueño quiere tenerlos presentes para irlos superando (21-12-2026). Suman
 las dos empresas. Cuando una cifra se supera, se actualiza aquí y se le dice.
 
-- Mes con más trabajo, por fecha de servicio: diciembre de 2026, con 216
-  servicios y US$48,136 en el panel al 21-12-2026 (noviembre: 127 servicios,
-  US$26,614). La cifra de diciembre sube hasta que cierre el mes.
-- Mes con más ventas, por fecha de cobro: noviembre de 2026, US$52,629.75,
-  que es el «Facturado en el mes» del panel (Compra Click US$36,701.25, web
-  US$13,690.00 y agencias US$2,238.50). Diciembre llevaba US$40,207 al
-  21-12-2026.
+- Mes con más trabajo, por fecha de servicio: diciembre de 2026, con 229
+  servicios y US$52,007 en el panel al cierre del mes (noviembre: 127
+  servicios, US$26,764).
+- Mes con más ventas, por fecha de cobro: diciembre de 2026, US$60,517.00,
+  que es el «Facturado en el mes» del panel (web US$30,092.00, Compra Click
+  US$29,675.00, agencias US$500.00 y efectivo US$250.00). Noviembre:
+  US$52,629.75.
 - Día con más ventas: lunes 21-12-2026, US$6,548 en 9 reservas.
 
 Las ventas se cuentan como las ventas del día: tarjeta en la web, Compra
