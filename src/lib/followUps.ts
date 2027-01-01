@@ -5,11 +5,15 @@ import { costaRicaNow } from "@/lib/leadTime";
  * table as Can't Wait Travel (cwt-web/reservas-app/src/lib/email-followups.ts),
  * so a customer of either brand is written to on the same rhythm:
  *
- *   days until the trip   +20 min "step by step"   +1 day "your way back?"   day-before reminder (cron)
- *   8 or more             yes                      yes                       yes
- *   3 to 7                yes                      no                        yes
- *   0 to 2                yes                      no                        no: the booking emails
- *                                                                            are still fresh
+ *   days until the trip   "step by step", once paid   +1 day "your way back?"   day-before reminder (cron)
+ *   8 or more             yes                         yes                       yes
+ *   3 to 7                yes                         no                        yes
+ *   0 to 2                yes                         no                        no: the booking emails
+ *                                                                               are still fresh
+ *
+ * "Step by step" follows the payment, not the booking: it goes out within 20
+ * minutes of the booking showing as paid in the panel, and never to a booking
+ * that is still unpaid (src/lib/howItWorksDue.ts; owner's rule, 01-01-2027).
  *
  * Everything is counted in Costa Rica calendar days, so a booking made late
  * at night counts the way the customer sees it.

@@ -7,11 +7,14 @@ import { STOPS, tripStopLines } from "@/i18n/stops";
 import { CHILD_SEATS, needsSeatNotice, tripSeatLine } from "@/i18n/childSeats";
 
 /**
- * "Your trip, step by step": the follow-up the customer gets ~20 minutes after
- * the booking email. Who is looking after them, where the driver waits (LIR /
- * SJO / hotel), what is included, when the driver's details arrive, how to
- * change the pickup time and the cancellation rules. Customer copy only,
- * scheduled through Resend (no cron).
+ * "Your trip, step by step": the follow-up the customer gets once the booking
+ * is paid, never with the "payment pending" email (owner's rule, 01-01-2027:
+ * unpaid customers read it as a confirmation). Who is looking after them,
+ * where the driver waits (LIR / SJO / hotel), what is included, when the
+ * driver's details arrive, how to change the pickup time and the
+ * cancellation rules. Customer copy only. /api/cron/how-it-works sends it,
+ * within 20 minutes of the payment showing in the panel
+ * (src/lib/howItWorksRun.ts).
  */
 
 export const HOW_IT_WORKS_DELAY = "in 20 min";
@@ -335,12 +338,12 @@ export function renderHowItWorksHtml(b: BookingEmailInput): { subject: string; h
   return { subject: t.subject(b.confirmationCode), html, locale };
 }
 
-/** Queue the follow-up ~20 minutes after the booking email. Never throws. */
-export async function scheduleHowItWorksEmail(b: BookingEmailInput, scheduledAt: string = HOW_IT_WORKS_DELAY): Promise<boolean> {
+/** Send the follow-up. `scheduledAt: null` sends right away (the job for paid bookings). Never throws. */
+export async function scheduleHowItWorksEmail(b: BookingEmailInput, scheduledAt: string | null = HOW_IT_WORKS_DELAY): Promise<boolean> {
   if (!b.email || b.trips.length === 0) return false;
   try {
     const { subject, html } = renderHowItWorksHtml(b);
-    const r = await sendEmail({ to: b.email, subject, html, scheduledAt });
+    const r = await sendEmail({ to: b.email, subject, html, ...(scheduledAt ? { scheduledAt } : {}) });
     if (!r.ok) console.error("[Email] How-it-works schedule failed:", r.error);
     return r.ok;
   } catch (err) {

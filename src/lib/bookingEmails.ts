@@ -15,7 +15,6 @@ import { bookingThreadHeaders } from "@/lib/bookingThread";
 import { STOPS, receiptAmount, receiptLinesFor, tripStopLines, tripStopText } from "@/i18n/stops";
 import { CHILD_SEATS, needsSeatNotice, tripSeatLine } from "@/i18n/childSeats";
 import { ownerChildSeatLines } from "@/lib/childSeats";
-import { scheduleHowItWorksEmail } from "@/lib/howItWorksEmail";
 import {
   DAY_OFFER_DELAY_AFTER_RETURN_OFFER_MS,
   DAY_OFFER_DELAY_MS,
@@ -609,8 +608,9 @@ export async function sendBookingEmails(
       : Promise.resolve({ ok: false, error: "EMAIL_NOTIFICATIONS_TO not configured" }),
   ]);
   if (customer.ok) {
-    // "Your trip, step by step" follows ~20 minutes later (customer only).
-    void scheduleHowItWorksEmail(b);
+    // "Your trip, step by step" is not queued here: it goes only to a paid
+    // booking (owner's rule, 01-01-2027) and follows the payment as the
+    // panel records it, once per booking (src/lib/howItWorksRun.ts).
     // A day later, the offers that fit the trip. A paid booking is waited
     // for: its emails go out after the response to the bank (the payment
     // callback sends them in `after`), so nobody is kept waiting.
