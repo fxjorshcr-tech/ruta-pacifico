@@ -27,15 +27,32 @@ documented in `.env.local.example`; the service-role key is required. The
 hosted page set carries the `PTZ/` prefix (`PTZ/RUTA`), or the gateway
 answers 757 "Hosted page not found".
 
-## En pausa desde el 20-12-2026
+## Reanudado el 01-01-2027 (en pausa del 20-12-2026 al 01-01-2027)
 
-El sitio no cobra tarjetas (regla del dueño, 20-12-2026). El BAC empezó a
-rechazar con el código 12 todos los cobros de Can't Wait Travel cuando su mes
-llegó a unos US$15,000 aprobados; Ruta no tuvo ese rechazo, pero pasó la
-misma cifra ese día y el dueño prefirió pausarla también. Mientras dure:
+El sitio volvió a cobrar tarjetas el 01-01-2027. (Regla del dueño,
+01-01-2027: «ya es primero de enero, creo que podemos volver a poner las
+pasarelas a funcionar».) Ese día se probó con un cobro real de US$5 del dueño
+en cada sitio y los dos salieron aprobados (Ruta, autorización 000123; Can't
+Wait, 000124).
+
+Estuvo en pausa desde el 20-12-2026: el BAC empezó a rechazar con el código
+12 todos los cobros de Can't Wait Travel cuando su mes llegó a unos US$15,000
+aprobados; Ruta no tuvo ese rechazo, pero pasó la misma cifra ese día y el
+dueño prefirió pausarla también.
 
 - El interruptor es `CARD_PAYMENTS_PAUSED` en `src/lib/paymentMode.ts`. Para
-  volver a cobrar en la web se pone en `false` y se publica; nada más cambia.
+  pausar se pone en `true` y se publica; para volver a cobrar, en `false`.
+  Nada más cambia. Cada sitio tiene el suyo.
+- Si vuelve el código 12, se le avisa al dueño de inmediato y se pausa (el
+  dueño lo aceptó el 01-01-2027). Cada mañana se suma lo aprobado del mes en
+  `powertranz_transactions` (`site = 'ruta'`) y se le avisa al pasar
+  US$12,000, para pausar antes de US$15,000.
+  Interpretación del asistente, no dicha por el dueño: que haya un tope
+  mensual de US$15,000 es una deducción, el BAC no lo ha confirmado; las
+  cifras de aviso las puso el asistente.
+
+Con la pausa puesta:
+
 - El checkout usa el flujo de antes: «Confirm Booking», la reserva queda
   pendiente en el panel, al cliente le llega «booking received» y al dueño
   el correo «🌴☀️ New booking · RP-… — nombre», para que envíe el enlace de
@@ -45,12 +62,13 @@ misma cifra ese día y el dueño prefirió pausarla también. Mientras dure:
   completos) muestra «el pago con tarjeta no está disponible» y un botón que
   pide el enlace por correo: `/api/powertranz/pay-later` avisa al dueño, una
   vez por reserva.
-- Los enlaces de pago del panel para Ruta ya no cobran. Al cliente se le
-  envía el enlace de Compra Click y el pago se registra como dice «Compra
-  Click» en `cwt-web/reservas-app/CLAUDE.md`.
+- Los enlaces de pago del panel para Ruta no cobran. Al cliente se le envía
+  el enlace de Compra Click y el pago se registra como dice «Compra Click»
+  en `cwt-web/reservas-app/CLAUDE.md`.
 
-La misma pausa está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`,
-«Pago con tarjeta en la web: en pausa»): reanudar una no reanuda la otra.
+Lo mismo está en Can't Wait Travel (`cwt-web/reservas-app/CLAUDE.md`, «Pago
+con tarjeta en la web: reanudado el 01-01-2027»): pausar o reanudar una no
+cambia la otra.
 
 # Tarifas: la base es de 1 a 5 pasajeros
 
@@ -747,7 +765,25 @@ Los dos sitios escriben al cliente con el mismo ritmo (regla del dueño,
 10-12-2026): lo que existe en Can't Wait Travel existe aquí.
 
 - Al pagar: confirmación con el comprobante (`src/lib/bookingEmails.ts`).
-- 20 minutos después: el viaje paso a paso (`src/lib/howItWorksEmail.ts`).
+- Cuando la reserva queda pagada: el viaje paso a paso
+  (`src/lib/howItWorksEmail.ts`). Nunca sale a una reserva sin pagar ni
+  junto al correo de «booking received»: el cliente lo lee como una
+  confirmación. (Regla del dueño, 01-01-2027: «no podemos enviar el step by
+  step si no está pago», tras dos clientes que al recibirlo preguntaron si
+  su pago había pasado.) Lo envía `/api/cron/how-it-works`, que una tarea de
+  la base (`how-it-works-ruta`) llama cada 20 minutos: busca las reservas de
+  la web que el panel muestra pagadas, por la pasarela o por un Compra Click
+  registrado a mano, y que no lo han recibido, y marca
+  `admin_bookings.how_it_works_sent_at`. Es un correo por reserva, con la
+  fecha y la hora que tiene el panel ese día; `?dry=1` dice a cuáles les
+  saldría, sin enviar ni marcar. La regla vive en `src/lib/howItWorksDue.ts`
+  (misma que `cwt-web/reservas-app/src/lib/how-it-works-due.ts`: un cambio
+  va en los dos).
+  Interpretación del asistente, no dicha por el dueño: también lo recibe una
+  reserva metida a mano que se paga con su enlace de pago del panel; una
+  reserva a mano sin enlace no lo recibe, como antes; las reservas hechas
+  antes del cambio quedaron marcadas como enviadas, porque lo recibieron al
+  reservar.
 - 1 día después, solo a quien pagó un único tramo y viaja en 8 días o más:
   la oferta del regreso, con el precio de la ruta inversa para su vehículo
   (`src/lib/returnOfferEmail.ts`).
